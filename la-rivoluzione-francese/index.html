@@ -443,6 +443,43 @@ em { font-style: italic; }
 .dr-txt p + p { margin-top: .6rem; }
 
 .dr-txt .dr-src { font-family: 'Inter', sans-serif; font-size: .72rem !important; color: #6B5630 !important; margin-top: .8rem !important; }
+
+/* ── Parte 3 ── */
+.pream { background: linear-gradient(180deg, #EFE2C2, #E2CF9F); color: #2A2216; border-radius: 8px; padding: 1.1rem 1.3rem; box-shadow: 0 2px 12px var(--shadow); }
+.fc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1rem; }
+@media (max-width: 600px) { .fc-grid { grid-template-columns: 1fr; } }
+.fc { border-radius: 8px; padding: .9rem 1rem; }
+.fc-fed { background: var(--blu-light); border: 1px solid var(--blu-mid); }
+.fc-conf { background: var(--perg-light); border: 1px solid var(--perg-mid); }
+.fc-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.3rem; }
+.fc-fed .fc-t { color: var(--blu); }
+.fc-conf .fc-t { color: var(--perg); }
+.fc p { font-size: .86rem !important; color: var(--fg2); }
+.chain3 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .5rem; align-items: stretch; margin-top: 1rem; }
+@media (max-width: 640px) { .chain3 { grid-template-columns: 1fr; } .c3-a { transform: rotate(90deg); justify-self: center; } }
+.c3 { background: var(--perg-light); border: 1px solid var(--perg-mid); border-radius: 6px; padding: .75rem .85rem; font-size: .83rem; color: var(--fg2); }
+.c3 b { display: block; font-family: 'IM Fell English', Georgia, serif; font-weight: 400; font-size: 1.15rem; color: var(--perg); margin-bottom: .15rem; }
+.c3-bad { background: var(--rosso-light); border-color: var(--rosso-mid); }
+.c3-bad b { color: var(--rosso); }
+.c3-a { align-self: center; color: var(--fg3); font-size: 1.2rem; }
+.club-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; margin-top: 1rem; }
+@media (max-width: 760px) { .club-grid { grid-template-columns: 1fr; } }
+.club { background: var(--bg2); border: 1px solid var(--border); border-top: 3px solid var(--c); border-radius: 8px; padding: .9rem 1rem; }
+.club-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.4rem; color: var(--c); }
+.club-goal { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--fg); margin: .1rem 0 .5rem; }
+.club p { font-size: .84rem !important; color: var(--fg2); }
+.club dl { margin-top: .7rem; padding-top: .6rem; border-top: 1px solid var(--border); font-size: .8rem; }
+.club dt { font-family: 'Inter', sans-serif; font-size: .64rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); margin-top: .4rem; }
+.club dd { color: var(--fg2); line-height: 1.5; }
+.pyr { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 1rem; }
+.pyr-row { width: var(--w); min-width: 0; }
+@media (max-width: 560px) { .pyr-row { width: 100%; } }
+.pyr-b { border-radius: 6px; padding: .6rem .9rem; text-align: center; font-size: .82rem; }
+.pyr-b b { display: block; font-family: 'IM Fell English', Georgia, serif; font-weight: 400; font-size: 1.15rem; }
+.pyr-b span { color: inherit; opacity: .85; }
+.p3 { background: var(--perg); color: #2A2216; }
+.p2 { background: var(--perg-mid); color: var(--fg); }
+.p1 { background: var(--bg3); color: var(--fg2); border: 1px dashed var(--border); }
 </style>
 </head>
 <body>
@@ -460,6 +497,7 @@ em { font-style: italic; }
     <button class="tab-btn t-ov active" data-panel="panoramica" role="tab">Panoramica</button>
     <button class="tab-btn t-blu" data-panel="verso-1789" role="tab">1789 · Verso la rivoluzione</button>
     <button class="tab-btn t-rosso" data-panel="bastiglia-diritti" role="tab">1789 · Dalla Bastiglia ai diritti</button>
+    <button class="tab-btn t-perg" data-panel="monarchia-costituzionale" role="tab">1789–1791 · La monarchia costituzionale</button>
   </nav>
 </header>
 
@@ -524,6 +562,32 @@ em { font-style: italic; }
           </div>
         </div>
       </div>
+      <div class="rot-title" style="color:var(--perg);margin:1.4rem 0 .2rem">Verso la monarchia costituzionale · 1789–1791</div>
+      <div class="tl-track" style="min-width:820px">
+        <!-- 1 settembre 1789 = 0%, 1 novembre 1791 = 100% (26 mesi) -->
+        <div class="tl-axis">
+          <div class="t-mark" style="left:4.3%">
+            <div class="t-lbl">Giornate di ottobre</div><div class="t-yr">5–10 ottobre 1789</div>
+            <div class="t-dot" style="background:var(--perg)"></div>
+          </div>
+          <div class="t-mark bw" style="left:7.9%">
+            <div class="t-dot" style="background:var(--perg)"></div>
+            <div class="t-lbl">Beni del clero allo Stato</div><div class="t-yr">2 novembre 1789</div>
+          </div>
+          <div class="t-mark" style="left:40.0%">
+            <div class="t-lbl">Costituzione civile del clero</div><div class="t-yr">1790</div>
+            <div class="t-dot" style="background:var(--perg)"></div>
+          </div>
+          <div class="t-mark bw" style="left:83.5%">
+            <div class="t-dot" style="background:var(--rosso)"></div>
+            <div class="t-lbl">Fuga a Varennes</div><div class="t-yr">20–21 giugno 1791</div>
+          </div>
+          <div class="t-mark" style="left:92.7%">
+            <div class="t-lbl">Costituzione</div><div class="t-yr">settembre 1791</div>
+            <div class="t-dot" style="background:var(--blu)"></div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -532,7 +596,7 @@ em { font-style: italic; }
         <ul class="art-list">
           <li class="art on"><a href="#verso-1789"><div class="art-n">Parte 1 · gennaio–luglio 1789</div><div class="art-t">Verso la rivoluzione</div><div class="art-s">Dai Tre Stati all'Assemblea nazionale costituente</div></a></li>
           <li class="art on"><a href="#bastiglia-diritti"><div class="art-n">Parte 2 · 14 luglio–26 agosto 1789</div><div class="art-t">Dalla Bastiglia ai diritti</div><div class="art-s">Presa della Bastiglia, 4 agosto, Dichiarazione dei diritti</div></a></li>
-          <li class="art"><div class="art-n">Parte 3</div><div class="art-t">In preparazione</div></li>
+          <li class="art on"><a href="#monarchia-costituzionale"><div class="art-n">Parte 3 · ottobre 1789–settembre 1791</div><div class="art-t">Verso la monarchia costituzionale</div><div class="art-s">Giornate di ottobre, clero, fuga del re, club, Costituzione</div></a></li>
           <li class="art"><div class="art-n">Parte 4</div><div class="art-t">In preparazione</div></li>
         </ul>
       </div>
@@ -853,6 +917,146 @@ em { font-style: italic; }
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════ PARTE 3 -->
+<section class="panel" id="monarchia-costituzionale" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-perg">
+      <div class="band-kicker">5 ottobre 1789 – 3 settembre 1791</div>
+      <h2 class="band-title">Verso la monarchia costituzionale</h2>
+      <div class="band-aka">Dalle giornate di ottobre alla Costituzione del 1791</div>
+    </div>
+    <!-- SLOT: copertina della Costituzione del 1791 -->
+
+    <div class="card" id="giornate-ottobre">
+      <div class="card-body">
+        <div class="sec-label sl-perg">Le giornate di ottobre · 5–10 ottobre 1789</div>
+        <p>Luigi XVI si rifiutò di ratificare l'abolizione dei privilegi feudali e la Dichiarazione dei diritti. Il 5 ottobre un corteo, guidato da donne, marciò allora su Versailles. Chiedeva:</p>
+        <ul class="cause-list" style="margin-top:.8rem">
+          <li class="cause-item"><span class="cause-num">1</span><span>l'approvazione di quanto deciso dall'Assemblea costituente;</span></li>
+          <li class="cause-item"><span class="cause-num">2</span><span>un calmiere dei prezzi, per frenare il carovita;</span></li>
+          <li class="cause-item"><span class="cause-num">3</span><span>il trasferimento della corte da Versailles al palazzo delle Tuileries, antica residenza reale a Parigi.</span></li>
+        </ul>
+        <p style="margin-top:1rem">Il re fu costretto ad accettare. Il 10 ottobre 1789 venne proclamato:</p>
+        <div class="pream pream-sm" style="margin-top:.6rem"><div class="pream-it" style="border:0;margin:0;padding:0;font-family:'IM Fell English',Georgia,serif;font-size:1.15rem !important;font-style:italic;color:#2A2216">[…] per grazia di Dio e per la Costituzione dello Stato, re dei Francesi.</div></div>
+        <div class="sov">
+          <div class="sov-col">
+            <div class="sov-k">Prima</div>
+            <div class="sov-t">Re di Francia</div>
+            <p>Concezione patrimoniale: la Francia è un possedimento del re.</p>
+          </div>
+          <div class="sov-arr" aria-hidden="true">→</div>
+          <div class="sov-col sov-new">
+            <div class="sov-k">10 ottobre 1789</div>
+            <div class="sov-t">Re dei Francesi</div>
+            <p>Il re non possiede la Francia: è re per tutelare gli interessi dei Francesi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="beni-clero">
+      <div class="card-body">
+        <div class="sec-label sl-perg">I beni del clero e gli assegnati</div>
+        <p>La Francia era fortemente indebitata, e l'Assemblea costituente doveva anche risanare il bilancio. Il 2 novembre 1789 decise quindi di requisire i beni del clero. Gli ordini religiosi che svolgevano funzioni di assistenza sociale o di istruzione passarono a carico dello Stato.</p>
+        <div class="chain3">
+          <div class="c3"><b>Requisizione</b>I beni del clero passano allo Stato.</div>
+          <div class="c3-a" aria-hidden="true">→</div>
+          <div class="c3"><b>Assegnati</b>Buoni del tesoro garantiti da quei beni, acquistabili dai cittadini.</div>
+          <div class="c3-a" aria-hidden="true">→</div>
+          <div class="c3 c3-bad"><b>Inflazione</b>Emessi in gran numero, si svalutano e peggiorano un'inflazione già alta.</div>
+        </div>
+        <p style="margin-top:1rem">L'operazione non ebbe successo, anche perché i cittadini non avevano fiducia nella situazione politica né nella capacità dello Stato di garantire gli assegnati.</p>
+      </div>
+    </div>
+
+    <div class="card" id="costituzione-civile">
+      <div class="card-body">
+        <div class="sec-label sl-perg">La Costituzione civile del clero · 1790</div>
+        <p>Il provvedimento più significativo sui rapporti tra Stato e Chiesa fu la Costituzione civile del clero, di chiara ispirazione gallicana: i membri del clero diventavano dipendenti pubblici stipendiati, e per questo dovevano giurare fedeltà alla Costituzione. Il clero si spaccò in due.</p>
+        <div class="fc-grid">
+          <div class="fc fc-fed"><div class="fc-t">Clero costituzionale</div><p>Giurò sulla Costituzione.</p></div>
+          <div class="fc fc-conf"><div class="fc-t">Clero refrattario</div><p>Rifiutò il giuramento, sentendo di dover obbedire al papa.</p></div>
+        </div>
+        <p style="margin-top:1rem">Papa Pio VI non poté che condannare il provvedimento. Quanti lo ritenevano illegittimo andarono a ingrossare le file dei controrivoluzionari.</p>
+      </div>
+    </div>
+
+    <div class="card" id="fuga-re">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">La fuga del re · giugno 1791</div>
+        <p>Che Luigi XVI fosse stato costretto a dichiararsi re dei Francesi era chiaro a molti. Fin dalla grande paura dell'estate 1789, molti nobili erano emigrati all'estero per sottrarsi a un clima ostile, e cominciava a circolare l'idea che la Rivoluzione potesse essere soffocata con l'aiuto di potenze straniere.</p>
+        <div class="phase-list" style="margin-top:.8rem">
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">20 giugno</span>
+            <div class="phase-text"><strong>La fuga</strong><span>Nella notte il re lascia Parigi travestito da servitore, con documenti falsi.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">21 giugno</span>
+            <div class="phase-text"><strong>Varennes</strong><span>Viene riconosciuto e fermato a Varennes, nel nord-est della Francia, poco prima di raggiungere il confine, e riportato a Parigi.</span></div>
+          </div>
+        </div>
+        <div class="ns-foot" style="margin-top:1rem;border-left-color:var(--rosso)"><strong>Le conseguenze.</strong> Il re appariva ormai inaffidabile e quasi certamente nemico della Rivoluzione. Nell'Assemblea costituente prendono slancio i democratici, a scapito dei moderati.</div>
+      </div>
+    </div>
+
+    <div class="card" id="club">
+      <div class="card-body">
+        <div class="sec-label sl-blu">I club</div>
+        <p>Durante la Rivoluzione nascono in Francia i club<!--nota1-->: associazioni di natura politica, tanto da poter essere considerate dei «para-partiti».</p>
+        <div class="club-grid">
+          <div class="club" style="--c:var(--perg)">
+            <div class="club-t">Foglianti</div>
+            <div class="club-goal">Monarchia costituzionale</div>
+            <p>Nati da una scissione dei giacobini dopo la fuga del re.</p>
+            <dl>
+              <dt>Il nome</dt><dd>Dall'ex convento in cui si riunivano, appartenuto ai monaci cistercensi detti foglianti perché riformati nel XVI secolo da Jean de La Barrière, abate di Feuillant.</dd>
+              <dt>Capi</dt><dd>La Fayette, Barnave</dd>
+            </dl>
+          </div>
+          <div class="club" style="--c:var(--blu)">
+            <div class="club-t">Giacobini<!--nota2--></div>
+            <div class="club-goal">Repubblica</div>
+            <p>All'inizio moderati, dopo la fuga del re passano su posizioni democratico-repubblicane. Il loro capo, <strong>Maximilien de Robespierre</strong> (1758–1794), era come quasi tutti i giacobini un piccolo borghese: appassionato lettore di Rousseau, eletto agli Stati Generali, ebbe grande influenza nell'Assemblea costituente.</p>
+            <dl>
+              <dt>Il nome</dt><dd>Dal convento domenicano in cui si riunivano: in Francia i domenicani erano detti «giacobini», dal loro convento parigino di Saint-Jacques (San Giacomo).</dd>
+              <dt>Capi</dt><dd>Robespierre</dd>
+            </dl>
+          </div>
+          <div class="club" style="--c:var(--rosso)">
+            <div class="club-t">Cordiglieri</div>
+            <div class="club-goal">Repubblica, salari più alti, garanzie per il lavoro</div>
+            <p>Il gruppo più radicale.</p>
+            <dl>
+              <dt>Il nome</dt><dd>Dal convento francescano in cui si riunivano: il cordiglio è il cordone che i francescani portano alla vita.</dd>
+              <dt>Capi</dt><dd>Danton, Marat (1743–1793), Hébert (1757–1794)</dd>
+            </dl>
+          </div>
+        </div>
+        <div class="fz-axis"><span>← più moderati</span><span>più radicali →</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="costituzione-1791">
+      <div class="card-body">
+        <div class="sec-label sl-perg">La Costituzione del 1791 · 3 settembre</div>
+        <p>La Costituzione fu finalmente approvata il 3 settembre 1791. È una carta di ispirazione illuminista, legata al pensiero di Locke e Montesquieu, borghese e moderata. Divide i cittadini, per quanto riguarda la politica, secondo un criterio <strong>censitario</strong>, cioè in base alla ricchezza:</p>
+        <div class="pyr" aria-label="I tre livelli di cittadinanza">
+          <div class="pyr-row" style="--w:40%"><div class="pyr-b p3"><b>Eleggibili</b><span>possono essere eletti; devono possedere delle terre</span></div></div>
+          <div class="pyr-row" style="--w:70%"><div class="pyr-b p2"><b>Cittadini attivi</b><span>votano, ma non possono essere eletti<!--nota3--></span></div></div>
+          <div class="pyr-row" style="--w:100%"><div class="pyr-b p1"><b>Cittadini passivi</b><span>non votano, perché privi di ricchezza</span></div></div>
+        </div>
+        <p style="margin-top:1rem">L'antico regime era scardinato, ma la società uscita dalla Costituzione non era affatto egualitaria: la Dichiarazione dei diritti restava disattesa.</p>
+        <ul class="dot-list" style="--dot:var(--perg);margin-top:.9rem">
+          <li><span>Il diritto di dichiarare guerra spetta all'Assemblea.</span></li>
+          <li><span>I dipartimenti sono amministrati da funzionari eletti e non più dagli intendenti di nomina regia, spesso coinvolti in casi di corruzione.</span></li>
+          <li><span>Con la Costituzione si chiude l'Assemblea nazionale costituente e nasce l'<strong>Assemblea legislativa</strong>.</span></li>
+        </ul>
+        <!-- SLOT: schema della composizione dell'Assemblea legislativa -->
+      </div>
+    </div>
+  </div>
+</section>
+
 <script>
 {
 /* ── Tab switching + #hash ── */
@@ -962,7 +1166,7 @@ function addTtsBtn(card) {
   btn.className = 'tts-btn'; btn.textContent = '▶ Ascolta';
   btn.addEventListener('click', () => {
     const clone = card.cloneNode(true);
-    clone.querySelectorAll('.tts-btn, .xlink, .bars, .vote, .vote-ctrl, .fn-ref, .fn-list, figure, .fz-axis, .dr-grid, .dr-ctrl').forEach(e => e.remove());
+    clone.querySelectorAll('.tts-btn, .xlink, .bars, .vote, .vote-ctrl, .fn-ref, .fn-list, figure, .fz-axis, .dr-grid, .dr-ctrl, .sov-arr, .c3-a').forEach(e => e.remove());
     speakText(clone.textContent.replace(/\s+/g, ' ').trim(), btn);
   });
   label.after(btn);
