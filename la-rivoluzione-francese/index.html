@@ -396,6 +396,53 @@ em { font-style: italic; }
 .fz-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); margin-bottom: .35rem; }
 .fz p { font-size: .84rem !important; color: var(--fg2); }
 .fz-axis { display: flex; justify-content: space-between; font-family: 'Inter', sans-serif; font-size: .68rem; color: var(--fg3); margin-top: .5rem; padding: 0 .2rem; }
+
+/* ── Pergamena (Dichiarazione) ── */
+.decl { background: linear-gradient(180deg, #EFE2C2, #E2CF9F); color: #2A2216; border-radius: 8px; padding: 1.4rem 1.5rem; box-shadow: 0 2px 12px var(--shadow); }
+.decl-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B5630; }
+.decl-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.7rem; line-height: 1.15; margin: .2rem 0 .3rem; }
+.decl-s { font-size: .88rem; color: #4E4128; }
+.decl .xlink { background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.2); color: #5A4316; }
+.decl .xlink small { color: #6B5630; }
+.ns-foot { font-size: .86rem; color: var(--fg2); padding: .75rem .95rem; border-radius: 6px; background: var(--bg2); border-left: 3px solid var(--verde); }
+.ns-foot strong { color: var(--fg); }
+.def-box.d-rosso { border-left: 4px solid var(--rosso); }
+
+/* ── Chi fa giustizia: sovranità ── */
+.sov { display: grid; grid-template-columns: 1fr auto 1fr; gap: .7rem; align-items: stretch; margin-top: 1rem; }
+@media (max-width: 600px) { .sov { grid-template-columns: 1fr; } .sov-arr { transform: rotate(90deg); justify-self: center; } }
+.sov-col { border-radius: 8px; padding: .9rem 1rem; background: var(--perg-light); border: 1px solid var(--perg-mid); }
+.sov-col.sov-new { background: var(--rosso-light); border-color: var(--rosso-mid); }
+.sov-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); }
+.sov-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.4rem; color: var(--perg); }
+.sov-new .sov-t { color: var(--rosso); }
+.sov-col p { font-size: .85rem !important; color: var(--fg2); }
+.sov-arr { align-self: center; font-size: 1.5rem; color: var(--rosso); }
+
+/* ── Dichiarazione dei diritti: i 17 articoli ── */
+.dr-ctrl { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.dr-b {
+  font-family: 'Inter', sans-serif; font-size: .76rem; font-weight: 600; min-height: 38px; padding: .4rem .9rem; border-radius: 20px; cursor: pointer;
+  background: rgba(0,0,0,.06); color: #4E4128; border: 1px solid rgba(0,0,0,.2);
+}
+.dr-b[data-g="ind"][aria-pressed="true"] { background: #2D4673; color: #fff; border-color: #2D4673; }
+.dr-b[data-g="naz"][aria-pressed="true"] { background: #8E2A22; color: #fff; border-color: #8E2A22; }
+.dr-grid { display: grid; grid-template-columns: repeat(17, minmax(0,1fr)); gap: 4px; margin-top: .8rem; }
+@media (max-width: 700px) { .dr-grid { grid-template-columns: repeat(9, minmax(0,1fr)); } }
+.dr-a {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: 4px;
+  font-family: 'IM Fell English', Georgia, serif; font-size: 1.05rem; color: #4E4128; background: rgba(255,255,255,.35);
+  border: 1px solid rgba(0,0,0,.15); position: relative; transition: background .25s, color .25s, opacity .25s;
+}
+.dr-a.ind { background: #2D4673; color: #fff; border-color: #2D4673; }
+.dr-a.naz { background: #8E2A22; color: #fff; border-color: #8E2A22; }
+.dr-a.both { background: linear-gradient(135deg, #2D4673 50%, #8E2A22 50%); color: #fff; }
+.dr-a.dim { opacity: .3; }
+.dr-txt { margin-top: 1rem; }
+.dr-txt p { font-size: .9rem !important; line-height: 1.65; color: #2A2216; }
+.dr-txt p + p { margin-top: .6rem; }
+
+.dr-txt .dr-src { font-family: 'Inter', sans-serif; font-size: .72rem !important; color: #6B5630 !important; margin-top: .8rem !important; }
 </style>
 </head>
 <body>
@@ -412,6 +459,7 @@ em { font-style: italic; }
   <nav class="tab-nav" role="tablist">
     <button class="tab-btn t-ov active" data-panel="panoramica" role="tab">Panoramica</button>
     <button class="tab-btn t-blu" data-panel="verso-1789" role="tab">1789 · Verso la rivoluzione</button>
+    <button class="tab-btn t-rosso" data-panel="bastiglia-diritti" role="tab">1789 · Dalla Bastiglia ai diritti</button>
   </nav>
 </header>
 
@@ -442,25 +490,37 @@ em { font-style: italic; }
         </div>
       </div>
 
-      <div class="rot-title" style="color:var(--rosso);margin:1.4rem 0 .2rem">Il 1789 · gennaio–luglio</div>
-      <div class="tl-track">
-        <!-- 1 gennaio = 0%, 31 luglio = 100% (212 giorni) -->
+      <div class="rot-title" style="color:var(--rosso);margin:1.4rem 0 .2rem">Il 1789 · gennaio–agosto</div>
+      <div class="tl-track" style="min-width:820px">
+        <!-- 1 gennaio = 0%, 30 settembre = 100% (273 giorni) -->
         <div class="tl-axis">
-          <div class="t-mark" style="left:6%">
-            <div class="t-lbl">Sieyès, <em>Che cos'è il Terzo Stato?</em></div><div class="t-yr">gennaio</div>
+          <div class="t-mark" style="left:5.1%">
+            <div class="t-lbl">Opuscolo di Sieyès</div><div class="t-yr">gennaio</div>
             <div class="t-dot" style="background:var(--blu)"></div>
           </div>
-          <div class="t-mark bw" style="left:45.8%">
+          <div class="t-mark bw" style="left:45.4%">
             <div class="t-dot" style="background:var(--perg)"></div>
             <div class="t-lbl">Apertura degli Stati Generali</div><div class="t-yr">5 maggio</div>
           </div>
-          <div class="t-mark" style="left:80.2%">
-            <div class="t-lbl">Giuramento della Pallacorda</div><div class="t-yr">20 giugno</div>
+          <div class="t-mark" style="left:62.3%">
+            <div class="t-lbl">Pallacorda</div><div class="t-yr">20 giugno</div>
             <div class="t-dot" style="background:var(--rosso)"></div>
           </div>
-          <div class="t-mark bw" style="left:89.6%">
+          <div class="t-mark bw" style="left:69.2%">
             <div class="t-dot" style="background:var(--rosso)"></div>
-            <div class="t-lbl">Assemblea nazionale costituente</div><div class="t-yr">9 luglio</div>
+            <div class="t-lbl">Costituente</div><div class="t-yr">9 luglio</div>
+          </div>
+          <div class="t-mark" style="left:71.1%"><div class="t-dot" style="background:var(--rosso)"></div></div>
+          <div class="t-mark" style="left:71.1%;bottom:calc(100% + 48px)">
+            <div class="t-lbl">Presa della Bastiglia</div><div class="t-yr">14 luglio</div>
+          </div>
+          <div class="t-mark" style="left:78.8%">
+            <div class="t-lbl">Fine dei privilegi</div><div class="t-yr">4 agosto</div>
+            <div class="t-dot" style="background:var(--verde)"></div>
+          </div>
+          <div class="t-mark bw" style="left:86.8%">
+            <div class="t-dot" style="background:var(--perg)"></div>
+            <div class="t-lbl">Dichiarazione dei diritti</div><div class="t-yr">26 agosto</div>
           </div>
         </div>
       </div>
@@ -471,7 +531,7 @@ em { font-style: italic; }
         <div class="sec-label sl-gold">Le tappe della rivoluzione</div>
         <ul class="art-list">
           <li class="art on"><a href="#verso-1789"><div class="art-n">Parte 1 · gennaio–luglio 1789</div><div class="art-t">Verso la rivoluzione</div><div class="art-s">Dai Tre Stati all'Assemblea nazionale costituente</div></a></li>
-          <li class="art"><div class="art-n">Parte 2</div><div class="art-t">In preparazione</div></li>
+          <li class="art on"><a href="#bastiglia-diritti"><div class="art-n">Parte 2 · 14 luglio–26 agosto 1789</div><div class="art-t">Dalla Bastiglia ai diritti</div><div class="art-s">Presa della Bastiglia, 4 agosto, Dichiarazione dei diritti</div></a></li>
           <li class="art"><div class="art-n">Parte 3</div><div class="art-t">In preparazione</div></li>
           <li class="art"><div class="art-n">Parte 4</div><div class="art-t">In preparazione</div></li>
         </ul>
@@ -675,6 +735,124 @@ em { font-style: italic; }
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════ PARTE 2 -->
+<section class="panel" id="bastiglia-diritti" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-rosso">
+      <div class="band-kicker">14 luglio – 26 agosto 1789</div>
+      <h2 class="band-title">Dalla Bastiglia ai diritti</h2>
+      <div class="band-aka">La presa della Bastiglia, la fine dei privilegi, la Dichiarazione dei diritti</div>
+    </div>
+    <!-- SLOT: immagine della presa della Bastiglia (testata) -->
+
+    <div class="card" id="tre-rivoluzioni">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Tre rivoluzioni in una</div>
+        <p>Nell'Assemblea costituente il popolo non è rappresentato. Non è un caso, quindi, che la Rivoluzione francese sia il risultato di almeno tre sollevazioni distinte.</p>
+        <div class="fz-grid">
+          <div class="fz" style="--c:var(--blu)"><div class="fz-t">Parlamentare</div><div class="fz-k">Versailles · l'Assemblea</div><p>Quella vista finora: coinvolge più la borghesia intellettuale che il popolo.</p></div>
+          <div class="fz" style="--c:var(--rosso)"><div class="fz-t">Sanculotta</div><div class="fz-k">Parigi · la città</div><p>Il popolo di Parigi, protagonista della presa della Bastiglia, si aggiunge alle lotte della borghesia. Una carestia aveva fatto salire i prezzi dei beni di prima necessità, come il pane.</p></div>
+          <div class="fz" style="--c:var(--verde)"><div class="fz-t">Contadina</div><div class="fz-k">Le campagne · tutta la Francia</div><p>Rivolte che si allargano a macchia d'olio, estranee alle richieste della borghesia e senza una direzione precisa, ma unite dall'odio verso i privilegiati.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="def-box d-rosso">
+      <div class="def-tag">Parola chiave</div>
+      <div class="def-term">Sanculotti</div>
+      <p>Dal francese <em>sans-culottes</em>, «senza culotte»: le <em>culotte</em> erano i calzoni al ginocchio tipici dell'abbigliamento nobiliare. Così gli aristocratici chiamavano i ceti popolari delle città: salariati e piccoli artigiani, che vestivano la <em>carmagnole</em>, una giacca corta, portavano le bretelle e un berretto rosso.</p>
+    </div>
+
+    <div class="card" id="bastiglia">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">La presa della Bastiglia · 14 luglio 1789</div>
+        <p>Mentre l'Assemblea costituente lavora, a Parigi scoppiano una serie di tumulti: alcuni nascono spontaneamente dai ceti popolari, altri sono aizzati dai capi rivoluzionari. Il più importante è quello del 14 luglio, l'evento che più di ogni altro è associato alla Rivoluzione francese.</p>
+        <div class="phase-list" style="margin-top:.8rem">
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">1</span>
+            <div class="phase-text"><strong>La folla davanti alla fortezza</strong><span>Una folla di parigini si raduna davanti alla Bastiglia, vecchia fortezza-prigione, per impadronirsi delle armi.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">2</span>
+            <div class="phase-text"><strong>Le trattative</strong><span>Una breve parentesi pacifica.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">3</span>
+            <div class="phase-text"><strong>L'assalto</strong><span>La folla sfonda i cancelli, libera alcuni prigionieri e prende le armi. L'impresa è facilitata dalla guarnigione: vecchi veterani, molti invalidi o incapaci di combattere.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">4</span>
+            <div class="phase-text"><strong>L'esecuzione</strong><span>Il comandante della fortezza viene portato fuori e decapitato in pubblica piazza.</span></div>
+          </div>
+        </div>
+        <!-- SLOT: dipinto della presa della Bastiglia -->
+        <p style="margin-top:1rem">La prigione in sé contava poco: sarebbe stata comunque smantellata e al momento dell'assalto era quasi vuota. Ma la sua importanza simbolica era enorme, perché era vista come l'incarnazione del potere tirannico dell'assolutismo.</p>
+      </div>
+    </div>
+
+    <div class="card" id="simbolo">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Perché la Bastiglia è il simbolo della rivoluzione</div>
+        <p>A prima vista sembra una sollevazione come le altre. Non lo è: lascia un messaggio più profondo, di cui forse i suoi stessi protagonisti non erano consapevoli. A colpire è l'esecuzione pubblica di un rappresentante dello Stato.</p>
+        <div class="sov">
+          <div class="sov-col">
+            <div class="sov-k">Prima</div>
+            <div class="sov-t">Il sovrano</div>
+            <p>È l'autorità sovrana a giustiziare pubblicamente i criminali.</p>
+          </div>
+          <div class="sov-arr" aria-hidden="true">→</div>
+          <div class="sov-col sov-new">
+            <div class="sov-k">14 luglio 1789</div>
+            <div class="sov-t">Il popolo</div>
+            <p>È il popolo a «fare giustizia» in pubblico: un potere considerato illegittimo viene sostituito da uno considerato legittimo, che rivendica per sé la sovranità.</p>
+          </div>
+        </div>
+        <p style="margin-top:1rem">Per questo la presa della Bastiglia, insieme all'occupazione del municipio di Parigi, è, nonostante la sua ferocia, l'evento che più di ogni altro simboleggia la Rivoluzione.</p>
+      </div>
+    </div>
+
+    <div class="card" id="guardia-nazionale">
+      <div class="card-body">
+        <div class="sec-label sl-blu">La Guardia Nazionale e la «grande paura»</div>
+        <p>I tumulti portarono alla nascita di una milizia cittadina, la <strong>Guardia Nazionale</strong>, affidata al marchese di <strong>La Fayette</strong> (1757–1834), che si era già distinto nella Rivoluzione americana, combattendo fino alla vittoria di Yorktown. L'esempio fu imitato in molte città francesi.</p>
+        <p>Nelle campagne si diffuse intanto un'ondata di panico, la <strong>«grande paura»</strong>: corse voce che bande di briganti al soldo degli aristocratici stessero per attaccare i villaggi, e i contadini insorsero, assaltando i castelli. Questi moti contadini preoccupavano anche i borghesi del Terzo Stato.</p>
+        <a class="xlink" href="../la-rivoluzione-americana/#personaggi">↗ La Fayette in America <small>· Rivoluzione americana</small></a>
+      </div>
+    </div>
+
+    <div class="card" id="quattro-agosto">
+      <div class="card-body">
+        <div class="sec-label sl-verde">L'abolizione dei privilegi feudali · 4 agosto 1789</div>
+        <p>Per fermare le sollevazioni contadine, l'Assemblea nazionale costituente approvò una serie di decreti, il 4 agosto 1789:</p>
+        <ul class="cause-list" style="margin-top:.8rem">
+          <li class="cause-item"><span class="cause-num" style="background:var(--verde-light);color:var(--verde);border-color:var(--verde-mid)">1</span><span>l'abolizione delle <em>corvées</em>, le prestazioni di lavoro gratuito dovute al signore;</span></li>
+          <li class="cause-item"><span class="cause-num" style="background:var(--verde-light);color:var(--verde);border-color:var(--verde-mid)">2</span><span>l'abolizione di altri obblighi feudali.</span></li>
+        </ul>
+        <div class="ns-foot" style="margin-top:1rem"><strong>Un'abolizione a metà.</strong> Molti obblighi si potevano cancellare solo pagando un riscatto, che la maggior parte dei contadini non poteva permettersi. Le agitazioni continuarono per altri tre anni.</div>
+        <p style="margin-top:1rem">Pochi mesi dopo, nel dicembre 1789, l'Assemblea divise il territorio nazionale in <strong>83 dipartimenti</strong>, le nuove circoscrizioni amministrative.</p>
+      </div>
+    </div>
+
+    <div class="decl" id="dichiarazione-diritti">
+      <div class="decl-k">26 agosto 1789 · Assemblea nazionale costituente</div>
+      <div class="decl-t">La Dichiarazione dei diritti dell'uomo e del cittadino</div>
+      <div class="decl-s">Approvata su proposta di La Fayette e ispirata alla Dichiarazione d'indipendenza americana. È un testo breve, di 17 articoli, ma contiene innovazioni profonde.</div>
+      <div class="dr-ctrl" role="group" aria-label="Evidenzia un gruppo di articoli">
+        <button class="dr-b" data-g="ind" aria-pressed="false">Diritti dell'individuo</button>
+        <button class="dr-b" data-g="naz" aria-pressed="false">Poteri della nazione</button>
+      </div>
+      <div class="dr-grid" id="drGrid"></div>
+      <div class="dr-txt">
+        <p><strong>L'individuo.</strong> Un primo gruppo di articoli tutela i cittadini come singoli: li protegge dagli abusi della legge, garantisce la loro sicurezza e la loro proprietà, assicura la libertà di espressione.</p>
+        <p><strong>La nazione.</strong> Un secondo gruppo attribuisce i poteri politici fondamentali a un soggetto collettivo, la nazione. È il primo grande testo politico che ne definisce le prerogative: la sovranità non appartiene a un singolo, come il re, né a un corpo particolare, come la nobiltà, ma alla nazione nel suo insieme.</p>
+        <p><strong>La volontà generale.</strong> L'articolo 6 definisce la legge come espressione della «volontà generale», un'espressione presa dal <em>Contratto sociale</em> di Rousseau. La Dichiarazione però non impone per forza una democrazia diretta: ammette che la volontà generale si formi anche attraverso dei rappresentanti.</p>
+        <p class="dr-src">Analisi della struttura della Dichiarazione rielaborata da A. M. Banti, <em>Il senso del tempo</em>, vol. 2, Laterza, Roma-Bari 2013, p. 255.</p>
+      </div>
+      <a class="xlink" href="../la-rivoluzione-americana/#dichiarazione">↗ La Dichiarazione d'indipendenza (1776) <small>· Rivoluzione americana</small></a>
+    </div>
+  </div>
+</section>
+
 <script>
 {
 /* ── Tab switching + #hash ── */
@@ -725,6 +903,25 @@ document.getElementById('vOrdine').addEventListener('click', () => setVoto(false
 document.getElementById('vTesta').addEventListener('click', () => setVoto(true));
 setVoto(false);
 
+
+/* ── Dichiarazione dei diritti: gruppi di articoli ── */
+const IND = [1, 2, 4, 5, 7, 8, 9, 10, 11, 17], NAZ = [3, 6, 12, 13, 14, 15, 16];
+const drGrid = document.getElementById('drGrid');
+drGrid.innerHTML = Array.from({ length: 17 }, (_, i) => `<div class="dr-a" data-n="${i + 1}" title="Articolo ${i + 1}">${i + 1}</div>`).join('');
+function drShow(g) {
+  document.querySelectorAll('.dr-b').forEach(b => b.setAttribute('aria-pressed', b.dataset.g === g));
+  drGrid.querySelectorAll('.dr-a').forEach(c => {
+    const n = +c.dataset.n, inI = IND.includes(n), inN = NAZ.includes(n);
+    c.className = 'dr-a';
+    if (!g) { c.classList.add(inI && inN ? 'both' : inI ? 'ind' : inN ? 'naz' : 'x'); return; }
+    const hit = g === 'ind' ? inI : inN;
+    c.classList.add(hit ? g : 'dim');
+  });
+}
+let drCur = null;
+document.querySelectorAll('.dr-b').forEach(b => b.addEventListener('click', () => { drCur = drCur === b.dataset.g ? null : b.dataset.g; drShow(drCur); }));
+drShow(null);
+
 window.addEventListener('hashchange', openFromHash);
 openFromHash();
 
@@ -765,7 +962,7 @@ function addTtsBtn(card) {
   btn.className = 'tts-btn'; btn.textContent = '▶ Ascolta';
   btn.addEventListener('click', () => {
     const clone = card.cloneNode(true);
-    clone.querySelectorAll('.tts-btn, .xlink, .bars, .vote, .vote-ctrl, .fn-ref, .fn-list, figure, .fz-axis').forEach(e => e.remove());
+    clone.querySelectorAll('.tts-btn, .xlink, .bars, .vote, .vote-ctrl, .fn-ref, .fn-list, figure, .fz-axis, .dr-grid, .dr-ctrl').forEach(e => e.remove());
     speakText(clone.textContent.replace(/\s+/g, ' ').trim(), btn);
   });
   label.after(btn);
