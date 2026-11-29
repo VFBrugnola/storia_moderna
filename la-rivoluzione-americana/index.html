@@ -1007,6 +1007,53 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .pp-t { font-family: 'IM Fell English', Georgia, serif; font-size: 18px; margin: 1px 0 4px; color: #11141A; }
 .leaflet-container .leaflet-control-attribution { font-size: 10px; }
 
+
+/* ── Personaggi (come la Rivoluzione russa) ── */
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
+.pg-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; text-align: left;
+  font: inherit; color: inherit; padding: 0; width: 100%;
+}
+.pg-card:hover, .pg-card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px var(--shadow); border-color: #4A5162; }
+.pg-header { padding: 1rem; display: flex; gap: .85rem; align-items: center; border-bottom: 1px solid var(--border); }
+.pg-avatar {
+  width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'IM Fell English', Georgia, serif; font-size: 1.15rem; color: #fff; flex-shrink: 0; overflow: hidden;
+}
+.pg-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.pg-nome { font-family: 'Libre Baskerville', Georgia, serif; font-size: .95rem; color: var(--fg); line-height: 1.2; }
+.pg-cognome { font-family: 'IM Fell English', Georgia, serif; font-size: 1.35rem; line-height: 1.15; }
+.pg-anni { font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--fg3); margin-top: .1rem; font-variant-numeric: tabular-nums; }
+.pg-body { padding: .8rem 1rem 1rem; }
+.pg-ruolo { font-size: .8rem; color: var(--fg2); line-height: 1.45; margin-bottom: .55rem; }
+.pg-label {
+  display: inline-block; font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; padding: .18rem .55rem; border-radius: 20px; color: #fff;
+}
+.pg-bio-short {
+  font-size: .8rem; color: var(--fg3); margin-top: .55rem; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 900; display: none; align-items: center; justify-content: center; padding: 1rem; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--card); border: 1px solid var(--border); border-radius: 10px; width: min(560px, 100%); max-height: 88vh; overflow: auto; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+.modal-hdr { display: flex; gap: .9rem; align-items: center; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--border); position: relative; }
+.modal-hdr .pg-avatar { width: 64px; height: 64px; font-size: 1.3rem; }
+.modal-nome { font-family: 'IM Fell English', Georgia, serif; font-size: 1.45rem; line-height: 1.15; color: var(--fg); }
+.modal-close {
+  position: absolute; top: .7rem; right: .7rem; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg3); color: var(--fg2); border: 1px solid var(--border); cursor: pointer; font-size: .9rem;
+}
+.modal-close:hover { color: var(--fg); }
+.modal-body { padding: 1.1rem 1.2rem 1.3rem; }
+.modal-ruolo { font-family: 'Inter', sans-serif; font-size: .72rem !important; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--fg3); margin-bottom: .5rem; }
+.modal-bio { font-size: .92rem; line-height: 1.7; color: var(--fg); }
+.modal-dati { display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); font-size: .84rem; }
+.modal-dati dt { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--fg3); padding-top: .15rem; }
+.modal-dati dd { color: var(--fg2); }
+@media (max-width: 480px) { .modal-dati { grid-template-columns: 1fr; } .modal-dati dd { margin-bottom: .4rem; } }
+
 /* ── Header band colori ── */
 .band { color: #10131A; }
 
@@ -1128,6 +1175,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <button class="tab-btn t-rosso" data-panel="rottura" role="tab">Verso la rottura</button>
     <button class="tab-btn t-perg" data-panel="indipendenza" role="tab">L'Indipendenza</button>
     <button class="tab-btn t-blu" data-panel="guerra" role="tab">La guerra</button>
+    <button class="tab-btn t-ov" data-panel="personaggi" role="tab">Personaggi</button>
   </nav>
 </header>
 
@@ -1479,6 +1527,35 @@ svg.leaflet-image-layer.leaflet-interactive path {
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════ PERSONAGGI -->
+<section class="panel" id="personaggi" role="tabpanel">
+  <div class="panel-inner">
+    <h2>Personaggi</h2>
+    <p class="panel-lead">I protagonisti della Rivoluzione americana. Clicca su una scheda per aprirla.</p>
+    <div class="pg-grid" id="pgGrid"></div>
+  </div>
+</section>
+
+<div class="modal-bg" id="pgModal" role="dialog" aria-modal="true" aria-labelledby="pgmNome">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="pg-avatar" id="pgmAvatar"></div>
+      <div>
+        <div class="modal-nome" id="pgmNome"></div>
+        <div class="pg-anni" id="pgmAnni"></div>
+        <div id="pgmLabel" style="margin-top:.3rem"></div>
+      </div>
+      <button class="modal-close" id="pgmClose" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-ruolo" id="pgmRuolo"></p>
+      <div class="modal-bio" id="pgmBio"></div>
+      <dl class="modal-dati" id="pgmDati"></dl>
+      <div id="pgmLink"></div>
+    </div>
+  </div>
+</div>
+
 <script src="lib/leaflet.js"></script>
 <script src="data/mappa-dati.js"></script>
 <script>
@@ -1573,6 +1650,81 @@ function initMappa() {
     on ? g.addTo(mappa) : mappa.removeLayer(g);
   }));
 }
+
+
+/* ── Personaggi ── */
+const PERSONAGGI = [
+  { nome: 'George', cognome: 'Washington', anni: '1732 – 1799', iniziali: 'GW', colore: '#3E6AA8', label: 'Indipendentisti',
+    ruolo: 'Generale delle truppe indipendentiste e primo presidente degli Stati Uniti d\u2019America',
+    bio: 'Guidò l\u2019esercito dei coloni indipendentisti, un esercito di volontari, contro truppe inglesi più numerose e disciplinate. Disponendo di forze inadeguate, adottò la tattica della guerriglia, evitando scontri frontali che sarebbero stati fatali. Secondo la tradizione, fu lui a commissionare alla sarta Betsy Ross la prima bandiera americana, nel 1777.',
+    dati: [['Comando', 'Esercito indipendentista'], ['Tattica', 'Guerriglia, niente scontri frontali'], ['Dopo la guerra', 'Primo presidente degli Stati Uniti']],
+    link: ['#guerra', 'La guerra'] },
+  { nome: 'Thomas', cognome: 'Jefferson', anni: '1743 – 1826', iniziali: 'TJ', colore: '#8A6A2E', label: 'Dichiarazione',
+    ruolo: 'Autore della Dichiarazione di indipendenza',
+    bio: 'Redasse con Benjamin Franklin la Dichiarazione di indipendenza, approvata dal Congresso continentale il 4 luglio 1776. Il testo giustifica la rottura con la Gran Bretagna, sancisce la forma repubblicana del nuovo Paese, afferma che ogni individuo ha per natura diritto alla libertà e alla felicità e che i governi devono poggiare sul consenso dei governati.',
+    dati: [['Opera', 'Dichiarazione di indipendenza'], ['Data', '4 luglio 1776'], ['Insieme a', 'Benjamin Franklin']],
+    link: ['#dichiarazione', 'La Dichiarazione'] },
+  { nome: 'Benjamin', cognome: 'Franklin', anni: '1706 – 1790', iniziali: 'BF', colore: '#8A6A2E', label: 'Dichiarazione',
+    ruolo: 'Coautore della Dichiarazione di indipendenza',
+    bio: 'Insieme a Thomas Jefferson redasse la Dichiarazione di indipendenza, approvata il 4 luglio 1776. Secondo una concezione liberale e borghese della politica e dei rapporti sociali, la Dichiarazione cancella la nobiltà di sangue e fonda il governo sul consenso dei governati.',
+    dati: [['Opera', 'Dichiarazione di indipendenza'], ['Data', '4 luglio 1776'], ['Insieme a', 'Thomas Jefferson']],
+    link: ['#dichiarazione', 'La Dichiarazione'] },
+  { nome: 'Samuel', cognome: 'Adams', anni: '1722 – 1803', iniziali: 'SA', colore: '#A8463E', label: 'Sons of Liberty',
+    ruolo: 'Capo dei Sons of Liberty',
+    bio: 'Guidò i Sons of Liberty, i coloni che nel 1773 risposero al Tea Act travestendosi da nativi americani e rovesciando in mare un intero carico di tè inglese: il Boston Tea Party. La Gran Bretagna reagì imponendo l\u2019embargo al porto di Boston e mettendo sotto controllo la vita politica americana.',
+    dati: [['Evento', 'Boston Tea Party, 1773'], ['Contro', 'Il Tea Act']],
+    link: ['#rottura', 'Verso la rottura'] },
+  { nome: 'Marchese di', cognome: 'La Fayette', anni: '1757 – 1834', iniziali: 'LF', colore: '#5B6B8C', label: 'Alleati francesi',
+    ruolo: 'Ufficiale francese al fianco di Washington',
+    bio: 'Nobile e ufficiale francese, combatté come volontario nell\u2019esercito indipendentista al fianco di George Washington. È il volto del sostegno della Francia alla causa americana, che accompagnò l\u2019aiuto finanziario francese agli indipendentisti.',
+    dati: [['Nome', 'Gilbert du Motier'], ['Schieramento', 'Volontario con gli indipendentisti']],
+    link: ['#guerra', 'La guerra'] }
+];
+const pgGrid = document.getElementById('pgGrid');
+pgGrid.innerHTML = PERSONAGGI.map((p, i) => `
+  <button class="pg-card" data-i="${i}" aria-haspopup="dialog">
+    <div class="pg-header">
+      <div class="pg-avatar" style="background:${p.colore}">${p.img ? `<img src="${p.img}" alt="">` : p.iniziali}</div>
+      <div>
+        <div class="pg-nome">${p.nome}</div>
+        <div class="pg-cognome" style="color:${p.colore === '#8A6A2E' ? '#D9B36A' : p.colore === '#3E6AA8' ? '#8DB3EC' : p.colore === '#A8463E' ? '#F08A80' : '#A9B6D3'}">${p.cognome}</div>
+        <div class="pg-anni">${p.anni}</div>
+      </div>
+    </div>
+    <div class="pg-body">
+      <div class="pg-ruolo">${p.ruolo}</div>
+      <span class="pg-label" style="background:${p.colore}">${p.label}</span>
+      <div class="pg-bio-short">${p.bio}</div>
+    </div>
+  </button>`).join('');
+const pgModal = document.getElementById('pgModal');
+let pgLast = null;
+function apriPg(p, from) {
+  pgLast = from;
+  const av = document.getElementById('pgmAvatar');
+  av.style.background = p.colore;
+  av.innerHTML = p.img ? `<img src="${p.img}" alt="">` : p.iniziali;
+  document.getElementById('pgmNome').textContent = p.nome + ' ' + p.cognome;
+  document.getElementById('pgmAnni').textContent = p.anni;
+  document.getElementById('pgmLabel').innerHTML = `<span class="pg-label" style="background:${p.colore}">${p.label}</span>`;
+  document.getElementById('pgmRuolo').textContent = p.ruolo;
+  document.getElementById('pgmBio').textContent = p.bio;
+  document.getElementById('pgmDati').innerHTML = p.dati.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  document.getElementById('pgmLink').innerHTML = p.link ? `<a class="xlink" href="${p.link[0]}">↗ ${p.link[1]}</a>` : '';
+  pgModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('pgmClose').focus();
+}
+function chiudiPg() {
+  pgModal.classList.remove('open');
+  document.body.style.overflow = '';
+  if (pgLast) pgLast.focus();
+}
+pgGrid.querySelectorAll('.pg-card').forEach(c => c.addEventListener('click', () => apriPg(PERSONAGGI[+c.dataset.i], c)));
+document.getElementById('pgmClose').addEventListener('click', chiudiPg);
+pgModal.addEventListener('click', e => { if (e.target === pgModal) chiudiPg(); });
+document.getElementById('pgmLink').addEventListener('click', e => { if (e.target.closest('a')) chiudiPg(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pgModal.classList.contains('open')) chiudiPg(); });
 
 window.addEventListener('hashchange', openFromHash);
 openFromHash();
