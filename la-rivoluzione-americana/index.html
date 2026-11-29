@@ -287,6 +287,7 @@ em { font-style: italic; }
 
 /* ── Immagini ── */
 .fig-img { margin: 1.2rem auto; max-width: 460px; }
+.fig-img.fig-wide { max-width: 728px; }
 .fig-img img {
   display: block; width: 100%; height: auto; border-radius: 6px;
   border: 1px solid var(--border); box-shadow: 0 2px 10px var(--shadow);
@@ -1416,7 +1417,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <p>I coloni risposero al comportamento intimidatorio della madrepatria con il <strong>boicottaggio delle merci</strong>, accompagnato da un contrabbando capillare. Il boicottaggio ebbe gravi conseguenze sulla Compagnia delle Indie Orientali.</p>
         <p>L'Inghilterra corse ai ripari con il <strong>Tea Act</strong> (1773), che obbligava le colonie ad acquistare il tè soltanto dalla madrepatria. La risposta fu immediata: i <em>Sons of Liberty</em>, guidati da Samuel Adams e travestiti da nativi americani, rovesciarono in mare un intero carico di tè inglese.</p>
         <p>La Gran Bretagna reagì imponendo l'embargo al porto di Boston e mettendo sotto controllo la vita politica americana.</p>
-        <!-- SLOT: illustrazione del lancio in mare del tè -->
+        <figure class="fig-img fig-wide">
+          <img src="img/boston-tea-party.jpg" alt="Illustrazione a colori: coloni americani su un molo e su scialuppe gettano in mare le casse di tè da una nave inglese; sventolano una bandiera britannica e una a stelle e strisce" width="728" height="411" loading="lazy">
+          <figcaption>Un'illustrazione raffigurante il lancio in mare del tè inglese ad opera dei coloni americani.</figcaption>
+        </figure>
       </div>
     </div>
   </div>
