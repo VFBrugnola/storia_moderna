@@ -39,7 +39,9 @@ storia_moderna/
 │   └── img/
 └── la-rivoluzione-americana/
     ├── index.html
-    └── img/
+    ├── img/
+    ├── data/mappa-dati.js            # Confini per la mappa delle tredici colonie
+    └── lib/leaflet.js                # Leaflet 1.9.4, incluso per funzionare anche offline
 ```
 
 Ogni dashboard è un file HTML **self-contained**: nessuna dipendenza da file JS o CSS esterni al repo. I dati sono inlineati direttamente nello script.
@@ -61,6 +63,11 @@ Ogni tab e alcune card hanno un indirizzo diretto tramite `#`: ad esempio `le-ri
 2. Inserire un `index.html` self-contained con dati inline e il link `← Storia moderna` nell'header
 3. Aggiungere la card nell'`index.html` dell'hub, nella sezione del secolo giusto
 4. Fare il push — GitHub Pages deploya automaticamente
+
+## Materiali di terzi
+
+- **Leaflet 1.9.4** — © Vladimir Agafonkin, licenza BSD-2-Clause (nota di copyright conservata in `lib/leaflet.js`).
+- **Confini geografici** — Natural Earth (pubblico dominio) tramite `world-atlas`; confini degli Stati USA dal Census Bureau (pubblico dominio) tramite `us-atlas`. Le tredici colonie sono ricalcate sui confini degli Stati attuali: è una semplificazione didattica.
 
 ## Licenza
 
