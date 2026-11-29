@@ -480,6 +480,30 @@ em { font-style: italic; }
 .p3 { background: var(--perg); color: #2A2216; }
 .p2 { background: var(--perg-mid); color: var(--fg); }
 .p1 { background: var(--bg3); color: var(--fg2); border: 1px dashed var(--border); }
+
+/* ── Parte 4 ── */
+.cmp { margin-top: 1rem; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; font-size: .85rem; }
+.cmp-h, .cmp-r { display: grid; grid-template-columns: 1.1fr 1fr 1fr; }
+.cmp-h span, .cmp-r span { padding: .6rem .8rem; }
+.cmp-h { background: var(--bg3); font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.cmp-h span:nth-child(2) { color: var(--perg); }
+.cmp-h span:nth-child(3) { color: var(--blu); }
+.cmp-r { border-top: 1px solid var(--border); }
+.cmp-r span:first-child { font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 600; color: var(--fg3); text-transform: uppercase; letter-spacing: .05em; }
+.cmp-r span:nth-child(2) { color: var(--fg2); }
+.cmp-r span:nth-child(3) { color: var(--fg); background: var(--blu-light); }
+@media (max-width: 560px) { .cmp-h span:first-child { display: none; } .cmp-h { grid-template-columns: 1fr 1fr; } .cmp-r { grid-template-columns: 1fr 1fr; } .cmp-r span:first-child { grid-column: 1 / -1; padding-bottom: 0; } }
+.cal { margin-top: 1rem; border-radius: 8px; padding: .9rem 1rem; background: var(--perg-light); border: 1px solid var(--perg-mid); }
+.cal-k { font-family: 'IM Fell English', Georgia, serif; font-size: 1.25rem; color: var(--perg); margin-bottom: .2rem; }
+.cal p { font-size: .86rem !important; color: var(--fg2); }
+.gt { display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: .6rem; margin-top: 1rem; align-items: stretch; }
+@media (max-width: 640px) { .gt { grid-template-columns: 1fr; } }
+.gt-c { border-radius: 8px; padding: .9rem 1rem; background: var(--bg2); border: 1px solid var(--border); border-top: 3px solid var(--c); }
+.gt-mid { background: var(--perg-light); border-color: var(--perg-mid); border-top-color: var(--perg); text-align: center; }
+.gt-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.35rem; color: var(--c); }
+.gt-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); margin-bottom: .35rem; }
+.gt-c p { font-size: .85rem !important; color: var(--fg2); }
+.gt-end { margin-top: .6rem; font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 600; color: var(--rosso); }
 </style>
 </head>
 <body>
@@ -498,6 +522,7 @@ em { font-style: italic; }
     <button class="tab-btn t-blu" data-panel="verso-1789" role="tab">1789 · Verso la rivoluzione</button>
     <button class="tab-btn t-rosso" data-panel="bastiglia-diritti" role="tab">1789 · Dalla Bastiglia ai diritti</button>
     <button class="tab-btn t-perg" data-panel="monarchia-costituzionale" role="tab">1789–1791 · La monarchia costituzionale</button>
+    <button class="tab-btn t-rosso" data-panel="terrore" role="tab">1792–1794 · La repubblica e il Terrore</button>
   </nav>
 </header>
 
@@ -505,7 +530,7 @@ em { font-style: italic; }
 <section class="panel active" id="panoramica" role="tabpanel">
   <div class="panel-inner">
     <h2>La Rivoluzione francese</h2>
-    <p class="panel-lead">Una Francia ancora agricola, divisa in tre Stati e stremata dai debiti: nel 1789 la convocazione degli Stati Generali apre la crisi che porterà alla demolizione dell'assolutismo.</p>
+    <p class="panel-lead">Una Francia ancora agricola, divisa in tre Stati e stremata dai debiti: nel 1789 la convocazione degli Stati Generali apre una crisi che in cinque anni porta dalla monarchia assoluta alla monarchia costituzionale, poi alla repubblica e al Terrore.</p>
 
     <div class="timeline-box">
       <div class="rot-title" style="color:var(--blu);margin-bottom:.2rem">Verso la rivoluzione · 1776–1789</div>
@@ -588,6 +613,41 @@ em { font-style: italic; }
           </div>
         </div>
       </div>
+      <div class="rot-title" style="color:var(--rosso);margin:1.4rem 0 .2rem">La repubblica e il Terrore · 1792–1794</div>
+      <div class="tl-track" style="min-width:820px">
+        <!-- 1 gennaio 1792 = 0%, 1 settembre 1794 = 100% (32 mesi) -->
+        <div class="tl-axis">
+          <div class="t-span" style="left:64.2%;width:32.4%;background:var(--rosso);opacity:.4"></div>
+          <div class="t-mark" style="left:11.4%">
+            <div class="t-lbl">Guerra all'Austria</div><div class="t-yr">aprile 1792</div>
+            <div class="t-dot" style="background:var(--rosso)"></div>
+          </div>
+          <div class="t-mark bw" style="left:27.2%">
+            <div class="t-dot" style="background:var(--blu)"></div>
+            <div class="t-lbl">Valmy · repubblica</div><div class="t-yr">settembre 1792</div>
+          </div>
+          <div class="t-mark" style="left:39.7%">
+            <div class="t-lbl">Esecuzione di Luigi XVI</div><div class="t-yr">21 gennaio 1793</div>
+            <div class="t-dot" style="background:var(--rosso)"></div>
+          </div>
+          <div class="t-mark bw" style="left:53.3%">
+            <div class="t-dot" style="background:var(--blu)"></div>
+            <div class="t-lbl">Girondini arrestati</div><div class="t-yr">2 giugno 1793</div>
+          </div>
+          <div class="t-mark" style="left:64.2%">
+            <div class="t-lbl">Legge dei sospetti</div><div class="t-yr">settembre 1793</div>
+            <div class="t-dot" style="background:var(--rosso)"></div>
+          </div>
+          <div class="t-mark bw" style="left:84.8%">
+            <div class="t-dot" style="background:var(--blu)"></div>
+            <div class="t-lbl">Danton ghigliottinato</div><div class="t-yr">aprile 1794</div>
+          </div>
+          <div class="t-mark" style="left:96.6%">
+            <div class="t-lbl">Caduta di Robespierre</div><div class="t-yr">27–28 luglio 1794</div>
+            <div class="t-dot" style="background:var(--perg)"></div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -597,7 +657,7 @@ em { font-style: italic; }
           <li class="art on"><a href="#verso-1789"><div class="art-n">Parte 1 · gennaio–luglio 1789</div><div class="art-t">Verso la rivoluzione</div><div class="art-s">Dai Tre Stati all'Assemblea nazionale costituente</div></a></li>
           <li class="art on"><a href="#bastiglia-diritti"><div class="art-n">Parte 2 · 14 luglio–26 agosto 1789</div><div class="art-t">Dalla Bastiglia ai diritti</div><div class="art-s">Presa della Bastiglia, 4 agosto, Dichiarazione dei diritti</div></a></li>
           <li class="art on"><a href="#monarchia-costituzionale"><div class="art-n">Parte 3 · ottobre 1789–settembre 1791</div><div class="art-t">Verso la monarchia costituzionale</div><div class="art-s">Giornate di ottobre, clero, fuga del re, club, Costituzione</div></a></li>
-          <li class="art"><div class="art-n">Parte 4</div><div class="art-t">In preparazione</div></li>
+          <li class="art on"><a href="#terrore"><div class="art-n">Parte 4 · 1792–1794</div><div class="art-t">La repubblica e il Terrore</div><div class="art-s">Guerra, morte del re, Terrore, caduta di Robespierre</div></a></li>
         </ul>
       </div>
     </div>
@@ -1064,6 +1124,194 @@ em { font-style: italic; }
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════ PARTE 4 -->
+<section class="panel" id="terrore" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-rosso">
+      <div class="band-kicker">1792 – 1794</div>
+      <h2 class="band-title">La repubblica e il Terrore</h2>
+      <div class="band-aka">Dalla guerra alla caduta di Robespierre</div>
+    </div>
+    <!-- SLOT: ritratto di Robespierre (testata) -->
+
+    <div class="card" id="radicalizzazione">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">La radicalizzazione della rivoluzione</div>
+        <p>L'Assemblea legislativa del 1791 aveva una maggioranza moderata, ma nel 1792 diversi fattori spingono la rivoluzione verso posizioni più radicali.</p>
+        <div class="cz" style="margin-top:1rem">
+          <div class="cz-t">Le rivolte sociali</div>
+          <p>Proprio perché moderata, la Costituzione del 1791 non soddisfaceva molte richieste dei ceti popolari delle città e delle campagne. Sotto la loro pressione l'Assemblea legislativa confiscò nel 1792 i beni dei nobili emigrati e avviò l'abolizione dei diritti feudali <strong>senza indennizzo</strong>, al contrario di quanto stabilito nel 1789. L'abolizione fu completata nel luglio 1793.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="guerra">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Verso la guerra</div>
+        <p>Le potenze europee guardavano con sospetto alla rivoluzione e temevano il contagio; in Francia cresceva la sensazione che si stessero organizzando contro di essa. L'Assemblea si divise.</p>
+        <div class="fc-grid">
+          <div class="fc fc-conf" style="background:var(--rosso-light);border-color:var(--rosso-mid)">
+            <div class="fc-t" style="color:var(--rosso)">Per la guerra</div>
+            <ul class="dot-list" style="--dot:var(--rosso);margin-top:.5rem">
+              <li><span><strong>I girondini</strong>, guidati da Jacques-Pierre Brissot (1754–1793) e legati al dipartimento della Gironda<!--nota1-->, ricco di interessi commerciali: la guerra avrebbe stimolato i commerci e l'industria bellica.</span></li>
+              <li><span><strong>La Fayette</strong>: le vittorie avrebbero dato prestigio alla rivoluzione.</span></li>
+              <li><span><strong>Luigi XVI</strong>: sperava che l'intervento di Austria e Prussia spezzasse la rivoluzione.</span></li>
+            </ul>
+          </div>
+          <div class="fc fc-fed">
+            <div class="fc-t">Contro la guerra</div>
+            <ul class="dot-list" style="--dot:var(--blu);margin-top:.5rem">
+              <li><span><strong>I giacobini</strong> di Robespierre: temevano che la Francia non fosse pronta a un conflitto di questa portata.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="fine-monarchia">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Dalla guerra alla repubblica</div>
+        <p>Il distacco tra la monarchia e il popolo era ormai profondo: pur avendo brindato alla rivoluzione, il re e la regina erano percepiti come suoi nemici.</p>
+        <div class="phase-list" style="margin-top:.8rem">
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">Apr. 1792</span>
+            <div class="phase-text"><strong>La guerra</strong><span>La Francia dichiara guerra all'Austria, a cui si unisce la Prussia. I primi mesi sono sfavorevoli ai francesi.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">Lug. 1792</span>
+            <div class="phase-text"><strong>La Marsigliese</strong><span>Nasce l'inno nazionale francese: lo cantano i volontari arrivati da Marsiglia, sfilando per Parigi.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">10 ago. 1792</span>
+            <div class="phase-text"><strong>Il re prigioniero</strong><span>Il popolo assalta le Tuileries; il re viene sospeso e imprigionato.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--blu-light);color:var(--blu)">20 set. 1792</span>
+            <div class="phase-text"><strong>Valmy</strong><span>L'esercito rivoluzionario vince i prussiani. La vittoria dà slancio alla rivoluzione e ai sentimenti antimonarchici.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--blu-light);color:var(--blu)">22 set. 1792</span>
+            <div class="phase-text"><strong>La repubblica</strong><span>Come suo primo atto, la nuova assemblea, la Convenzione, abolisce la monarchia e proclama la repubblica.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--perg-light);color:var(--perg)">Nov. 1792</span>
+            <div class="phase-text"><strong>Le prove</strong><span>Vengono ritrovati documenti che dimostrano che il re sabotava la rivoluzione ed era in contatto con gli Stati nemici. Si apre il processo.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">21 gen. 1793</span>
+            <div class="phase-text"><strong>L'esecuzione</strong><span>La Convenzione dichiara il re colpevole quasi all'unanimità; la condanna a morte passa invece con una maggioranza stretta. Luigi XVI viene ghigliottinato.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="coalizione">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Esportare la rivoluzione? La Prima Coalizione</div>
+        <p>Lo slancio di Valmy e di altri successi convinse i girondini a voler esportare la rivoluzione. Le potenze straniere reagirono unendosi nella <strong>Prima Coalizione</strong> (1793–1797):</p>
+        <div class="chip-row">
+          <span class="chip">Inghilterra</span><span class="chip">Prussia</span><span class="chip">Austria</span><span class="chip">Russia</span><span class="chip">Spagna</span>
+          <span class="chip">Regno di Sardegna</span><span class="chip">Regno di Napoli</span><span class="chip">Stato della Chiesa</span>
+        </div>
+        <p style="margin-top:1rem">La guerra cambiò segno: i francesi furono cacciati da alcuni territori che avevano annesso, come il Belgio, e l'idea di esportare la rivoluzione fu per il momento accantonata. I giacobini di Robespierre vi si erano sempre opposti.</p>
+      </div>
+    </div>
+
+    <div class="card" id="vandea">
+      <div class="card-body">
+        <div class="sec-label sl-perg">Le rivolte della Vandea · 1793</div>
+        <p>Nel 1793 scoppiano rivolte contadine nella Vandea, nella Francia occidentale. Sono la prova di quanto la rivoluzione, guidata dalla borghesia e poi dai ceti cittadini, fosse lontana dalle campagne. Le rivolte ebbero carattere controrivoluzionario, anche perché vi si unirono, per opportunismo, nobili e preti refrattari.</p>
+        <p>I problemi interni ed esterni indebolirono molto i girondini: stava per aprirsi la stagione del giacobinismo e del Terrore.</p>
+      </div>
+    </div>
+
+    <div class="card" id="primato-giacobino">
+      <div class="card-body">
+        <div class="sec-label sl-blu">Il primato giacobino · 1793</div>
+        <p>Il Terrore nasce quando il contrasto tra i giacobini di Robespierre e i girondini diventa insanabile. I girondini, promotori della guerra, vengono messi in minoranza, e la Convenzione prende due decisioni importanti:</p>
+        <ul class="cause-list" style="margin-top:.8rem">
+          <li class="cause-item"><span class="cause-num" style="background:var(--blu-light);color:var(--blu);border-color:var(--blu-mid)">1</span><span>istituisce un <strong>Tribunale rivoluzionario</strong> per giudicare chi è sospettato di idee e azioni controrivoluzionarie;</span></li>
+          <li class="cause-item"><span class="cause-num" style="background:var(--blu-light);color:var(--blu);border-color:var(--blu-mid)">2</span><span>fissa un <strong>calmiere sul prezzo del pane</strong>, ciò che i sanculotti chiedevano dall'inizio della rivoluzione.</span></li>
+        </ul>
+        <div class="ns-foot" style="margin-top:1rem;border-left-color:var(--blu)"><strong>2 giugno 1793.</strong> I sanculotti circondano la Convenzione e si fanno consegnare una trentina di deputati girondini. I giacobini restano l'unica forza politica in campo.</div>
+      </div>
+    </div>
+
+    <div class="card" id="costituzione-1793">
+      <div class="card-body">
+        <div class="sec-label sl-blu">La Costituzione del 1793</div>
+        <p>Il nuovo potere giacobino si esprime in una nuova Costituzione, la più radicale del decennio rivoluzionario. Ecco cosa cambia rispetto a quella del 1791:</p>
+        <div class="cmp">
+          <div class="cmp-h"><span></span><span>1791</span><span>1793</span></div>
+          <div class="cmp-r"><span>Forma di Stato</span><span>Monarchia costituzionale</span><span>Repubblica</span></div>
+          <div class="cmp-r"><span>Voto</span><span>Censitario</span><span>Suffragio universale maschile</span></div>
+          <div class="cmp-r"><span>Potere legislativo</span><span>Assemblea eletta dai cittadini più ricchi</span><span>Assemblea eletta da tutti i cittadini maschi</span></div>
+        </div>
+        <p style="margin-top:1rem">Una costituzione così avanzata, però, <strong>non entrò mai in vigore</strong>. Robespierre riteneva che i giacobini dovessero prima consolidare il loro potere e schiacciare il dissenso controrivoluzionario. Il governo fu affidato al <strong>Comitato di salute pubblica</strong>, istituito pochi mesi prima.</p>
+        <p>La Francia era instabile: nel luglio 1793 Marat fu ucciso da Charlotte Corday, una giovane di famiglia nobile vicina ai girondini.</p>
+        <!-- SLOT: dipinto della morte di Marat -->
+      </div>
+    </div>
+
+    <div class="card" id="il-terrore">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Il Terrore giacobino · 1793–1794</div>
+        <p>La stabilizzazione passò per una persecuzione feroce. Con la <strong>legge dei sospetti</strong> (settembre 1793) si poteva arrestare, imprigionare e processare chiunque fosse sospettato di sabotare la rivoluzione. Le accuse si moltiplicarono e i processi divennero sempre più sommari.</p>
+        <div class="big-stat"><b style="color:var(--rosso)">≈ 2.600</b><span>le vittime del Terrore nella sola Parigi. Tra loro l'ex regina Maria Antonietta e il chimico Lavoisier.</span></div>
+      </div>
+    </div>
+
+    <div class="card" id="scristianizzazione">
+      <div class="card-body">
+        <div class="sec-label sl-perg">Anticlericalismo, illuminismo e riforma del calendario</div>
+        <p>Approfittando del clima politico, i cordiglieri di Hébert ottennero riforme di stampo illuminista e anticlericale. Si diffuse un movimento iconoclasta: immagini e simboli religiosi furono distrutti.</p>
+        <div class="fc-grid">
+          <div class="fc fc-conf" style="background:var(--rosso-light);border-color:var(--rosso-mid)"><div class="fc-t" style="color:var(--rosso)">Culto della Ragione</div><p>Promosso dagli hébertisti: al posto della religione, il culto laico della Ragione.</p></div>
+          <div class="fc fc-fed"><div class="fc-t">Culto dell'Essere Supremo</div><p>La proposta più prudente di Robespierre: un culto deista, che riconosceva un Dio senza le Chiese.</p></div>
+        </div>
+        <div class="cal">
+          <div class="cal-k">Il calendario rivoluzionario</div>
+          <p>Gli anni si contano dal <strong>22 settembre 1792</strong>, il giorno della proclamazione della repubblica: è il primo giorno dell'anno I. Il calendario sarà abolito da Napoleone nel 1806.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="grande-terrore">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Il Grande Terrore · 1794</div>
+        <p>Tra i rivoluzionari si formano schieramenti opposti sulla politica persecutoria dei giacobini.</p>
+        <div class="gt">
+          <div class="gt-c" style="--c:var(--blu)"><div class="gt-t">Indulgenti</div><div class="gt-k">Guidati da Danton</div><p>Il Terrore è eccessivo.</p><div class="gt-end">Ghigliottinati, aprile 1794</div></div>
+          <div class="gt-c gt-mid" style="--c:var(--perg)"><div class="gt-t">Robespierre</div><div class="gt-k">Il Comitato di salute pubblica</div><p>Risponde a entrambi con la repressione.</p></div>
+          <div class="gt-c" style="--c:var(--rosso)"><div class="gt-t">Esagerati</div><div class="gt-k">Guidati da Hébert</div><p>Il Terrore è troppo moderato.</p><div class="gt-end">Ghigliottinati, marzo 1794</div></div>
+        </div>
+        <p style="margin-top:1rem">Si può parlare allora di <strong>Grande Terrore</strong>: una persecuzione rivolta non solo ai controrivoluzionari, ma a tutti gli oppositori dei giacobini.</p>
+      </div>
+    </div>
+
+    <div class="card" id="termidoro">
+      <div class="card-body">
+        <div class="sec-label sl-blu">La caduta di Robespierre · Termidoro 1794</div>
+        <div class="phase-list">
+          <div class="phase-item">
+            <span class="py" style="background:var(--blu-light);color:var(--blu)">26 giu. 1794</span>
+            <div class="phase-text"><strong>Fleurus</strong><span>Una vittoria importante dell'esercito francese. Sul fronte esterno la Francia sembra al sicuro: la dittatura giacobina, nata per difendere la rivoluzione, perde la sua giustificazione.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">27 lug. 1794</span>
+            <div class="phase-text"><strong>9 termidoro</strong><span>Robespierre, odiato per la sua politica di terrore, viene accusato di tirannia nella Convenzione e arrestato. È un vero colpo di Stato, organizzato da deputati che temevano di essere le prossime vittime, compresi alcuni ex terroristi, con l'appoggio dei moderati.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">28 lug. 1794</span>
+            <div class="phase-text"><strong>La ghigliottina</strong><span>Robespierre viene ghigliottinato con i suoi più stretti collaboratori.</span></div>
+          </div>
+        </div>
+        <p style="margin-top:1rem">Si apre la fase termidoriana, che porterà al <strong>Direttorio</strong>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <script>
 {
 /* ── Tab switching + #hash ── */
@@ -1173,7 +1421,7 @@ function addTtsBtn(card) {
   btn.className = 'tts-btn'; btn.textContent = '▶ Ascolta';
   btn.addEventListener('click', () => {
     const clone = card.cloneNode(true);
-    clone.querySelectorAll('.tts-btn, .xlink, .bars, .vote, .vote-ctrl, .fn-ref, .fn-list, figure, .fz-axis, .dr-grid, .dr-ctrl, .sov-arr, .c3-a').forEach(e => e.remove());
+    clone.querySelectorAll('.tts-btn, .xlink, .bars, .vote, .vote-ctrl, .fn-ref, .fn-list, figure, .fz-axis, .dr-grid, .dr-ctrl, .sov-arr, .c3-a, .cmp-h').forEach(e => e.remove());
     speakText(clone.textContent.replace(/\s+/g, ' ').trim(), btn);
   });
   label.after(btn);
