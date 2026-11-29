@@ -1098,6 +1098,18 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .def-box.d-cielo { border-left: 4px solid var(--cielo); }
 .tab-btn.t-cielo.active { border-bottom-color: var(--cielo); color: var(--cielo); }
 
+
+/* ── Note a piè di card ── */
+.fn-ref { font-family: 'Inter', sans-serif; font-size: .62em; line-height: 0; margin-left: .1em; }
+.fn-ref a { color: var(--gold); text-decoration: none; font-weight: 600; padding: 0 .1em; }
+.fn-ref a:hover { text-decoration: underline; }
+.fn-list {
+  margin: 1.1rem 0 0; padding: .8rem 0 0 1.3rem; border-top: 1px solid var(--border);
+  font-size: .8rem; color: var(--fg3); line-height: 1.55; display: flex; flex-direction: column; gap: .35rem;
+}
+.fn-list li::marker { font-family: 'Inter', sans-serif; font-weight: 600; color: var(--gold); }
+.fn-list li:target { color: var(--fg); background: var(--gold-pale); border-radius: 4px; }
+
 /* ── Header band colori ── */
 .band { color: #10131A; }
 
@@ -1674,8 +1686,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
             <div class="pw-t">Il Presidente</div>
             <ul>
               <li>Coadiuvato da un Vicepresidente</li>
-              <li>Mandato di quattro anni, rinnovabile una sola volta: un limite fissato per legge nel 1951 (XXII emendamento), prima affidato alla consuetudine inaugurata da Washington</li>
-              <li>Se il Presidente muore, gli subentra il Vicepresidente</li>
+              <li>Mandato di quattro anni, rinnovabile una sola volta: un limite fissato per legge nel 1951 (XXII emendamento), prima affidato alla consuetudine inaugurata da Washington<sup class="fn-ref"><a href="#nota-1" aria-label="Nota 1">1</a></sup></li>
+              <li>Se il Presidente muore, gli subentra il Vicepresidente<sup class="fn-ref"><a href="#nota-2" aria-label="Nota 2">2</a></sup></li>
             </ul>
           </div>
           <div class="pw">
@@ -1690,26 +1702,34 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <div class="pw-rel">
           <div class="pw-rel-t">Come si limitano a vicenda</div>
           <ul>
-            <li><b>Congresso → Presidente</b> Il Congresso non può sfiduciare il Presidente per ragioni politiche: può solo metterlo in stato d'accusa (<em>impeachment</em>) per gravi reati.</li>
+            <li><b>Congresso → Presidente</b> Il Congresso non può sfiduciare il Presidente per ragioni politiche: può solo metterlo in stato d'accusa (<em>impeachment</em>) per gravi reati.<sup class="fn-ref"><a href="#nota-3" aria-label="Nota 3">3</a></sup></li>
             <li><b>Presidente → Corte</b> Il Presidente nomina i giudici, ma serve l'approvazione del Senato; e non può sciogliere la Corte Suprema.</li>
             <li><b>Corte → leggi</b> La Corte Suprema controlla che le nuove leggi rispettino la Costituzione.</li>
           </ul>
         </div>
         <p style="margin-top:1rem">L'ordinamento repubblicano degli Stati Uniti si chiama <strong>presidenziale</strong> perché il Presidente ha vasti poteri.</p>
+        <ol class="fn-list">
+          <li id="nota-1" value="1">Eccezionale il caso di Franklin Delano Roosevelt, eletto quattro volte: fu presidente dal 1933 fino alla morte, nel 1945. Proprio dopo di lui il XXII emendamento fissò per legge il limite dei due mandati.</li>
+          <li id="nota-2" value="2">Un caso noto è l'assassinio di Abraham Lincoln (1865), a cui successe Andrew Johnson. Un altro è l'assassinio di John Fitzgerald Kennedy (1963), a cui successe Lyndon Baines Johnson.</li>
+          <li id="nota-3" value="3">In molti Stati europei, tra cui l'Italia, il governo può invece essere sfiduciato dal Parlamento. Alla sfiducia segue la caduta del governo; la legislatura però non finisce necessariamente: può nascere un nuovo governo con un'altra maggioranza, oppure il Presidente della Repubblica può sciogliere le Camere.</li>
+        </ol>
       </div>
     </div>
 
     <div class="card" id="bill-of-rights">
       <div class="card-body">
         <div class="sec-label sl-cielo">Il Bill of Rights · 1791</div>
-        <p>La Costituzione viene poi corretta su pressione di chi temeva un governo centrale troppo forte: gli antifederalisti, da cui nascerà la parte repubblicana di Jefferson. Nel 1791 vengono approvati dieci emendamenti, scritti da James Madison: il cosiddetto <strong>Bill of Rights</strong>.</p>
+        <p>La Costituzione viene poi corretta su pressione di chi temeva un governo centrale troppo forte: gli antifederalisti, da cui nascerà la parte repubblicana di Jefferson. Nel 1791 vengono approvati dieci emendamenti, scritti da James Madison: il cosiddetto <strong>Bill of Rights</strong>.<sup class="fn-ref"><a href="#nota-4" aria-label="Nota 4">4</a></sup></p>
         <div class="am-grid">
           <div class="am"><div class="am-n">I</div><div><b>Le libertà</b>Religione, petizione, parola e stampa.</div></div>
           <div class="am"><div class="am-n">II</div><div><b>Le armi</b>Il diritto dei cittadini di detenere armi.</div></div>
           <div class="am"><div class="am-n">V–VII</div><div><b>Il processo</b>I diritti dei cittadini in sede processuale.</div></div>
         </div>
         <p style="margin-top:1rem">In genere questi emendamenti nascono dalla volontà di limitare l'ingerenza del governo centrale sui singoli Stati. In questo senso, tipico dell'ideologia repubblicana, la Costituzione assume una sfumatura confederale.</p>
-        <a class="xlink" href="../le-rivoluzioni-inglesi/#esiti-gloriosa">↗ Un altro Bill of Rights: quello inglese del 1689 <small>· Rivoluzioni inglesi</small></a>
+        <ol class="fn-list">
+          <li id="nota-4" value="4">Da non confondere con il Bill of Rights (1689) della seconda Rivoluzione inglese, accettato da Guglielmo III d'Orange appena prima di cingere la corona inglese.</li>
+        </ol>
+        <a class="xlink" href="../le-rivoluzioni-inglesi/#esiti-gloriosa">↗ Il Bill of Rights inglese del 1689 <small>· Rivoluzioni inglesi</small></a>
       </div>
     </div>
 
