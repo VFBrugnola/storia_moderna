@@ -45,6 +45,8 @@ storia_moderna/
 │   └── img/
 └── la-rivoluzione-americana/
     ├── index.html
+    ├── linea-del-tempo.html          # Linea del tempo (app «Linee del tempo»), incorporata nella Panoramica
+    ├── la-rivoluzione-americana.linea.json  # Backup modificabile per l'app
     ├── img/
     ├── data/mappa-dati.js            # Sfondo, tredici colonie ed eventi (dal KML dell'autore)
     └── lib/leaflet.js                # Leaflet 1.9.4, incluso per funzionare anche offline

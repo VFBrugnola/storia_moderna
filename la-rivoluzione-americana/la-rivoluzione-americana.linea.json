@@ -1,0 +1,406 @@
+{
+ "format": "linee-del-tempo",
+ "version": 1,
+ "exportedAt": "2026-11-29T12:22:46",
+ "stories": [
+  {
+   "id": "rivamericana1776",
+   "title": "La Rivoluzione americana",
+   "subtitle": "Dalle tredici colonie alla Costituzione degli Stati Uniti",
+   "intro": "Due secoli in una linea: dalla colonizzazione inglese dell'America settentrionale alla rottura con la madrepatria, dalla guerra d'indipendenza alla nascita degli Stati Uniti.\n\nUsa le frecce o i tasti ← → per scorrere gli eventi. Con ↕ vedi i **sincronismi** di un anno, con ⤢ la vista d'insieme; con + ingrandisci il periodo della rivoluzione.",
+   "cover": null,
+   "eras": [
+    {
+     "title": "La colonizzazione",
+     "from": 1584,
+     "to": 1732,
+     "color": "#5c7a5a"
+    },
+    {
+     "title": "Verso la rottura",
+     "from": 1764,
+     "to": 1775,
+     "color": "#a0522d"
+    },
+    {
+     "title": "Guerra d'indipendenza",
+     "from": 1776,
+     "to": 1783,
+     "color": "#4a6a8a"
+    },
+    {
+     "title": "Nascita degli Stati Uniti",
+     "from": 1784,
+     "to": 1791,
+     "color": "#9a7b2c"
+    }
+   ],
+   "groups": [
+    "Le colonie",
+    "Politica e istituzioni",
+    "Guerra"
+   ],
+   "slides": [
+    {
+     "title": "La Virginia",
+     "kicker": "",
+     "text": "La prima colonia inglese, chiamata così in onore di Elisabetta I, la «regina vergine». Nasce per iniziativa di **Walter Raleigh**, che ottiene dalla regina l'autorizzazione a colonizzare.",
+     "date": {
+      "y": 1584,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Le colonie",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Jamestown",
+     "kicker": "",
+     "text": "Viene fondata la prima città inglese in America settentrionale.",
+     "date": {
+      "y": 1607,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Le colonie",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "I Padri Pellegrini",
+     "kicker": "",
+     "text": "Circa un centinaio di puritani lascia l'Inghilterra a bordo della *Mayflower* e fonda New Plymouth, nella Nuova Inghilterra.",
+     "date": {
+      "y": 1620,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Le colonie",
+     "media": {
+      "type": "image",
+      "src": "img/mayflower-halsall-1882.jpg",
+      "caption": "La Mayflower, il vascello che nel 1620 portò i Padri Pellegrini in America. W. F. Halsall, 1882.",
+      "credit": ""
+     },
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "New York",
+     "kicker": "1664–1667",
+     "text": "Gli inglesi sottraggono agli olandesi Nuova Amsterdam e la ribattezzano New York. La cessione è riconosciuta ufficialmente nel 1667.",
+     "date": {
+      "y": 1664,
+      "m": null,
+      "d": null
+     },
+     "end": {
+      "y": 1667,
+      "m": null,
+      "d": null
+     },
+     "group": "Le colonie",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Georgia",
+     "kicker": "",
+     "text": "Gli inglesi fondano la Georgia: le colonie sono ora tredici.",
+     "date": {
+      "y": 1732,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Le colonie",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Guerra dei Sette Anni",
+     "kicker": "1756–1763",
+     "text": "La Gran Bretagna la vince, ma sostenerla ha avuto un costo enorme: la Corona deve rimpinguare le casse, e guarda alle colonie come a un forziere.",
+     "date": {
+      "y": 1756,
+      "m": null,
+      "d": null
+     },
+     "end": {
+      "y": 1763,
+      "m": null,
+      "d": null
+     },
+     "group": "Guerra",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Sugar Act",
+     "kicker": "",
+     "text": "Una tassa sullo zucchero imposta ai coloni.",
+     "date": {
+      "y": 1764,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Stamp Act",
+     "kicker": "",
+     "text": "L'obbligo di acquistare una marca da bollo per tutta una serie di documenti.",
+     "date": {
+      "y": 1765,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il massacro di Boston",
+     "kicker": "",
+     "text": "Truppe inglesi vengono inviate a sedare una rivolta a Boston. Negli scontri muoiono cinque persone.\n\n> No taxation without representation",
+     "date": {
+      "y": 1770,
+      "m": 3,
+      "d": 5
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Tea Act",
+     "kicker": "1773",
+     "text": "Le colonie sono obbligate ad acquistare il tè solo dalla madrepatria, per salvare la Compagnia delle Indie Orientali colpita dal boicottaggio.",
+     "date": {
+      "y": 1773,
+      "m": 5,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Boston Tea Party",
+     "kicker": "",
+     "text": "I *Sons of Liberty*, guidati da Samuel Adams e travestiti da nativi americani, rovesciano in mare un intero carico di tè inglese. La Gran Bretagna risponde con l'embargo al porto di Boston.",
+     "date": {
+      "y": 1773,
+      "m": 12,
+      "d": 16
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": {
+      "type": "image",
+      "src": "img/boston-tea-party.jpg",
+      "caption": "Il lancio in mare del tè inglese ad opera dei coloni americani.",
+      "credit": ""
+     },
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La guerra d'indipendenza",
+     "kicker": "1776–1783",
+     "text": "Inglesi numerosi e disciplinati contro un esercito di volontari guidato da **George Washington**, che sceglie la guerriglia ed evita gli scontri frontali.",
+     "date": {
+      "y": 1776,
+      "m": null,
+      "d": null
+     },
+     "end": {
+      "y": 1783,
+      "m": 9,
+      "d": 3
+     },
+     "group": "Guerra",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "I governi delle ex colonie",
+     "kicker": "aprile 1776",
+     "text": "Il Congresso continentale invita ciascuna delle ex colonie a darsi un proprio governo.",
+     "date": {
+      "y": 1776,
+      "m": 4,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Dichiarazione di indipendenza",
+     "kicker": "",
+     "text": "Redatta da Thomas Jefferson e Benjamin Franklin: rottura con la Gran Bretagna, forma repubblicana, diritto naturale alla libertà e alla felicità, governo fondato sul consenso dei governati. Il 4 luglio è ancora la festa nazionale degli Stati Uniti.",
+     "date": {
+      "y": 1776,
+      "m": 7,
+      "d": 4
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La prima bandiera",
+     "kicker": "1777",
+     "text": "Tredici stelle e tredici strisce per le tredici colonie: la *Betsy Ross Flag*, che secondo la tradizione la sarta Betsy Ross disegnò su commissione di Washington.",
+     "date": {
+      "y": 1777,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Saratoga",
+     "kicker": "settembre–ottobre 1777",
+     "text": "Dopo diversi insuccessi, la prima vittoria degli indipendentisti. Da qui per gli inglesi diventa sempre più difficile avere ragione degli americani.",
+     "date": {
+      "y": 1777,
+      "m": 9,
+      "d": null
+     },
+     "end": {
+      "y": 1777,
+      "m": 10,
+      "d": null
+     },
+     "group": "Guerra",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Yorktown",
+     "kicker": "1781",
+     "text": "La battaglia che segna la fine del conflitto e la vittoria degli indipendentisti.",
+     "date": {
+      "y": 1781,
+      "m": 10,
+      "d": null
+     },
+     "end": null,
+     "group": "Guerra",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il Trattato di Versailles",
+     "kicker": "",
+     "text": "La Gran Bretagna riconosce l'indipendenza delle tredici colonie. Seguono alcune cessioni territoriali, come quella della Florida alla Spagna.",
+     "date": {
+      "y": 1783,
+      "m": 9,
+      "d": 3
+     },
+     "end": null,
+     "group": "Guerra",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Convenzione di Filadelfia",
+     "kicker": "maggio 1787",
+     "text": "I delegati degli Stati si riuniscono per decidere: **federazione** o **confederazione**? Vince la soluzione federale.",
+     "date": {
+      "y": 1787,
+      "m": 5,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Costituzione degli Stati Uniti",
+     "kicker": "",
+     "text": "Divisione dei poteri secondo Montesquieu: il Congresso (Camera dei Rappresentanti e Senato), il Presidente, la Corte Suprema.\n\n> We the People of the United States…",
+     "date": {
+      "y": 1787,
+      "m": 9,
+      "d": 17
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Washington presidente",
+     "kicker": "",
+     "text": "La Costituzione entra in vigore e George Washington diventa il primo presidente degli Stati Uniti.",
+     "date": {
+      "y": 1789,
+      "m": 4,
+      "d": 30
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il Bill of Rights",
+     "kicker": "",
+     "text": "I primi dieci emendamenti alla Costituzione, scritti da James Madison: libertà di religione, parola e stampa, diritto di detenere armi, diritti processuali.",
+     "date": {
+      "y": 1791,
+      "m": 12,
+      "d": 15
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    }
+   ],
+   "createdAt": 1795951366896,
+   "updatedAt": 1795951366896
+  }
+ ],
+ "media": []
+}

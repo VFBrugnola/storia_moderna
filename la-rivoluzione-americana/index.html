@@ -1110,6 +1110,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .fn-list li::marker { font-family: 'Inter', sans-serif; font-weight: 600; color: var(--gold); }
 .fn-list li:target { color: var(--fg); background: var(--gold-pale); border-radius: 4px; }
 
+/* ── Linea del tempo (app «Linee del tempo») ── */
+.ldt-wrap {
+  --ldt-w: min(1400px, calc(100vw - 48px));
+  width: var(--ldt-w); margin-left: calc((100% - var(--ldt-w)) / 2);
+  border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+  height: clamp(600px, 84vh, 860px); background: #fffdf8; isolation: isolate;
+}
+.ldt-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
 /* ── Header band colori ── */
 .band { color: #10131A; }
 
@@ -1242,86 +1251,10 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <h2>La Rivoluzione americana</h2>
     <p class="panel-lead">In meno di due secoli, le colonie inglesi dell'America settentrionale passano da insediamenti nati per iniziativa privata a uno Stato indipendente, che rompe con la madrepatria nel nome della rappresentanza, della libertà e del consenso dei governati.</p>
 
-    <div class="timeline-box">
-      <div class="rot-title" style="color:var(--verde);margin-bottom:.2rem">La colonizzazione · 1580–1740</div>
-      <div class="tl-track">
-        <!-- 1580 = 0%, 1740 = 100% (1 anno = 0,625%) -->
-        <div class="tl-axis">
-          <div class="t-mark" style="left:2.5%">
-            <div class="t-lbl">Virginia</div><div class="t-yr">1584</div>
-            <div class="t-dot" style="background:var(--verde)"></div>
-          </div>
-          <div class="t-mark bw" style="left:16.9%">
-            <div class="t-dot" style="background:var(--verde)"></div>
-            <div class="t-lbl">Jamestown</div><div class="t-yr">1607</div>
-          </div>
-          <div class="t-mark" style="left:25%">
-            <div class="t-lbl">Mayflower · New Plymouth</div><div class="t-yr">1620</div>
-            <div class="t-dot" style="background:var(--verde)"></div>
-          </div>
-          <div class="t-mark bw" style="left:52.5%">
-            <div class="t-dot" style="background:var(--verde)"></div>
-            <div class="t-lbl">New York</div><div class="t-yr">1664–1667</div>
-          </div>
-          <div class="t-mark" style="left:95%">
-            <div class="t-lbl">Georgia</div><div class="t-yr">1732</div>
-            <div class="t-dot" style="background:var(--verde)"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="rot-title" style="color:var(--rosso);margin:1.4rem 0 .2rem">La rivoluzione e la Costituzione · 1760–1795</div>
-      <div class="tl-track" style="min-width:780px">
-        <!-- 1760 = 0%, 1795 = 100% (1 anno = 2,857%) -->
-        <div class="tl-axis">
-          <div class="t-span" style="left:45.71%;width:20.0%;background:var(--blu);opacity:.45"></div>
-          <div class="t-mark" style="left:11.43%">
-            <div class="t-lbl">Sugar Act</div><div class="t-yr">1764</div>
-            <div class="t-dot" style="background:var(--rosso)"></div>
-          </div>
-          <div class="t-mark bw" style="left:14.29%">
-            <div class="t-dot" style="background:var(--rosso)"></div>
-            <div class="t-lbl">Stamp Act</div><div class="t-yr">1765</div>
-          </div>
-          <div class="t-mark" style="left:28.57%">
-            <div class="t-lbl">Massacro di Boston</div><div class="t-yr">1770</div>
-            <div class="t-dot" style="background:var(--rosso)"></div>
-          </div>
-          <div class="t-mark bw" style="left:37.14%">
-            <div class="t-dot" style="background:var(--blu)"></div>
-            <div class="t-lbl">Tea Act · Tea Party</div><div class="t-yr">1773</div>
-          </div>
-          <div class="t-mark" style="left:45.71%">
-            <div class="t-lbl">Dichiarazione</div><div class="t-yr">4 luglio 1776</div>
-            <div class="t-dot" style="background:var(--perg)"></div>
-          </div>
-          <div class="t-mark bw" style="left:48.57%">
-            <div class="t-dot" style="background:var(--blu)"></div>
-            <div class="t-lbl">Saratoga</div><div class="t-yr">1777</div>
-          </div>
-          <div class="t-mark" style="left:60.0%">
-            <div class="t-lbl">Yorktown</div><div class="t-yr">1781</div>
-            <div class="t-dot" style="background:var(--blu)"></div>
-          </div>
-          <div class="t-mark bw" style="left:65.71%">
-            <div class="t-dot" style="background:var(--gold)"></div>
-            <div class="t-lbl">Trattato di Versailles</div><div class="t-yr">1783</div>
-          </div>
-          <div class="t-mark" style="left:77.14%">
-            <div class="t-lbl">Costituzione</div><div class="t-yr">1787</div>
-            <div class="t-dot" style="background:var(--cielo)"></div>
-          </div>
-          <div class="t-mark bw" style="left:82.86%">
-            <div class="t-dot" style="background:var(--cielo)"></div>
-            <div class="t-lbl">Washington presidente</div><div class="t-yr">1789</div>
-          </div>
-          <div class="t-mark" style="left:88.57%">
-            <div class="t-lbl">Bill of Rights</div><div class="t-yr">1791</div>
-            <div class="t-dot" style="background:var(--cielo)"></div>
-          </div>
-        </div>
-      </div>
+    <div class="ldt-wrap" id="linea-del-tempo">
+      <iframe src="linea-del-tempo.html" title="Linea del tempo della Rivoluzione americana, 1584–1791" loading="lazy" allow="fullscreen" allowfullscreen></iframe>
     </div>
+    <a class="xlink" href="linea-del-tempo.html" target="_blank" rel="noopener">↗ Apri la linea del tempo a schermo intero</a>
 
     <div class="grid2">
       <div class="card"><div class="card-body">
