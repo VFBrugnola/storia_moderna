@@ -21,6 +21,7 @@ Le dashboard hanno uno scopo didattico, rivolte agli studenti del liceo.
 |---|---|---|
 | Le Rivoluzioni inglesi | [le-rivoluzioni-inglesi](https://vfbrugnola.github.io/storia_moderna/le-rivoluzioni-inglesi/) | ✅ Disponibile |
 | La prima Rivoluzione industriale | [la-prima-rivoluzione-industriale](https://vfbrugnola.github.io/storia_moderna/la-prima-rivoluzione-industriale/) | ✅ Disponibile |
+| La Rivoluzione americana | [la-rivoluzione-americana](https://vfbrugnola.github.io/storia_moderna/la-rivoluzione-americana/) | ✅ Disponibile |
 
 ---
 
@@ -33,11 +34,19 @@ storia_moderna/
 │   └── style.css                         # CSS condiviso
 ├── le-rivoluzioni-inglesi/
 │   └── index.html
-└── la-prima-rivoluzione-industriale/
-    └── index.html
+├── la-prima-rivoluzione-industriale/
+│   ├── index.html
+│   └── img/
+└── la-rivoluzione-americana/
+    ├── index.html
+    └── img/
 ```
 
 Ogni dashboard è un file HTML **self-contained**: nessuna dipendenza da file JS o CSS esterni al repo. I dati sono inlineati direttamente nello script.
+
+### Collegamenti tra dashboard
+
+Ogni tab e alcune card hanno un indirizzo diretto tramite `#`: ad esempio `le-rivoluzioni-inglesi/#puritani` apre la tab giusta e scorre fino all'approfondimento. I collegamenti tra dashboard (pulsanti dorati «↗») usano questo meccanismo.
 
 ### Funzionalità di accessibilità
 

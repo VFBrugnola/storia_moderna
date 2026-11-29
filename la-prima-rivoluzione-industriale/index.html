@@ -420,6 +420,18 @@ em { font-style: italic; }
 .tts-btn.speaking { border-color: var(--gold); color: var(--gold); }
 .header-crumb{display:inline-block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:3px;transition:color .15s;}
 .header-crumb:hover{color:rgba(255,255,255,.85);}
+
+/* ── Collegamenti tra dashboard ── */
+.xlink {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem;
+  font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600;
+  color: var(--gold); text-decoration: none; line-height: 1.35;
+  border: 1px solid #3A3008; background: var(--gold-pale);
+  border-radius: 14px; padding: .3rem .75rem;
+}
+.xlink:hover { border-color: var(--gold); }
+.xlink small { font-weight: 500; color: var(--fg2); }
+[id] { scroll-margin-top: 120px; }
 </style>
 </head>
 <body>
@@ -489,7 +501,7 @@ em { font-style: italic; }
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="perche">
       <div class="card-body">
         <div class="sec-label sl-gold">Le cinque condizioni</div>
         <ul class="cause-list">
@@ -503,6 +515,7 @@ em { font-style: italic; }
           <span class="chip">Borghesia</span><span class="chip">Impero</span><span class="chip">Commerci</span>
           <span class="chip">Enclosures</span><span class="chip">Carbone</span><span class="chip">Primato tecnico</span>
         </div>
+        <a class="xlink" href="../la-rivoluzione-americana/#madrepatria">↗ Le colonie americane come mercato della madrepatria <small>· Rivoluzione americana</small></a>
       </div>
     </div>
 
@@ -852,16 +865,29 @@ em { font-style: italic; }
 </section>
 
 <script>
-/* ── Tab switching ── */
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.panel).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
+/* ── Tab switching + #hash (link diretti a tab e card) ── */
+const tabBtns = [...document.querySelectorAll('.tab-btn')];
+function showPanel(id, scrollTop) {
+  const btn = tabBtns.find(b => b.dataset.panel === id);
+  if (!btn) return;
+  tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+tabBtns.forEach(btn => btn.addEventListener('click', () => {
+  showPanel(btn.dataset.panel, true);
+  try { history.replaceState(null, '', '#' + btn.dataset.panel); } catch (e) {}
+}));
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  const panel = el && el.closest('.panel');
+  if (!panel) return;
+  showPanel(panel.id, false);
+  if (el !== panel) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
 
 /* ── Enclosures: schema prima/dopo ── */
 (function () {

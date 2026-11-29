@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Rivoluzione americana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/opendyslexic@0.0.3/dist/opendyslexic/opendyslexic.min.css">
+
+<style>
+/* ── Design tokens ──────────────────────────────────────── */
+:root {
+  --bg:   #11141A; --bg2: #191D25; --bg3: #232833;
+  --fg:   #F1EEE8; --fg2: #A7A6A3; --fg3: #6C6E73;
+  /* coloni */
+  --blu:   #7EA6E0; --blu-light: #121D30; --blu-mid: #2B4870;
+  /* Corona britannica */
+  --rosso: #F08A80; --rosso-light: #2C1614; --rosso-mid: #7A2A24;
+  --verde: #9AD0A8; --verde-light: #10221A; --verde-mid: #2A5C3D;
+  --cielo: #A5C8F0; --cielo-light: #121C2B; --cielo-mid: #2B4566;
+  /* pergamena: la Dichiarazione */
+  --perg:  #E6D3A8; --perg-light: #221C10; --perg-mid: #5E4D2A;
+  --gold:  #FCD34D; --gold-pale: #1C1700;
+  --border: #323845; --card: #191D25;
+  --shadow: rgba(0,0,0,.35); color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ── Header ── */
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100;
+  background: #0D0C0B; color: #fff; border-bottom: 2px solid #2A1A0C;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 101; background: #0D0C0B;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.header-title { font-family: 'IM Fell English', Georgia, serif; font-size: 1.3rem; color: #fff; }
+.header-subtitle {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: 2px;
+}
+
+/* ── Tab nav ── */
+.tab-nav {
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  border-top: 1px solid rgba(255,255,255,.08); background: #0D0C0B;
+  padding: 0 max(0px, env(safe-area-inset-left, 0px));
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; background: none; border: none; border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,.50); cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: .76rem; font-weight: 500;
+  letter-spacing: .04em; padding: 10px 15px 9px; text-transform: uppercase;
+  transition: color .15s, border-color .15s; white-space: nowrap;
+}
+.tab-btn:hover { color: rgba(255,255,255,.85); }
+.tab-btn.active { font-weight: 600; }
+.tab-btn.t-ov.active    { border-bottom-color: var(--gold);  color: var(--gold); }
+.tab-btn.t-blu.active { border-bottom-color: var(--blu); color: var(--blu); }
+.tab-btn.t-verde.active { border-bottom-color: var(--verde); color: var(--verde); }
+.tab-btn.t-cielo.active { border-bottom-color: var(--cielo); color: var(--cielo); }
+.tab-btn.t-rosso.active { border-bottom-color: var(--rosso); color: var(--rosso); }
+.tab-btn.t-perg.active  { border-bottom-color: var(--perg);  color: var(--perg); }
+
+/* ── Panels ── */
+.panel { display: none; padding: 28px 0 56px; }
+.panel.active { display: block; }
+.panel-inner { max-width: 900px; margin: 0 auto; }
+
+/* ── Typography ── */
+h2 {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 400; line-height: 1.2;
+  text-wrap: balance; margin-bottom: .5rem;
+}
+.panel-lead { font-size: .92rem; color: var(--fg2); margin-bottom: 2rem; max-width: 65ch; }
+p + p { margin-top: .7rem; }
+.card-body p { font-size: .9rem; }
+em { font-style: italic; }
+
+/* ── Card ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 1px 4px var(--shadow); overflow: hidden;
+}
+.card-body { padding: 1.2rem 1.35rem; }
+.card + .card, .card + .grid2, .grid2 + .card, .def-box + .card, .card + .def-box,
+.quote-box + .card, .card + .quote-box, .filo-card + .card, .card + .filo-card { margin-top: 1rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid2 > .card + .card { margin-top: 0; }
+@media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* ── Section label ── */
+.sec-label {
+  font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .75rem;
+  display: flex; align-items: center; gap: .45rem;
+}
+.sec-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.sl-gold  { color: var(--gold); }
+.sl-blu { color: var(--blu); }
+.sl-verde { color: var(--verde); }
+.sl-cielo { color: var(--cielo); }
+.sl-rosso { color: var(--rosso); }
+.sl-perg  { color: var(--perg); }
+
+/* ── Band (intestazione sezione) ── */
+.band {
+  border-radius: 8px; padding: 1.1rem 1.35rem; margin-bottom: 1rem; color: #111;
+}
+.band-kicker {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: .2rem;
+}
+.band-title { font-family: 'IM Fell English', Georgia, serif; font-size: 1.6rem; font-weight: 400; margin: 0; }
+.band-aka { font-size: .84rem; font-style: italic; opacity: .78; margin-top: .2rem; }
+.b-gold  { background: var(--gold); }
+.b-blu { background: var(--blu); }
+.b-verde { background: var(--verde); }
+.b-cielo { background: var(--cielo); }
+.b-rosso { background: var(--rosso); }
+.b-perg  { background: var(--perg); }
+
+/* ── Cause list ── */
+.cause-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+.cause-item { display: flex; gap: .7rem; font-size: .9rem; }
+.cause-num {
+  width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .66rem; font-weight: 700; font-family: 'Inter', sans-serif; margin-top: .1rem;
+  background: var(--gold-pale); color: var(--gold); border: 1px solid #3A2E08;
+}
+.cause-item strong { font-weight: 700; }
+
+/* ── Fasi / cronologia ── */
+.phase-list { display: flex; flex-direction: column; }
+.phase-item {
+  display: grid; grid-template-columns: 74px 1fr; gap: .65rem;
+  align-items: start; padding: .6rem 0; border-bottom: 1px solid var(--bg3); font-size: .88rem;
+}
+.phase-item:last-child { border-bottom: none; }
+.py {
+  font-family: 'Inter', sans-serif; font-size: .73rem; font-weight: 600;
+  font-variant-numeric: tabular-nums; padding: .18rem .4rem;
+  border-radius: 4px; text-align: center; margin-top: .12rem; line-height: 1.3;
+  background: var(--blu-light); color: var(--blu);
+}
+.phase-text strong { font-weight: 700; display: block; margin-bottom: .1rem; }
+.phase-text span { color: var(--fg2); font-size: .85rem; }
+
+/* ── Esiti / punti ── */
+.dot-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.dot-list li { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; }
+.dot-list li::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  margin-top: .5rem; background: var(--dot, var(--fg3));
+}
+
+/* ── Chip ── */
+.chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.chip {
+  font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 500;
+  padding: .22rem .6rem; border-radius: 12px;
+  border: 1px solid var(--border); color: var(--fg2); background: var(--bg2);
+}
+.band .chip { background: rgba(0,0,0,.12); border-color: rgba(0,0,0,.25); color: #111; }
+
+/* ── Timeline orizzontale ── */
+.timeline-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.25rem; box-shadow: 0 1px 4px var(--shadow); overflow-x: auto; margin-bottom: 1.25rem;
+}
+.tl-track { position: relative; min-width: 640px; padding: 0 30px; }
+.tl-axis { position: relative; height: 2px; background: var(--border); margin: 5.4rem 0 3.2rem; }
+.t-mark {
+  position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.t-mark.bw { bottom: auto; top: calc(100% + 8px); }
+.t-dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--card);
+  position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+}
+.t-mark.bw .t-dot { bottom: auto; top: -12px; }
+.t-lbl { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600; white-space: nowrap; color: var(--fg); }
+.t-yr  { font-family: 'Inter', sans-serif; font-size: .63rem; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.t-span { position: absolute; height: 6px; border-radius: 3px; top: -2px; opacity: .75; }
+
+/* ── Filo conduttore ── */
+.filo-card {
+  background: var(--gold-pale); border: 1px solid var(--border);
+  border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 1.1rem 1.3rem;
+}
+.filo-card p { font-size: .9rem; color: var(--fg2); line-height: 1.7; }
+.filo-card em, .filo-card strong { color: var(--fg); }
+.filo-title {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem;
+}
+
+/* ── Box definizione (glossario) ── */
+.def-box {
+  border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem;
+  background: var(--bg2); position: relative;
+}
+.def-box .def-tag {
+  font-family: 'Inter', sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--fg3); margin-bottom: .25rem;
+}
+.def-box .def-term { font-family: 'IM Fell English', Georgia, serif; font-size: 1.25rem; margin-bottom: .35rem; }
+.def-box p { font-size: .88rem; color: var(--fg2); }
+.def-box.d-rosso { border-left: 4px solid var(--rosso); }
+.def-box.d-perg  { border-left: 4px solid var(--perg); }
+.def-box.d-verde { border-left: 4px solid var(--verde); }
+
+/* ── Testimonianza ── */
+.quote-box {
+  border-radius: 8px; padding: 1.4rem 1.5rem 1.2rem; background: var(--perg-light);
+  border: 1px solid var(--perg-mid); position: relative;
+}
+.quote-box::before {
+  content: "“"; position: absolute; top: -.2rem; left: .8rem;
+  font-family: 'IM Fell English', serif; font-size: 4.5rem; line-height: 1; color: var(--perg); opacity: .35;
+}
+.quote-box blockquote {
+  font-family: 'IM Fell English', Georgia, serif; font-style: italic;
+  font-size: 1.08rem; line-height: 1.7; color: var(--fg); padding-left: 1.2rem;
+}
+.quote-attr {
+  font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--perg);
+  margin-top: .8rem; padding-left: 1.2rem; letter-spacing: .02em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) { h2 { font-size: 1.5rem; } .band-title { font-size: 1.3rem; } }
+
+/* ── Alta leggibilità ── */
+.legg-btn {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 6px; color: #fff; cursor: pointer;
+  font-size: .78rem; font-family: Inter, sans-serif; padding: .4rem .75rem; white-space: nowrap;
+}
+.legg-btn:hover { background: rgba(255,255,255,.22); }
+.legg-btn.active { background: rgba(252,211,77,.18); border-color: var(--gold); color: var(--gold); }
+:root.alta-legg body, :root.alta-legg .card-body, :root.alta-legg .cause-item,
+:root.alta-legg .phase-text, :root.alta-legg p, :root.alta-legg li,
+:root.alta-legg span, :root.alta-legg blockquote {
+  font-family: 'OpenDyslexic', Arial, sans-serif !important;
+  line-height: 1.9 !important; letter-spacing: .05em !important; word-spacing: .15em !important;
+  font-style: normal !important;
+}
+:root.alta-legg .card-body { font-size: 1.05rem !important; }
+
+/* ── Sintesi vocale ── */
+.tts-btn {
+  display: inline-flex; align-items: center; gap: .3rem;
+  background: none; border: 1px solid rgba(255,255,255,.15);
+  border-radius: 5px; color: rgba(255,255,255,.45);
+  font-family: Inter, sans-serif; font-size: .7rem; padding: .2rem .55rem;
+  cursor: pointer; margin: -.3rem 0 .8rem;
+}
+.tts-btn:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+.tts-btn.speaking { border-color: var(--gold); color: var(--gold); }
+.header-crumb{display:inline-block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:3px;transition:color .15s;}
+.header-crumb:hover{color:rgba(255,255,255,.85);}
+
+/* ── Immagini ── */
+.fig-img { margin: 1.2rem auto; max-width: 460px; }
+.fig-img img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  border: 1px solid var(--border); box-shadow: 0 2px 10px var(--shadow);
+}
+.fig-img figcaption {
+  font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--fg2);
+  text-align: center; margin-top: .5rem; font-style: italic;
+}
+
+/* ── Collegamenti tra dashboard ── */
+.xlink {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem;
+  font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600;
+  color: var(--gold); text-decoration: none; line-height: 1.35;
+  border: 1px solid #3A3008; background: var(--gold-pale);
+  border-radius: 14px; padding: .3rem .75rem;
+}
+.xlink:hover { border-color: var(--gold); }
+.xlink small { font-weight: 500; color: var(--fg2); }
+[id] { scroll-margin-top: 120px; }
+
+.panel-inner > * + * { margin-top: 1rem; }
+
+/* ── Header band colori ── */
+.band { color: #10131A; }
+
+/* ── Motivi emigrazione ── */
+.why-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; margin-top: .9rem; }
+@media (max-width: 640px) { .why-grid { grid-template-columns: 1fr; } }
+.why { background: var(--bg2); border: 1px solid var(--border); border-radius: 6px; padding: .75rem .9rem; font-size: .84rem; color: var(--fg2); }
+.why b { display: block; color: var(--fg); font-family: 'Inter', sans-serif; font-size: .78rem; margin-bottom: .15rem; }
+
+/* ── Nord / Sud ── */
+.ns { display: grid; grid-template-columns: 1fr 1fr; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin-top: .9rem; }
+@media (max-width: 600px) { .ns { grid-template-columns: 1fr; } }
+.ns > div { padding: 1rem 1.1rem; }
+.ns .n { background: var(--blu-light); }
+.ns .s { background: var(--perg-light); }
+.ns-t { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .45rem; }
+.ns ul { list-style: none; display: flex; flex-direction: column; gap: .35rem; font-size: .86rem; color: var(--fg2); }
+.ns li::before { content: "· "; color: var(--fg3); }
+.ns-foot { font-size: .84rem; color: var(--fg2); margin-top: .9rem; padding: .7rem .9rem; border-radius: 6px; background: var(--bg2); }
+
+/* ── Escalation: azione / reazione ── */
+.esc-head, .esc-row { display: grid; grid-template-columns: 1fr 64px 1fr; gap: .6rem; align-items: start; }
+.esc-head { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .5rem; }
+.esc-head .l { color: var(--rosso); text-align: right; }
+.esc-head .r { color: var(--blu); }
+.esc-list { position: relative; }
+.esc-list::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--border); transform: translateX(-50%); }
+.esc-row { padding: .35rem 0; transition: opacity .35s, transform .35s; }
+.esc-row.hide { opacity: 0; transform: translateY(6px); pointer-events: none; height: 0; padding: 0; overflow: hidden; }
+.esc-y {
+  justify-self: center; position: relative; z-index: 1;
+  font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: var(--bg3); color: var(--fg2); border: 1px solid var(--border); border-radius: 4px; padding: .15rem .4rem; margin-top: .5rem;
+}
+.esc-box { border-radius: 6px; padding: .65rem .8rem; font-size: .84rem; color: var(--fg2); }
+.esc-box b { display: block; color: var(--fg); font-size: .9rem; margin-bottom: .1rem; }
+.esc-box.gb { background: var(--rosso-light); border: 1px solid var(--rosso-mid); }
+.esc-box.col { background: var(--blu-light); border: 1px solid var(--blu-mid); }
+.esc-ctrl { display: flex; gap: .5rem; flex-wrap: wrap; margin: .9rem 0 1rem; align-items: center; }
+.esc-ctrl button {
+  font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600; background: var(--bg3); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 6px; padding: .45rem .85rem; cursor: pointer; min-height: 36px;
+}
+.esc-ctrl button:hover { border-color: var(--gold); color: var(--gold); }
+.esc-count { font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--fg3); }
+@media (max-width: 600px) {
+  .esc-head { display: none; }
+  .esc-list::before { left: 31px; }
+  .esc-row { grid-template-columns: 64px 1fr; }
+  .esc-row .empty { display: none; }
+  .esc-row .esc-y { grid-column: 1; grid-row: 1; }
+  .esc-row .esc-box { grid-column: 2; grid-row: 1; }
+}
+
+/* ── Motto ── */
+.motto {
+  text-align: center; padding: 1.3rem 1rem; border-radius: 8px; margin-top: 1rem;
+  background: var(--blu-light); border: 1px solid var(--blu-mid);
+}
+.motto q { font-family: 'IM Fell English', Georgia, serif; font-size: clamp(1.3rem, 3.6vw, 1.9rem); color: var(--fg); quotes: "«" "»"; }
+.motto p { font-size: .84rem; color: var(--fg2); margin-top: .4rem; }
+
+/* ── Dichiarazione: pergamena ── */
+.decl {
+  background: linear-gradient(180deg, #EFE2C2, #E2CF9F); color: #2A2216;
+  border-radius: 8px; padding: 1.4rem 1.5rem; box-shadow: 0 2px 12px var(--shadow);
+}
+.decl-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6B5630; }
+.decl-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.7rem; line-height: 1.15; margin: .2rem 0 .3rem; }
+.decl-s { font-size: .86rem; color: #4E4128; }
+.decl ol { list-style: none; counter-reset: d; margin-top: 1rem; display: flex; flex-direction: column; gap: .55rem; }
+.decl li { counter-increment: d; display: grid; grid-template-columns: 30px 1fr; gap: .5rem; font-size: .92rem; line-height: 1.55; }
+.decl li::before {
+  content: counter(d, upper-roman); font-family: 'IM Fell English', Georgia, serif; font-size: 1rem;
+  color: #7A5B22; text-align: right;
+}
+.decl .xlink { background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.2); color: #5A4316; }
+.decl .xlink small { color: #6B5630; }
+
+/* ── Bandiera ── */
+.flag-wrap { display: grid; grid-template-columns: 260px 1fr; gap: 1.2rem; align-items: center; }
+@media (max-width: 600px) { .flag-wrap { grid-template-columns: 1fr; } }
+#flag { width: 100%; height: auto; display: block; border-radius: 3px; box-shadow: 0 3px 12px var(--shadow); }
+
+/* ── Forze in campo ── */
+.forces { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .9rem; }
+@media (max-width: 600px) { .forces { grid-template-columns: 1fr; } }
+.force { border-radius: 8px; padding: .9rem 1rem; }
+.force.gb { background: var(--rosso-light); border: 1px solid var(--rosso-mid); }
+.force.col { background: var(--blu-light); border: 1px solid var(--blu-mid); }
+.force-t { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .45rem; }
+.force ul { list-style: none; display: flex; flex-direction: column; gap: .3rem; font-size: .86rem; color: var(--fg2); }
+.force li::before { content: "· "; }
+.py.pb { background: var(--blu-light); color: var(--blu); }
+.py.pr { background: var(--rosso-light); color: var(--rosso); }
+.py.pg { background: var(--gold-pale); color: var(--gold); }
+
+.next-card {
+  margin-top: 1rem; border: 1px dashed var(--border); border-radius: 8px; padding: .9rem 1.1rem;
+  font-size: .86rem; color: var(--fg2);
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div>
+      <a href="../" class="header-crumb">← Storia moderna</a>
+      <div class="header-title">La Rivoluzione americana</div>
+      <div class="header-subtitle">Dalle tredici colonie all'indipendenza · Dashboard didattica</div>
+    </div>
+    <button class="legg-btn" id="leggBtn" aria-pressed="false">&#9707; Alta leggibilità</button>
+  </div>
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn t-ov active" data-panel="panoramica" role="tab">Panoramica</button>
+    <button class="tab-btn t-verde" data-panel="colonie" role="tab">Le tredici colonie</button>
+    <button class="tab-btn t-rosso" data-panel="rottura" role="tab">Verso la rottura</button>
+    <button class="tab-btn t-perg" data-panel="indipendenza" role="tab">L'Indipendenza</button>
+    <button class="tab-btn t-blu" data-panel="guerra" role="tab">La guerra</button>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════════════ PANORAMICA -->
+<section class="panel active" id="panoramica" role="tabpanel">
+  <div class="panel-inner">
+    <h2>La Rivoluzione americana</h2>
+    <p class="panel-lead">In meno di due secoli, le colonie inglesi dell'America settentrionale passano da insediamenti nati per iniziativa privata a uno Stato indipendente, che rompe con la madrepatria nel nome della rappresentanza, della libertà e del consenso dei governati.</p>
+
+    <div class="timeline-box">
+      <div class="rot-title" style="color:var(--verde);margin-bottom:.2rem">La colonizzazione · 1580–1740</div>
+      <div class="tl-track">
+        <!-- 1580 = 0%, 1740 = 100% (1 anno = 0,625%) -->
+        <div class="tl-axis">
+          <div class="t-mark" style="left:2.5%">
+            <div class="t-lbl">Virginia</div><div class="t-yr">1584</div>
+            <div class="t-dot" style="background:var(--verde)"></div>
+          </div>
+          <div class="t-mark bw" style="left:16.9%">
+            <div class="t-dot" style="background:var(--verde)"></div>
+            <div class="t-lbl">Jamestown</div><div class="t-yr">1607</div>
+          </div>
+          <div class="t-mark" style="left:25%">
+            <div class="t-lbl">Mayflower · New Plymouth</div><div class="t-yr">1620</div>
+            <div class="t-dot" style="background:var(--verde)"></div>
+          </div>
+          <div class="t-mark bw" style="left:52.5%">
+            <div class="t-dot" style="background:var(--verde)"></div>
+            <div class="t-lbl">New York</div><div class="t-yr">1664–1667</div>
+          </div>
+          <div class="t-mark" style="left:95%">
+            <div class="t-lbl">Georgia</div><div class="t-yr">1732</div>
+            <div class="t-dot" style="background:var(--verde)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rot-title" style="color:var(--rosso);margin:1.4rem 0 .2rem">La rivoluzione · 1760–1785</div>
+      <div class="tl-track">
+        <!-- 1760 = 0%, 1785 = 100% (1 anno = 4%) -->
+        <div class="tl-axis">
+          <div class="t-span" style="left:64%;width:28%;background:var(--blu);opacity:.45"></div>
+          <div class="t-mark" style="left:16%">
+            <div class="t-lbl">Sugar Act</div><div class="t-yr">1764</div>
+            <div class="t-dot" style="background:var(--rosso)"></div>
+          </div>
+          <div class="t-mark bw" style="left:20%">
+            <div class="t-dot" style="background:var(--rosso)"></div>
+            <div class="t-lbl">Stamp Act</div><div class="t-yr">1765</div>
+          </div>
+          <div class="t-mark" style="left:40%">
+            <div class="t-lbl">Massacro di Boston</div><div class="t-yr">1770</div>
+            <div class="t-dot" style="background:var(--rosso)"></div>
+          </div>
+          <div class="t-mark bw" style="left:52%">
+            <div class="t-dot" style="background:var(--blu)"></div>
+            <div class="t-lbl">Tea Act · Tea Party</div><div class="t-yr">1773</div>
+          </div>
+          <div class="t-mark" style="left:64%">
+            <div class="t-lbl">Dichiarazione</div><div class="t-yr">4 luglio 1776</div>
+            <div class="t-dot" style="background:var(--perg)"></div>
+          </div>
+          <div class="t-mark bw" style="left:68%">
+            <div class="t-dot" style="background:var(--blu)"></div>
+            <div class="t-lbl">Saratoga</div><div class="t-yr">1777</div>
+          </div>
+          <div class="t-mark" style="left:84%">
+            <div class="t-lbl">Yorktown</div><div class="t-yr">1781</div>
+            <div class="t-dot" style="background:var(--blu)"></div>
+          </div>
+          <div class="t-mark bw" style="left:92%">
+            <div class="t-dot" style="background:var(--gold)"></div>
+            <div class="t-lbl">Trattato di Versailles</div><div class="t-yr">1783</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card"><div class="card-body">
+        <div class="sec-label sl-rosso">La causa</div>
+        <p>L'Inghilterra tratta le colonie come un forziere per rimpinguare le casse dopo la Guerra dei Sette Anni. I coloni contestano soprattutto l'assenza di una loro rappresentanza nel Parlamento inglese.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <div class="sec-label sl-blu">L'esito</div>
+        <p>Con la Dichiarazione del 1776 nasce un Paese repubblicano fondato sul consenso dei governati. Nel 1783 la Gran Bretagna riconosce l'indipendenza delle tredici colonie.</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ COLONIE -->
+<section class="panel" id="colonie" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-verde">
+      <div class="band-kicker">Fine Cinquecento – 1732</div>
+      <h2 class="band-title">Le tredici colonie</h2>
+      <div class="band-aka">La colonizzazione inglese dell'America settentrionale</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-verde">Una colonizzazione senza un piano</div>
+        <p>La colonizzazione inglese dell'America settentrionale iniziò verso la fine del Cinquecento. Non fu un processo strutturato e diretto dallo Stato, ma il risultato cumulativo dell'iniziativa di singoli individui e di imprese commerciali. Molti inglesi emigravano poi in America per sfuggire a una condizione precisa:</p>
+        <div class="why-grid">
+          <div class="why"><b>I debiti</b>situazioni debitorie da cui ricominciare</div>
+          <div class="why"><b>La giustizia</b>le forze di polizia</div>
+          <div class="why"><b>La religione</b>le persecuzioni, come nel caso dei Puritani</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-verde">Le tappe della colonizzazione</div>
+        <div class="phase-list">
+          <div class="phase-item">
+            <span class="py" style="background:var(--verde-light);color:var(--verde)">1584</span>
+            <div class="phase-text"><strong>Virginia</strong><span>La prima colonia, chiamata così in onore di Elisabetta I, la «regina vergine». Nasce per iniziativa di Walter Raleigh, che nel 1584 ottiene dalla regina l'autorizzazione a colonizzare.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--verde-light);color:var(--verde)">1607</span>
+            <div class="phase-text"><strong>Jamestown</strong><span>Viene fondata la prima città.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--verde-light);color:var(--verde)">1620</span>
+            <div class="phase-text"><strong>I Padri Pellegrini</strong><span>Una seconda colonizzazione avviene per opera dei Puritani. Circa un centinaio di loro lascia l'Inghilterra a bordo della <em>Mayflower</em> e fonda la cittadina di New Plymouth, nella Nuova Inghilterra (<em>New England</em>).</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--verde-light);color:var(--verde)">1664–67</span>
+            <div class="phase-text"><strong>New York</strong><span>Gli inglesi sottraggono agli olandesi Nuova Amsterdam, ribattezzata New York. La cessione è riconosciuta ufficialmente nel 1667.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--verde-light);color:var(--verde)">1732</span>
+            <div class="phase-text"><strong>Georgia</strong><span>Gli inglesi fondano la colonia della Georgia. Col tempo si arriva a tredici colonie.</span></div>
+          </div>
+        </div>
+
+        <figure class="fig-img">
+          <img src="img/mayflower-halsall-1882.jpg" alt="Dipinto: la Mayflower, un veliero a tre alberi, in un porto con scialuppe in primo piano" width="420" height="215" loading="lazy">
+          <figcaption>Un quadro raffigurante la Mayflower, il vascello che nel 1620 portò i Padri Pellegrini in America, dove fondarono New Plymouth. W. F. Halsall, 1882.</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="def-box d-verde">
+      <div class="def-tag">Parola chiave</div>
+      <div class="def-term">Puritanesimo</div>
+      <p>Una versione radicale del protestantesimo di matrice calvinista. Sorto in Inghilterra nel Cinquecento, il movimento dei Puritani si proponeva tra l'altro di eliminare la corruzione della Chiesa anglicana.</p>
+      <a class="xlink" href="../le-rivoluzioni-inglesi/#puritani">↗ Puritani e Padri Pellegrini <small>· Rivoluzioni inglesi</small></a>
+    </div>
+
+    <div class="card" id="societa-coloniale">
+      <div class="card-body">
+        <div class="sec-label sl-verde">Le colonie alla vigilia della Rivoluzione</div>
+        <p>Un aspetto importante delle colonie inglesi in America settentrionale era la loro lontananza dall'<em>ancien régime</em>. Gli «americani» non conoscevano le divisioni per ceti: contavano non le origini, ma l'ingegno, l'operosità e la cultura, e uno spirito imprenditoriale muoveva la maggior parte di loro. L'America settentrionale, vasta e ricca di risorse ancora inesplorate, era un terreno fertile per una giovane popolazione desiderosa di affermarsi.</p>
+        <p>Già allora però le colonie erano diverse tra loro.</p>
+        <div class="ns">
+          <div class="n">
+            <div class="ns-t" style="color:var(--blu)">Colonie del Nord</div>
+            <ul>
+              <li>Una borghesia molto dinamica</li>
+              <li>Commercianti e imprenditori navali</li>
+              <li>Piccoli imprenditori agricoli</li>
+            </ul>
+          </div>
+          <div class="s">
+            <div class="ns-t" style="color:var(--perg)">Colonie del Sud</div>
+            <ul>
+              <li>Economia dominata dai latifondisti</li>
+              <li>Piantagioni di tabacco, cotone e canna da zucchero</li>
+              <li>Una grande massa di schiavi provenienti dall'Africa</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ns-foot">Queste differenze tra Nord e Sud, già presenti durante la Rivoluzione americana, si rifletteranno anche nella successiva <strong>Guerra di Secessione</strong>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ ROTTURA -->
+<section class="panel" id="rottura" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-rosso">
+      <div class="band-kicker">1764 – 1774</div>
+      <h2 class="band-title">Verso la rottura</h2>
+      <div class="band-aka">Il difficile rapporto con la madrepatria</div>
+    </div>
+
+    <div class="card" id="madrepatria">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Le colonie come forziere</div>
+        <p>L'Inghilterra vedeva nelle colonie dell'America settentrionale un forziere a cui attingere in caso di necessità. La Corona doveva rimpinguare le sue casse: la Gran Bretagna aveva vinto la <strong>Guerra dei Sette Anni</strong>, ma sostenerla aveva avuto un costo enorme. Le colonie erano anche un mercato secondario per le merci rimaste invendute in Gran Bretagna.</p>
+        <a class="xlink" href="../la-prima-rivoluzione-industriale/#perche">↗ Impero, commerci e capitali <small>· Prima Rivoluzione industriale</small></a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Azione e reazione</div>
+        <p>Ogni misura della madrepatria provoca una risposta dei coloni, e ogni risposta una nuova misura. Premi «Passo successivo» per seguire la spirale.</p>
+        <div class="esc-ctrl">
+          <button id="escNext">Passo successivo ▶</button>
+          <button id="escAll">Mostra tutto</button>
+          <button id="escReset">↺ Ricomincia</button>
+          <span class="esc-count" id="escCount"></span>
+        </div>
+        <div class="esc-head"><span class="l">Gran Bretagna</span><span></span><span class="r">Coloni</span></div>
+        <div class="esc-list" id="escList"></div>
+      </div>
+    </div>
+
+    <div class="motto">
+      <q>No taxation without representation</q>
+      <p>Nessuna tassa senza rappresentanza. Più delle tasse, ai coloni pesava l'assenza di propri rappresentanti nel Parlamento inglese: non era legittimo chiedere tasse a chi non vedeva i propri interessi tutelati.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Il Boston Tea Party</div>
+        <p>I coloni risposero al comportamento intimidatorio della madrepatria con il <strong>boicottaggio delle merci</strong>, accompagnato da un contrabbando capillare. Il boicottaggio ebbe gravi conseguenze sulla Compagnia delle Indie Orientali.</p>
+        <p>L'Inghilterra corse ai ripari con il <strong>Tea Act</strong> (1773), che obbligava le colonie ad acquistare il tè soltanto dalla madrepatria. La risposta fu immediata: i <em>Sons of Liberty</em>, guidati da Samuel Adams e travestiti da nativi americani, rovesciarono in mare un intero carico di tè inglese.</p>
+        <p>La Gran Bretagna reagì imponendo l'embargo al porto di Boston e mettendo sotto controllo la vita politica americana.</p>
+        <!-- SLOT: illustrazione del lancio in mare del tè -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ INDIPENDENZA -->
+<section class="panel" id="indipendenza" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-perg">
+      <div class="band-kicker">1776 – 1777</div>
+      <h2 class="band-title">L'Indipendenza</h2>
+      <div class="band-aka">La Dichiarazione e la prima bandiera</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-perg">La rottura formale</div>
+        <p>La rottura formale con l'Inghilterra avvenne nel 1776. In aprile il <strong>Congresso continentale</strong> invitò ciascuna delle ex colonie a darsi un proprio governo. Il <strong>4 luglio</strong> approvò la Dichiarazione di indipendenza, redatta da Thomas Jefferson e Benjamin Franklin.</p>
+      </div>
+    </div>
+
+    <div class="decl" id="dichiarazione" style="margin-top:1rem">
+      <div class="decl-k">4 luglio 1776 · Congresso continentale</div>
+      <div class="decl-t">La Dichiarazione di indipendenza</div>
+      <div class="decl-s">Cosa stabilisce</div>
+      <ol>
+        <li><span>Giustifica solennemente la rottura definitiva con la Gran Bretagna.</span></li>
+        <li><span>Sancisce la forma repubblicana del nuovo Paese.</span></li>
+        <li><span>Afferma che ogni individuo ha per natura diritto alla libertà e alla felicità.</span></li>
+        <li><span>Proclama che i governi devono poggiare sul consenso dei governati.</span></li>
+        <li><span>Secondo una concezione liberale e borghese della politica e dei rapporti sociali, cancella la nobiltà di sangue.</span></li>
+      </ol>
+      <a class="xlink" href="../le-rivoluzioni-inglesi/#esiti-gloriosa">↗ Confronta con il Bill of Rights del 1689 <small>· Rivoluzioni inglesi</small></a>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-perg">Patrioti e lealisti</div>
+        <p>La grande maggioranza degli ex coloni approvò la Dichiarazione. Una minoranza rimase però fedele alla Gran Bretagna e prese le armi al suo fianco.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-perg">La prima bandiera · 1777</div>
+        <div class="flag-wrap">
+          <figure>
+            <svg id="flag" viewBox="0 0 190 100" role="img" aria-label="La Betsy Ross Flag: tredici strisce rosse e bianche e tredici stelle bianche disposte in cerchio su campo blu"></svg>
+          </figure>
+          <div>
+            <p>Nel 1777 sventola per la prima volta la bandiera americana: <strong>tredici stelle</strong> e altrettante strisce, per le tredici colonie.</p>
+            <p>È detta anche <em>Betsy Ross Flag</em>: secondo la tradizione l'avrebbe disegnata la sarta Betsy Ross, su commissione di George Washington.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ GUERRA -->
+<section class="panel" id="guerra" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-blu">
+      <div class="band-kicker">1776 – 1783</div>
+      <h2 class="band-title">La guerra</h2>
+      <div class="band-aka">Dalla Dichiarazione al Trattato di Versailles</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-blu">Le forze in campo</div>
+        <p>La Dichiarazione di indipendenza apre una vera guerra sul suolo americano tra le truppe inglesi e i coloni indipendentisti. Le forze in campo erano nettamente a favore degli inglesi.</p>
+        <div class="forces">
+          <div class="force gb">
+            <div class="force-t" style="color:var(--rosso)">Inglesi</div>
+            <ul><li>Un esercito numeroso</li><li>Truppe disciplinate</li><li>Il sostegno dei coloni lealisti</li></ul>
+          </div>
+          <div class="force col">
+            <div class="force-t" style="color:var(--blu)">Coloni indipendentisti</div>
+            <ul><li>Un esercito di volontari</li><li>La guida del generale George Washington</li><li>L'aiuto finanziario francese</li></ul>
+          </div>
+        </div>
+        <!-- SLOT: ritratto di George Washington -->
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-blu">La strategia di Washington</div>
+        <p>Pur disponendo di forze inadeguate, Washington adottò la tattica della <strong>guerriglia</strong>, evitando scontri frontali che sarebbero stati fatali.</p>
+        <div class="phase-list" style="margin-top:.8rem">
+          <div class="phase-item">
+            <span class="py pb">1777</span>
+            <div class="phase-text"><strong>Saratoga</strong><span>Dopo diversi insuccessi, la prima vittoria degli indipendentisti. Da qui per gli inglesi diventa sempre più difficile avere ragione degli americani.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py pb">1781</span>
+            <div class="phase-text"><strong>Yorktown</strong><span>La battaglia che segna la fine del conflitto, la vittoria degli indipendentisti e la conclusione della Rivoluzione americana.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py pg">1783</span>
+            <div class="phase-text"><strong>Trattato di Versailles</strong><span>La Gran Bretagna riconosce l'indipendenza delle tredici colonie. Seguono alcune cessioni territoriali, come quella della Florida alla Spagna.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="next-card">Prosegue con la nascita degli Stati Uniti e la Costituzione.</div>
+  </div>
+</section>
+
+<script>
+{
+/* ── Tab switching + #hash ── */
+const tabs = [...document.querySelectorAll('.tab-btn')];
+function showPanel(id, scrollTop) {
+  const btn = tabs.find(b => b.dataset.panel === id);
+  if (!btn) return false;
+  tabs.forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  return true;
+}
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  showPanel(btn.dataset.panel, true);
+  try { history.replaceState(null, '', '#' + btn.dataset.panel); } catch (e) {}
+}));
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  const panel = el.closest('.panel');
+  if (!panel) return;
+  showPanel(panel.id, false);
+  if (el !== panel) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
+
+/* ── Azione e reazione ── */
+const steps = [
+  { s: 'gb',  y: '1764', t: 'Sugar Act', d: 'Una tassa sullo zucchero.' },
+  { s: 'gb',  y: '1765', t: 'Stamp Act', d: 'L’obbligo di acquistare una marca da bollo per tutta una serie di documenti.' },
+  { s: 'col', y: '',     t: 'Il malcontento', d: 'Le nuove tasse pesano sull’umore dei coloni, che manifestano apertamente la loro protesta.' },
+  { s: 'gb',  y: '1770', t: 'Il massacro di Boston', d: 'Truppe inglesi vengono inviate a sedare una rivolta a Boston. Negli scontri muoiono cinque persone.' },
+  { s: 'col', y: '',     t: 'Il boicottaggio', d: 'I coloni smettono di acquistare le merci inglesi; si diffonde il contrabbando.' },
+  { s: 'gb',  y: '1773', t: 'Tea Act', d: 'Le colonie sono obbligate ad acquistare il tè solo dalla madrepatria.' },
+  { s: 'col', y: '1773', t: 'Boston Tea Party', d: 'I Sons of Liberty, guidati da Samuel Adams e travestiti da nativi americani, gettano in mare un intero carico di tè.' },
+  { s: 'gb',  y: '',     t: 'L’embargo', d: 'Embargo al porto di Boston e controllo sulla vita politica americana.' },
+  { s: 'col', y: '1776', t: 'La Dichiarazione di indipendenza', d: 'La rottura definitiva con la Gran Bretagna.' }
+];
+const list = document.getElementById('escList');
+list.innerHTML = steps.map((st, i) => {
+  const box = `<div class="esc-box ${st.s}"><b>${st.t}</b>${st.d}</div>`;
+  const y = `<span class="esc-y">${st.y || '·'}</span>`;
+  return `<div class="esc-row${i ? ' hide' : ''}">` +
+    (st.s === 'gb' ? box + y + '<span class="empty"></span>' : '<span class="empty"></span>' + y + box) + '</div>';
+}).join('');
+const rows = [...list.children];
+let shown = 1;
+const count = document.getElementById('escCount');
+function upd() {
+  rows.forEach((r, i) => r.classList.toggle('hide', i >= shown));
+  count.textContent = shown + ' di ' + rows.length;
+  document.getElementById('escNext').disabled = shown >= rows.length;
+}
+document.getElementById('escNext').onclick = () => { shown = Math.min(rows.length, shown + 1); upd(); };
+document.getElementById('escAll').onclick = () => { shown = rows.length; upd(); };
+document.getElementById('escReset').onclick = () => { shown = 1; upd(); };
+upd();
+
+/* ── Betsy Ross Flag ── */
+const flag = document.getElementById('flag');
+const W = 190, H = 100, sh = H / 13, cw = 76, ch = sh * 7;
+let f = '';
+for (let i = 0; i < 13; i++) f += `<rect x="0" y="${(i * sh).toFixed(3)}" width="${W}" height="${(sh + .05).toFixed(3)}" fill="${i % 2 ? '#FFFFFF' : '#B22234'}"/>`;
+f += `<rect x="0" y="0" width="${cw}" height="${ch.toFixed(3)}" fill="#3C3B6E"/>`;
+const star = (cx, cy, r) => {
+  const p = [];
+  for (let k = 0; k < 10; k++) {
+    const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .382 : r;
+    p.push((cx + rr * Math.cos(a)).toFixed(2) + ',' + (cy + rr * Math.sin(a)).toFixed(2));
+  }
+  return `<polygon points="${p.join(' ')}" fill="#FFFFFF"/>`;
+};
+const cx = cw / 2, cy = ch / 2, R = ch * .36;
+for (let k = 0; k < 13; k++) {
+  const a = -Math.PI / 2 + k * 2 * Math.PI / 13;
+  f += star(cx + R * Math.cos(a), cy + R * Math.sin(a), 3.4);
+}
+flag.innerHTML = f;
+
+/* ── Alta leggibilità ── */
+const leggBtn = document.getElementById('leggBtn');
+leggBtn.addEventListener('click', () => {
+  const on = document.documentElement.classList.toggle('alta-legg');
+  leggBtn.classList.toggle('active', on);
+  leggBtn.setAttribute('aria-pressed', on);
+});
+
+/* ── Sintesi vocale ── */
+const synth = window.speechSynthesis;
+function getItalianVoice() {
+  const voices = synth.getVoices().filter(v => v.lang.startsWith('it'));
+  return voices.find(v => v.name.toLowerCase().includes('google'))
+      || voices.find(v => v.name.toLowerCase().includes('neural'))
+      || voices.find(v => v.name.toLowerCase().includes('elsa'))
+      || voices.find(v => v.name.toLowerCase().includes('diego'))
+      || voices[0] || null;
+}
+function speakText(text, btn) {
+  if (btn.classList.contains('speaking')) {
+    synth.cancel(); btn.classList.remove('speaking'); btn.textContent = '▶ Ascolta'; return;
+  }
+  synth.cancel();
+  document.querySelectorAll('.tts-btn.speaking').forEach(b => { b.classList.remove('speaking'); b.textContent = '▶ Ascolta'; });
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'it-IT'; utter.rate = 0.92;
+  const voice = getItalianVoice();
+  if (voice) utter.voice = voice;
+  utter.onend = () => { btn.classList.remove('speaking'); btn.textContent = '▶ Ascolta'; };
+  btn.classList.add('speaking'); btn.textContent = '⏹ Stop';
+  synth.speak(utter);
+}
+function addTtsBtn(card) {
+  const label = card.querySelector('.sec-label');
+  if (!label || card.querySelector('.tts-btn')) return;
+  const btn = document.createElement('button');
+  btn.className = 'tts-btn';
+  btn.textContent = '▶ Ascolta';
+  btn.addEventListener('click', () => {
+    const clone = card.cloneNode(true);
+    clone.querySelectorAll('.tts-btn, .esc-ctrl, .esc-head, .esc-y, .xlink, svg, figure').forEach(e => e.remove());
+    speakText(clone.textContent.replace(/\s+/g, ' ').trim(), btn);
+  });
+  label.after(btn);
+}
+if (synth) {
+  const attach = () => document.querySelectorAll('.card').forEach(addTtsBtn);
+  if (synth.getVoices().length) attach();
+  else synth.addEventListener('voiceschanged', attach, { once: true });
+  setTimeout(attach, 1500);
+}
+}
+</script>
+</body>
+</html>

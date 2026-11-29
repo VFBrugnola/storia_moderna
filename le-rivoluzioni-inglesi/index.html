@@ -330,6 +330,18 @@ h2 {
 .tts-btn.speaking { border-color: var(--gold); color: var(--gold); }
 .header-crumb{display:inline-block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:3px;transition:color .15s;}
 .header-crumb:hover{color:rgba(255,255,255,.85);}
+
+/* ── Collegamenti tra dashboard ── */
+.xlink {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem;
+  font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600;
+  color: var(--gold); text-decoration: none; line-height: 1.35;
+  border: 1px solid #3A3008; background: var(--gold-pale);
+  border-radius: 14px; padding: .3rem .75rem;
+}
+.xlink:hover { border-color: var(--gold); }
+.xlink small { font-weight: 500; color: var(--fg2); }
+[id] { scroll-margin-top: 120px; }
 </style>
 
 <!-- HEADER -->
@@ -628,7 +640,7 @@ h2 {
     </div>
 
     <!-- Puritani -->
-    <div class="card" style="margin-bottom:1rem">
+    <div class="card" id="puritani" style="margin-bottom:1rem">
       <div class="card-body">
         <div class="sec-label sl-42">Approfondimento · Puritani e Padri Pellegrini</div>
 
@@ -658,6 +670,7 @@ h2 {
         <div style="background:var(--bg2);border-radius:6px;padding:.75rem 1rem;font-size:.82rem;color:var(--fg2);line-height:1.55">
           <strong style="color:var(--fg)">Nesso con la Guerra Civile:</strong> la repressione religiosa e l'emigrazione sono facce della stessa crisi. Quando nel 1640 Carlo I è costretto a riconvocare il Parlamento, i puritani rimasti in Inghilterra sono la spina dorsale dell'opposizione. Cromwell stesso è un puritano convinto: il New Model Army marcia con la Bibbia in mano e canta salmi prima delle battaglie.
         </div>
+        <a class="xlink" href="../la-rivoluzione-americana/#colonie">↗ Le tredici colonie <small>· Rivoluzione americana</small></a>
       </div>
     </div>
 
@@ -842,7 +855,7 @@ h2 {
     </div>
 
     <!-- Esiti -->
-    <div class="card">
+    <div class="card" id="esiti-gloriosa">
       <div class="card-body">
         <div class="sec-label sl-88">Esiti e significato storico</div>
         <ul class="esito-list">
@@ -852,6 +865,7 @@ h2 {
           <li class="esito-item"><span class="eb eb88"></span>Nascita della Gran Bretagna (1707): Inghilterra, Galles e Scozia formano un unico Stato</li>
           <li class="esito-item"><span class="eb eb88"></span>Modello per le rivoluzioni americana (1776) e francese (1789): l'Illuminismo guarda all'Inghilterra</li>
         </ul>
+        <a class="xlink" href="../la-rivoluzione-americana/#dichiarazione">↗ La Dichiarazione di indipendenza (1776) <small>· Rivoluzione americana</small></a>
       </div>
     </div>
 
@@ -926,16 +940,29 @@ h2 {
 </section>
 
 <script>
-/* ── Tab switching ── */
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById(btn.dataset.panel).classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
+/* ── Tab switching + #hash (link diretti a tab e card) ── */
+const tabBtns = [...document.querySelectorAll('.tab-btn')];
+function showPanel(id, scrollTop) {
+  const btn = tabBtns.find(b => b.dataset.panel === id);
+  if (!btn) return;
+  tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+tabBtns.forEach(btn => btn.addEventListener('click', () => {
+  showPanel(btn.dataset.panel, true);
+  try { history.replaceState(null, '', '#' + btn.dataset.panel); } catch (e) {}
+}));
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  const panel = el && el.closest('.panel');
+  if (!panel) return;
+  showPanel(panel.id, false);
+  if (el !== panel) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+}
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
 
 /* ── Alta leggibilità ── */
 const leggBtn = document.getElementById('leggBtn');
