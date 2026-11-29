@@ -513,6 +513,53 @@ em { font-style: italic; }
   height: clamp(600px, 84vh, 860px); background: #fffdf8; isolation: isolate;
 }
 .ldt-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+/* ── Personaggi (come la Rivoluzione russa) ── */
+.pg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 1rem; }
+.pg-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
+  cursor: pointer; transition: transform .15s, box-shadow .15s, border-color .15s; text-align: left;
+  font: inherit; color: inherit; padding: 0; width: 100%;
+}
+.pg-card:hover, .pg-card:focus-visible { transform: translateY(-2px); box-shadow: 0 6px 18px var(--shadow); border-color: #4A5162; }
+.pg-header { padding: 1rem; display: flex; gap: .85rem; align-items: center; border-bottom: 1px solid var(--border); }
+.pg-avatar {
+  width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-family: 'IM Fell English', Georgia, serif; font-size: 1.15rem; color: #fff; flex-shrink: 0; overflow: hidden;
+}
+.pg-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.pg-nome { font-family: 'Libre Baskerville', Georgia, serif; font-size: .95rem; color: var(--fg); line-height: 1.2; }
+.pg-cognome { font-family: 'IM Fell English', Georgia, serif; font-size: 1.35rem; line-height: 1.15; }
+.pg-anni { font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--fg3); margin-top: .1rem; font-variant-numeric: tabular-nums; }
+.pg-body { padding: .8rem 1rem 1rem; }
+.pg-ruolo { font-size: .8rem; color: var(--fg2); line-height: 1.45; margin-bottom: .55rem; }
+.pg-label {
+  display: inline-block; font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .05em;
+  text-transform: uppercase; padding: .18rem .55rem; border-radius: 20px; color: #fff;
+}
+.pg-bio-short {
+  font-size: .8rem; color: var(--fg3); margin-top: .55rem; line-height: 1.55;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 900; display: none; align-items: center; justify-content: center; padding: 1rem; }
+.modal-bg.open { display: flex; }
+.modal { background: var(--card); border: 1px solid var(--border); border-radius: 10px; width: min(560px, 100%); max-height: 88vh; overflow: auto; box-shadow: 0 18px 50px rgba(0,0,0,.5); }
+.modal-hdr { display: flex; gap: .9rem; align-items: center; padding: 1.1rem 1.2rem; border-bottom: 1px solid var(--border); position: relative; }
+.modal-hdr .pg-avatar { width: 64px; height: 64px; font-size: 1.3rem; }
+.modal-nome { font-family: 'IM Fell English', Georgia, serif; font-size: 1.45rem; line-height: 1.15; color: var(--fg); }
+.modal-close {
+  position: absolute; top: .7rem; right: .7rem; width: 36px; height: 36px; border-radius: 50%;
+  background: var(--bg3); color: var(--fg2); border: 1px solid var(--border); cursor: pointer; font-size: .9rem;
+}
+.modal-close:hover { color: var(--fg); }
+.modal-body { padding: 1.1rem 1.2rem 1.3rem; }
+.modal-ruolo { font-family: 'Inter', sans-serif; font-size: .72rem !important; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--fg3); margin-bottom: .5rem; }
+.modal-bio { font-size: .92rem; line-height: 1.7; color: var(--fg); }
+.modal-dati { display: grid; grid-template-columns: max-content 1fr; gap: .35rem .9rem; margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--border); font-size: .84rem; }
+.modal-dati dt { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--fg3); padding-top: .15rem; }
+.modal-dati dd { color: var(--fg2); }
+@media (max-width: 480px) { .modal-dati { grid-template-columns: 1fr; } .modal-dati dd { margin-bottom: .4rem; } }
+
+
 </style>
 </head>
 <body>
@@ -533,6 +580,7 @@ em { font-style: italic; }
     <button class="tab-btn t-perg" data-panel="monarchia-costituzionale" role="tab">1789–1791 · La monarchia costituzionale</button>
     <button class="tab-btn t-rosso" data-panel="terrore" role="tab">1792–1794 · La repubblica e il Terrore</button>
     <button class="tab-btn t-blu" data-panel="direttorio" role="tab">1794–1799 · Dal Termidoro a Napoleone</button>
+    <button class="tab-btn t-ov" data-panel="personaggi" role="tab">Personaggi</button>
   </nav>
 </header>
 
@@ -1332,6 +1380,36 @@ em { font-style: italic; }
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════ PERSONAGGI -->
+<section class="panel" id="personaggi" role="tabpanel">
+  <div class="panel-inner">
+    <h2>Personaggi</h2>
+    <p class="panel-lead">I protagonisti della Rivoluzione francese, dalla convocazione degli Stati Generali al colpo di Stato di brumaio. Clicca su una scheda per aprirla.</p>
+    <div class="pg-grid" id="pgGrid"></div>
+  </div>
+</section>
+
+<div class="modal-bg" id="pgModal" role="dialog" aria-modal="true" aria-labelledby="pgmNome">
+  <div class="modal">
+    <div class="modal-hdr">
+      <div class="pg-avatar" id="pgmAvatar"></div>
+      <div>
+        <div class="modal-nome" id="pgmNome"></div>
+        <div class="pg-anni" id="pgmAnni"></div>
+        <div id="pgmLabel" style="margin-top:.3rem"></div>
+      </div>
+      <button class="modal-close" id="pgmClose" aria-label="Chiudi">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-ruolo" id="pgmRuolo"></p>
+      <div class="modal-bio" id="pgmBio"></div>
+      <dl class="modal-dati" id="pgmDati"></dl>
+      <div id="pgmLink"></div>
+    </div>
+  </div>
+</div>
+
+
 <script>
 {
 /* ── Tab switching + #hash ── */
@@ -1400,6 +1478,117 @@ function drShow(g) {
 let drCur = null;
 document.querySelectorAll('.dr-b').forEach(b => b.addEventListener('click', () => { drCur = drCur === b.dataset.g ? null : b.dataset.g; drShow(drCur); }));
 drShow(null);
+
+/* ── Personaggi ── */
+const PERSONAGGI = [
+  { nome: '', cognome: 'Luigi XVI', anni: '1754 – 1793', iniziali: 'XVI', colore: '#8A6A2E', chiaro: '#E6D3A8', label: 'La corona',
+    ruolo: 'Re di Francia, poi «re dei Francesi»',
+    bio: 'Poco popolare, come la moglie Maria Antonietta, si mostrò più volte poco sensibile alle richieste dei sudditi. Dopo diverse pressioni convocò gli Stati Generali per il 1789 e invitò i sudditi a redigere i cahiers de doléances. Quando i deputati del Terzo Stato si proclamarono Assemblea nazionale fece chiudere la loro sala; davanti al giuramento della Pallacorda dovette però invitare gli altri due Stati a unirsi all’Assemblea. Rifiutò di ratificare l’abolizione dei privilegi feudali e la Dichiarazione dei diritti, finché le giornate di ottobre non lo costrinsero ad accettare: il 10 ottobre 1789 fu proclamato «re dei Francesi» e la corte passò alle Tuileries. Nel giugno 1791 tentò la fuga, ma fu riconosciuto e fermato a Varennes. Nel 1792 sostenne la guerra, sperando che Austria e Prussia spezzassero la rivoluzione. Il 10 agosto fu sospeso e imprigionato; processato quando emersero i documenti che provavano i suoi contatti con gli Stati nemici, fu ghigliottinato il 21 gennaio 1793.',
+    dati: [['Stati Generali', 'Convocati per il 1789'], ['Re dei Francesi', '10 ottobre 1789'], ['Fuga', 'Fermato a Varennes, 21 giugno 1791'], ['Morte', 'Ghigliottinato, 21 gennaio 1793']],
+    link: ['#fuga-re', 'La fuga del re'] },
+  { nome: '', cognome: 'Maria Antonietta', anni: '1755 – 1793', iniziali: 'MA', colore: '#8A6A2E', chiaro: '#E6D3A8', label: 'La corona',
+    ruolo: 'Regina di Francia, moglie di Luigi XVI',
+    bio: 'Era detta «l’Austriaca» per le sue origini: un soprannome dispregiativo, che sottolineava la sua estraneità ai bisogni del popolo. Come il re non godeva di popolarità e, più ancora di lui, mostrò poca sensibilità verso le richieste dei sudditi. Pur avendo brindato alla rivoluzione, i due sovrani finirono per essere percepiti come suoi nemici. Fu tra le vittime del Terrore.',
+    dati: [['Soprannome', '«l’Austriaca»'], ['Morte', 'Ghigliottinata durante il Terrore, 1793']],
+    link: ['#cause', 'Le cause della rivoluzione'] },
+  { nome: 'Jacques', cognome: 'Necker', anni: '1732 – 1804', iniziali: 'JN', colore: '#8A6A2E', chiaro: '#E6D3A8', label: 'Ministro del re',
+    ruolo: 'Direttore delle Finanze di Luigi XVI',
+    bio: 'Banchiere ginevrino, nel 1776 ricevette la direzione delle Finanze. Nel 1781 pubblicò il Rendiconto al Re, un rapporto sui conti dello Stato che però falsificava: riportava solo le spese ordinarie e taceva quelle straordinarie, legate alle guerre e alla corte, così che il bilancio sembrava in attivo. Nel 1787–88 la situazione finanziaria non era più sostenibile, e i suoi successori capirono che per sanarla bisognava tassare anche i primi due Stati.',
+    dati: [['Origine', 'Ginevra, banchiere'], ['Finanze', 'Dal 1776'], ['Rendiconto al Re', '1781, con il bilancio truccato']],
+    link: ['#necker', 'Necker e il bilancio truccato'] },
+  { nome: 'Emmanuel Joseph', cognome: 'Sieyès', anni: '1748 – 1836', iniziali: 'ES', colore: '#3E6AA8', chiaro: '#8AAAE5', label: 'Terzo Stato',
+    ruolo: 'Abate, voce del Terzo Stato nel 1789 e console nel 1799',
+    bio: 'Ecclesiastico, quindi membro del Primo Stato, passò alla compagine del Terzo Stato, di cui fu eletto deputato. Nel gennaio 1789 diede voce al suo malcontento con un opuscolo rimasto celebre, Che cos’è il Terzo Stato?: tutto, rispondeva; finora nell’ordinamento politico non era stato niente, e chiedeva di diventare qualcosa. A giugno un suo discorso contribuì a far proclamare i deputati del Terzo Stato Assemblea nazionale. Dieci anni dopo, con il colpo di Stato del 18 brumaio, fu uno dei tre consoli insieme a Napoleone e Roger Ducos.',
+    dati: [['Stato', 'Primo, passato al Terzo'], ['Opuscolo', 'Che cos’è il Terzo Stato?, gennaio 1789'], ['Console', 'Dal 18 brumaio 1799']],
+    link: ['#sieyes', 'Che cos’è il Terzo Stato?'] },
+  { nome: 'Marchese di', cognome: 'La Fayette', anni: '1757 – 1834', iniziali: 'LF', colore: '#5B6B8C', chiaro: '#A9B6D3', label: 'Foglianti',
+    ruolo: 'Comandante della Guardia Nazionale e capo dei foglianti',
+    bio: 'Si era già distinto nella Rivoluzione americana, combattendo fino alla vittoria di Yorktown. Nel 1789 gli fu affidata la Guardia Nazionale, la milizia cittadina nata dai tumulti di Parigi, e su sua proposta l’Assemblea costituente approvò la Dichiarazione dei diritti dell’uomo e del cittadino. Dopo la fuga del re fu, con Barnave, tra i capi dei foglianti, il club favorevole alla monarchia costituzionale. Nel 1792 sostenne la guerra, convinto che le vittorie avrebbero dato prestigio alla rivoluzione.',
+    dati: [['Guardia Nazionale', 'Comandante dal 1789'], ['Dichiarazione dei diritti', 'Approvata su sua proposta, 26 agosto 1789'], ['Club', 'Foglianti'], ['In America', 'Fino a Yorktown']],
+    link: ['#guardia-nazionale', 'La Guardia Nazionale'],
+    link2: ['../la-rivoluzione-americana/#personaggi', 'La Fayette nella Rivoluzione americana'] },
+  { nome: 'Jacques-Pierre', cognome: 'Brissot', anni: '1754 – 1793', iniziali: 'JB', colore: '#3C7A8C', chiaro: '#8FD0DE', label: 'Girondini',
+    ruolo: 'Capo dei girondini',
+    bio: 'Guidò i girondini, legati al dipartimento della Gironda, l’area del grande porto commerciale di Bordeaux. Nel 1792 furono il partito della guerra: pensavano che avrebbe stimolato i commerci e l’industria bellica, e dopo Valmy vollero esportare la rivoluzione. I rovesci militari e le rivolte interne li indebolirono. Il 2 giugno 1793 i sanculotti circondarono la Convenzione e si fecero consegnare una trentina di deputati girondini: i giacobini restarono l’unica forza politica in campo.',
+    dati: [['Gruppo', 'Girondini'], ['Posizione', 'Per la guerra, 1792'], ['Fine', '2 giugno 1793, arresto dei deputati girondini']],
+    link: ['#guerra', 'Verso la guerra'] },
+  { nome: 'Maximilien de', cognome: 'Robespierre', anni: '1758 – 1794', iniziali: 'MR', colore: '#A8463E', chiaro: '#EE8A82', label: 'Giacobini',
+    ruolo: 'Capo dei giacobini e del Comitato di salute pubblica',
+    bio: 'Piccolo borghese, come quasi tutti i giacobini, e appassionato lettore di Rousseau, fu eletto agli Stati Generali ed ebbe grande influenza nell’Assemblea costituente. Si oppose alla guerra, temendo che la Francia non fosse pronta, e all’idea di esportare la rivoluzione. Con il primato giacobino del 1793 rinviò l’entrata in vigore della nuova Costituzione: prima bisognava consolidare il potere e schiacciare il dissenso. Guidò il Terrore, propose il culto deista dell’Essere Supremo e represse sia gli indulgenti di Danton sia gli esagerati di Hébert. Il 9 termidoro (27 luglio 1794) fu accusato di tirannia nella Convenzione e arrestato; il giorno dopo fu ghigliottinato con i suoi più stretti collaboratori.',
+    dati: [['Club', 'Giacobini'], ['Governo', 'Comitato di salute pubblica'], ['Culto', 'Essere Supremo'], ['Morte', 'Ghigliottinato, 28 luglio 1794']],
+    link: ['#termidoro', 'La caduta di Robespierre'] },
+  { nome: 'Georges', cognome: 'Danton', anni: '1759 – 1794', iniziali: 'GD', colore: '#8C3A6B', chiaro: '#E39AC6', label: 'Cordiglieri',
+    ruolo: 'Capo dei cordiglieri e degli indulgenti',
+    bio: 'Fu tra i capi dei cordiglieri, il club più radicale, che chiedeva la repubblica, salari più alti e garanzie per il lavoro. Durante il Terrore guidò gli indulgenti, convinti che la persecuzione fosse ormai eccessiva. Robespierre rispose con la repressione: Danton fu ghigliottinato nell’aprile 1794.',
+    dati: [['Club', 'Cordiglieri'], ['Durante il Terrore', 'Capo degli indulgenti'], ['Morte', 'Ghigliottinato, aprile 1794']],
+    link: ['#grande-terrore', 'Il Grande Terrore'] },
+  { nome: 'Jean-Paul', cognome: 'Marat', anni: '1743 – 1793', iniziali: 'JM', colore: '#8C3A6B', chiaro: '#E39AC6', label: 'Cordiglieri',
+    ruolo: 'Capo dei cordiglieri',
+    bio: 'Fu tra i capi dei cordiglieri, il gruppo più radicale, che chiedeva la repubblica, salari più alti e garanzie per il lavoro. Nel luglio 1793, in una Francia ancora instabile, fu ucciso da Charlotte Corday, una giovane di famiglia nobile vicina ai girondini.',
+    dati: [['Club', 'Cordiglieri'], ['Morte', 'Ucciso da Charlotte Corday, luglio 1793']],
+    link: ['#costituzione-1793', 'Il primato giacobino'] },
+  { nome: 'Jacques-René', cognome: 'Hébert', anni: '1757 – 1794', iniziali: 'JH', colore: '#8C3A6B', chiaro: '#E39AC6', label: 'Cordiglieri',
+    ruolo: 'Capo dei cordiglieri e degli esagerati',
+    bio: 'Tra i capi dei cordiglieri, approfittò del clima del Terrore per ottenere riforme di stampo illuminista e anticlericale: gli hébertisti promossero il culto laico della Ragione al posto della religione. Guidò gli esagerati, per i quali il Terrore era troppo moderato. Robespierre represse anche loro: Hébert fu ghigliottinato nel marzo 1794.',
+    dati: [['Club', 'Cordiglieri'], ['Culto', 'Ragione'], ['Durante il Terrore', 'Capo degli esagerati'], ['Morte', 'Ghigliottinato, marzo 1794']],
+    link: ['#scristianizzazione', 'Anticlericalismo e calendario'] },
+  { nome: 'François-Noël', cognome: 'Babeuf', anni: '1760 – 1797', iniziali: 'FB', colore: '#4E7A4E', chiaro: '#9AD0A8', label: 'Eguali',
+    ruolo: 'Organizzatore della Congiura degli Eguali',
+    bio: 'Voleva l’uguaglianza sostanziale, non solo quella formale garantita dalla Costituzione dell’anno III, e riteneva ingiuste le differenze di reddito: «Tutti gli stomaci sono uguali». Organizzò la Congiura degli Eguali per rovesciare il Direttorio, ma il governo la scoprì nel maggio 1796 e la sventò. Babeuf fu catturato e condannato a morte. Alla congiura aveva partecipato anche Filippo Buonarroti, discendente della famiglia di Michelangelo.',
+    dati: [['Congiura', 'Degli Eguali, sventata nel maggio 1796'], ['Motto', '«Tutti gli stomaci sono uguali»'], ['Con', 'Filippo Buonarroti']],
+    link: ['#congiura-eguali', 'La Congiura degli Eguali'] },
+  { nome: 'Napoleone', cognome: 'Bonaparte', anni: '1769 – 1821', iniziali: 'NB', colore: '#6A5AA0', chiaro: '#C3B6F0', label: 'Consolato',
+    ruolo: 'Generale del Direttorio, poi primo dei tre consoli',
+    bio: 'Giovane generale, nel 1796 ricevette dal Direttorio la campagna d’Italia. Avanzò senza troppe difficoltà, ottenne per la Francia Nizza e la Savoia e, andando oltre il piano del Direttorio, creò le repubbliche «sorelle», di fatto protettorati francesi. Con la pace di Campoformio (17 ottobre 1797) lasciò Venezia all’Austria. Ormai popolarissimo, guidò la campagna d’Egitto del 1798: un fallimento militare, con la flotta distrutta da Nelson ad Abukir, ma un successo culturale, con la scoperta della Stele di Rosetta. Con il colpo di Stato del 18 brumaio (9 novembre 1799) divenne il più importante dei tre consoli: si apriva l’età napoleonica.',
+    dati: [['Italia', '1796–1797, fino a Campoformio'], ['Egitto', '1798, sconfitta di Abukir'], ['Console', 'Dal 18 brumaio 1799']],
+    link: ['#brumaio', 'Il colpo di Stato di brumaio'] }
+];
+const pgGrid = document.getElementById('pgGrid');
+pgGrid.innerHTML = PERSONAGGI.map((p, i) => `
+  <button class="pg-card" data-i="${i}" aria-haspopup="dialog">
+    <div class="pg-header">
+      <div class="pg-avatar" style="background:${p.colore}">${p.img ? `<img src="${p.img}" alt="">` : p.iniziali}</div>
+      <div>
+        ${p.nome ? `<div class="pg-nome">${p.nome}</div>` : ''}
+        <div class="pg-cognome" style="color:${p.chiaro}">${p.cognome}</div>
+        <div class="pg-anni">${p.anni}</div>
+      </div>
+    </div>
+    <div class="pg-body">
+      <div class="pg-ruolo">${p.ruolo}</div>
+      <span class="pg-label" style="background:${p.colore}">${p.label}</span>
+      <div class="pg-bio-short">${p.bio}</div>
+    </div>
+  </button>`).join('');
+const pgModal = document.getElementById('pgModal');
+let pgLast = null;
+function apriPg(p, from) {
+  pgLast = from;
+  const av = document.getElementById('pgmAvatar');
+  av.style.background = p.colore;
+  av.innerHTML = p.img ? `<img src="${p.img}" alt="">` : p.iniziali;
+  document.getElementById('pgmNome').textContent = (p.nome ? p.nome + ' ' : '') + p.cognome;
+  document.getElementById('pgmAnni').textContent = p.anni;
+  document.getElementById('pgmLabel').innerHTML = `<span class="pg-label" style="background:${p.colore}">${p.label}</span>`;
+  document.getElementById('pgmRuolo').textContent = p.ruolo;
+  document.getElementById('pgmBio').textContent = p.bio;
+  document.getElementById('pgmDati').innerHTML = p.dati.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  document.getElementById('pgmLink').innerHTML = [p.link, p.link2].filter(Boolean)
+    .map(l => `<a class="xlink" href="${l[0]}">↗ ${l[1]}</a>`).join(' ');
+  pgModal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('pgmClose').focus();
+}
+function chiudiPg() {
+  pgModal.classList.remove('open');
+  document.body.style.overflow = '';
+  if (pgLast) pgLast.focus();
+}
+pgGrid.querySelectorAll('.pg-card').forEach(c => c.addEventListener('click', () => apriPg(PERSONAGGI[+c.dataset.i], c)));
+document.getElementById('pgmClose').addEventListener('click', chiudiPg);
+pgModal.addEventListener('click', e => { if (e.target === pgModal) chiudiPg(); });
+document.getElementById('pgmLink').addEventListener('click', e => { if (e.target.closest('a')) chiudiPg(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && pgModal.classList.contains('open')) chiudiPg(); });
 
 window.addEventListener('hashchange', openFromHash);
 openFromHash();
