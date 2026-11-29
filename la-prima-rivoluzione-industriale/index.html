@@ -295,6 +295,17 @@ em { font-style: italic; }
   .steam-step:last-child { border-radius: 0 0 6px 6px; border-left: 1px solid var(--ember-mid); border-top: none; }
 }
 
+/* ── Immagini ── */
+.fig-img { margin: 1.2rem auto 0; max-width: 460px; }
+.fig-img img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  border: 1px solid var(--border); box-shadow: 0 2px 10px var(--shadow);
+}
+.fig-img figcaption {
+  font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--fg2);
+  text-align: center; margin-top: .5rem; font-style: italic;
+}
+
 /* ── Rotazione (interattivo) ── */
 .rot-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .rot-btn {
@@ -548,9 +559,13 @@ em { font-style: italic; }
           <div class="steam-step">
             <div class="st-y">1769–1785</div>
             <div class="st-n">James Watt</div>
-            <div class="st-d">I suoi miglioramenti permettono alla macchina di avere un ruolo nella produzione. La macchina di Watt del 1781 è conservata al Museo della Scienza di Londra.</div>
+            <div class="st-d">I suoi miglioramenti permettono alla macchina di avere un ruolo nella produzione.</div>
           </div>
         </div>
+        <figure class="fig-img">
+          <img src="img/macchina-watt-1781.jpg" alt="La macchina a vapore di James Watt del 1781: un grande volano nero, il bilanciere in alto e i cilindri in ottone su una base scura" width="460" height="287" loading="lazy">
+          <figcaption>La macchina a vapore di Watt (1781) conservata al Museo della Scienza di Londra.</figcaption>
+        </figure>
         <p style="margin-top:1rem">La sua importanza risiedeva nella <strong>versatilità</strong>: poteva essere utilizzata in qualsiasi settore produttivo.</p>
         <div class="sector-grid">
           <div class="sector"><div class="sector-ico">⛏️</div><div class="sector-name">Estrazione del carbone</div></div>
