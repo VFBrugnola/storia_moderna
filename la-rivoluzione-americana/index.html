@@ -310,6 +310,13 @@ em { font-style: italic; }
 
 .panel-inner > * + * { margin-top: 1rem; }
 
+/* ── Mappa incorporata ── */
+.map-frame {
+  position: relative; margin-top: .9rem; border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--border); background: var(--bg3); height: clamp(340px, 60vh, 560px);
+}
+.map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
 /* ── Header band colori ── */
 .band { color: #10131A; }
 
@@ -573,6 +580,17 @@ em { font-style: italic; }
           <img src="img/mayflower-halsall-1882.jpg" alt="Dipinto: la Mayflower, un veliero a tre alberi, in un porto con scialuppe in primo piano" width="420" height="215" loading="lazy">
           <figcaption>Un quadro raffigurante la Mayflower, il vascello che nel 1620 portò i Padri Pellegrini in America, dove fondarono New Plymouth. W. F. Halsall, 1882.</figcaption>
         </figure>
+      </div>
+    </div>
+
+    <div class="card" id="mappa">
+      <div class="card-body">
+        <div class="sec-label sl-verde">Mappa interattiva</div>
+        <p>Esplora sulla mappa i luoghi della colonizzazione e della guerra d'indipendenza. Clicca sui segnaposto per leggere le schede.</p>
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps/d/embed?mid=1aoPD88x8HxCS3y_MAZ5mx6OJIAmmE0i2" title="Mappa: la Guerra d'Indipendenza americana" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a class="xlink" href="https://www.google.com/maps/d/viewer?mid=1aoPD88x8HxCS3y_MAZ5mx6OJIAmmE0i2" target="_blank" rel="noopener">↗ Apri la mappa a schermo intero <small>· Google My Maps</small></a>
       </div>
     </div>
 
@@ -889,7 +907,7 @@ function addTtsBtn(card) {
   btn.textContent = '▶ Ascolta';
   btn.addEventListener('click', () => {
     const clone = card.cloneNode(true);
-    clone.querySelectorAll('.tts-btn, .esc-ctrl, .esc-head, .esc-y, .xlink, svg, figure').forEach(e => e.remove());
+    clone.querySelectorAll('.tts-btn, .esc-ctrl, .esc-head, .esc-y, .xlink, svg, figure, .map-frame').forEach(e => e.remove());
     speakText(clone.textContent.replace(/\s+/g, ' ').trim(), btn);
   });
   label.after(btn);
