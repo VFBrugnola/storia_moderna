@@ -1,0 +1,60 @@
+# Storia Moderna — Hub didattico
+
+Pagina vetrina per i materiali didattici di storia moderna (XVII–XVIII secolo).
+Raccoglie e linka le dashboard interattive per argomento, con indicazione dello stato di ciascuna.
+
+**GitHub Pages:** https://vfbrugnola.github.io/storia_moderna/
+
+## Le dashboard
+
+### Come sono costruite?
+I contenuti derivano dalle lezioni dell'autore. Le dashboard sono sviluppate in *vibecoding* con Claude AI. Tutti i contenuti sono riletti e supervisionati.
+
+### Scopo delle dashboard
+Le dashboard hanno uno scopo didattico, rivolte agli studenti del liceo.
+
+---
+
+## Dashboard disponibili
+
+| Argomento | Link | Stato |
+|---|---|---|
+| Le Rivoluzioni inglesi | [le-rivoluzioni-inglesi](https://vfbrugnola.github.io/storia_moderna/le-rivoluzioni-inglesi/) | ✅ Disponibile |
+| La prima Rivoluzione industriale | [la-prima-rivoluzione-industriale](https://vfbrugnola.github.io/storia_moderna/la-prima-rivoluzione-industriale/) | ✅ Disponibile |
+
+---
+
+## Struttura del repo
+
+```
+storia_moderna/
+├── index.html                            # Pagina hub — navigazione per secolo e argomento
+├── shared/
+│   └── style.css                         # CSS condiviso
+├── le-rivoluzioni-inglesi/
+│   └── index.html
+└── la-prima-rivoluzione-industriale/
+    └── index.html
+```
+
+Ogni dashboard è un file HTML **self-contained**: nessuna dipendenza da file JS o CSS esterni al repo. I dati sono inlineati direttamente nello script.
+
+### Funzionalità di accessibilità
+
+- **Alta leggibilità** — font OpenDyslexic con interlinea e spaziature aumentate, pensato per studenti con DSA
+- **Sintesi vocale** — pulsante "▶ Ascolta" su ogni card (Web Speech API, nessuna dipendenza esterna)
+
+---
+
+## Aggiungere una nuova dashboard
+
+1. Creare una cartella con il nome dell'argomento (es. `la-rivoluzione-francese/`)
+2. Inserire un `index.html` self-contained con dati inline e il link `← Storia moderna` nell'header
+3. Aggiungere la card nell'`index.html` dell'hub, nella sezione del secolo giusto
+4. Fare il push — GitHub Pages deploya automaticamente
+
+## Licenza
+
+© Fabrizio Brugnola — [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.it) (Attribuzione – Non commerciale). Testo completo nel file [LICENSE](LICENSE).
+
+Puoi usare, condividere e modificare questi materiali **citando l'autore** e indicando le eventuali modifiche. **Non è consentito l'uso a scopo commerciale.** I materiali di terzi eventualmente inclusi (dati, immagini, librerie) restano soggetti alle rispettive licenze.

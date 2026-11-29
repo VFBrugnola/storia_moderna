@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La prima Rivoluzione industriale</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/opendyslexic@0.0.3/dist/opendyslexic/opendyslexic.min.css">
+
+<style>
+/* ── Design tokens ──────────────────────────────────────── */
+:root {
+  --bg:   #121212; --bg2: #1C1B1A; --bg3: #272523;
+  --fg:   #F3EEE7; --fg2: #A9A29B; --fg3: #6E6862;
+  /* carbone e brace: industria */
+  --ember: #FB923C; --ember-light: #2A1708; --ember-mid: #7C3A0E;
+  /* campi: agricoltura */
+  --field: #86EFAC; --field-light: #0E2216; --field-mid: #1F5C35;
+  /* demografia */
+  --steel: #93C5FD; --steel-light: #0F1B2D; --steel-mid: #1E3A5F;
+  /* società */
+  --brick: #F87171; --brick-light: #2C1515; --brick-mid: #7F1D1D;
+  /* donne */
+  --rose:  #F0ABFC; --rose-light: #26122A; --rose-mid: #6B2A75;
+  --gold:  #FCD34D; --gold-pale: #1C1500;
+  --border: #38332E; --card: #1C1B1A;
+  --shadow: rgba(0,0,0,.35); color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ── Header ── */
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100;
+  background: #0D0C0B; color: #fff; border-bottom: 2px solid #2A1A0C;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 101; background: #0D0C0B;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.header-title { font-family: 'IM Fell English', Georgia, serif; font-size: 1.3rem; color: #fff; }
+.header-subtitle {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: 2px;
+}
+
+/* ── Tab nav ── */
+.tab-nav {
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  border-top: 1px solid rgba(255,255,255,.08); background: #0D0C0B;
+  padding: 0 max(0px, env(safe-area-inset-left, 0px));
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; background: none; border: none; border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,.50); cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: .76rem; font-weight: 500;
+  letter-spacing: .04em; padding: 10px 15px 9px; text-transform: uppercase;
+  transition: color .15s, border-color .15s; white-space: nowrap;
+}
+.tab-btn:hover { color: rgba(255,255,255,.85); }
+.tab-btn.active { font-weight: 600; }
+.tab-btn.t-ov.active    { border-bottom-color: var(--gold);  color: var(--gold); }
+.tab-btn.t-ember.active { border-bottom-color: var(--ember); color: var(--ember); }
+.tab-btn.t-field.active { border-bottom-color: var(--field); color: var(--field); }
+.tab-btn.t-steel.active { border-bottom-color: var(--steel); color: var(--steel); }
+.tab-btn.t-brick.active { border-bottom-color: var(--brick); color: var(--brick); }
+.tab-btn.t-rose.active  { border-bottom-color: var(--rose);  color: var(--rose); }
+
+/* ── Panels ── */
+.panel { display: none; padding: 28px 0 56px; }
+.panel.active { display: block; }
+.panel-inner { max-width: 900px; margin: 0 auto; }
+
+/* ── Typography ── */
+h2 {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 400; line-height: 1.2;
+  text-wrap: balance; margin-bottom: .5rem;
+}
+.panel-lead { font-size: .92rem; color: var(--fg2); margin-bottom: 2rem; max-width: 65ch; }
+p + p { margin-top: .7rem; }
+.card-body p { font-size: .9rem; }
+em { font-style: italic; }
+
+/* ── Card ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 1px 4px var(--shadow); overflow: hidden;
+}
+.card-body { padding: 1.2rem 1.35rem; }
+.card + .card, .card + .grid2, .grid2 + .card, .def-box + .card, .card + .def-box,
+.quote-box + .card, .card + .quote-box, .filo-card + .card, .card + .filo-card { margin-top: 1rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid2 > .card + .card { margin-top: 0; }
+@media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* ── Section label ── */
+.sec-label {
+  font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .75rem;
+  display: flex; align-items: center; gap: .45rem;
+}
+.sec-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.sl-gold  { color: var(--gold); }
+.sl-ember { color: var(--ember); }
+.sl-field { color: var(--field); }
+.sl-steel { color: var(--steel); }
+.sl-brick { color: var(--brick); }
+.sl-rose  { color: var(--rose); }
+
+/* ── Band (intestazione sezione) ── */
+.band {
+  border-radius: 8px; padding: 1.1rem 1.35rem; margin-bottom: 1rem; color: #111;
+}
+.band-kicker {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: .2rem;
+}
+.band-title { font-family: 'IM Fell English', Georgia, serif; font-size: 1.6rem; font-weight: 400; margin: 0; }
+.band-aka { font-size: .84rem; font-style: italic; opacity: .78; margin-top: .2rem; }
+.b-gold  { background: var(--gold); }
+.b-ember { background: var(--ember); }
+.b-field { background: var(--field); }
+.b-steel { background: var(--steel); }
+.b-brick { background: var(--brick); }
+.b-rose  { background: var(--rose); }
+
+/* ── Cause list ── */
+.cause-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+.cause-item { display: flex; gap: .7rem; font-size: .9rem; }
+.cause-num {
+  width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .66rem; font-weight: 700; font-family: 'Inter', sans-serif; margin-top: .1rem;
+  background: var(--gold-pale); color: var(--gold); border: 1px solid #3A2E08;
+}
+.cause-item strong { font-weight: 700; }
+
+/* ── Fasi / cronologia ── */
+.phase-list { display: flex; flex-direction: column; }
+.phase-item {
+  display: grid; grid-template-columns: 74px 1fr; gap: .65rem;
+  align-items: start; padding: .6rem 0; border-bottom: 1px solid var(--bg3); font-size: .88rem;
+}
+.phase-item:last-child { border-bottom: none; }
+.py {
+  font-family: 'Inter', sans-serif; font-size: .73rem; font-weight: 600;
+  font-variant-numeric: tabular-nums; padding: .18rem .4rem;
+  border-radius: 4px; text-align: center; margin-top: .12rem; line-height: 1.3;
+  background: var(--ember-light); color: var(--ember);
+}
+.phase-text strong { font-weight: 700; display: block; margin-bottom: .1rem; }
+.phase-text span { color: var(--fg2); font-size: .85rem; }
+
+/* ── Esiti / punti ── */
+.dot-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.dot-list li { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; }
+.dot-list li::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  margin-top: .5rem; background: var(--dot, var(--fg3));
+}
+
+/* ── Chip ── */
+.chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.chip {
+  font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 500;
+  padding: .22rem .6rem; border-radius: 12px;
+  border: 1px solid var(--border); color: var(--fg2); background: var(--bg2);
+}
+.band .chip { background: rgba(0,0,0,.12); border-color: rgba(0,0,0,.25); color: #111; }
+
+/* ── Timeline orizzontale ── */
+.timeline-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.25rem; box-shadow: 0 1px 4px var(--shadow); overflow-x: auto; margin-bottom: 1.25rem;
+}
+.tl-track { position: relative; min-width: 640px; padding: 0 30px; }
+.tl-axis { position: relative; height: 2px; background: var(--border); margin: 5.4rem 0 3.2rem; }
+.t-mark {
+  position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.t-mark.bw { bottom: auto; top: calc(100% + 8px); }
+.t-dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--card);
+  position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+}
+.t-mark.bw .t-dot { bottom: auto; top: -12px; }
+.t-lbl { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600; white-space: nowrap; color: var(--fg); }
+.t-yr  { font-family: 'Inter', sans-serif; font-size: .63rem; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.t-span { position: absolute; height: 6px; border-radius: 3px; top: -2px; opacity: .75; }
+
+/* ── Filo conduttore ── */
+.filo-card {
+  background: var(--gold-pale); border: 1px solid var(--border);
+  border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 1.1rem 1.3rem;
+}
+.filo-card p { font-size: .9rem; color: var(--fg2); line-height: 1.7; }
+.filo-card em, .filo-card strong { color: var(--fg); }
+.filo-title {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem;
+}
+
+/* ── Box definizione (glossario) ── */
+.def-box {
+  border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem;
+  background: var(--bg2); position: relative;
+}
+.def-box .def-tag {
+  font-family: 'Inter', sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--fg3); margin-bottom: .25rem;
+}
+.def-box .def-term { font-family: 'IM Fell English', Georgia, serif; font-size: 1.25rem; margin-bottom: .35rem; }
+.def-box p { font-size: .88rem; color: var(--fg2); }
+.def-box.d-brick { border-left: 4px solid var(--brick); }
+.def-box.d-rose  { border-left: 4px solid var(--rose); }
+.def-box.d-field { border-left: 4px solid var(--field); }
+
+/* ── Testimonianza ── */
+.quote-box {
+  border-radius: 8px; padding: 1.4rem 1.5rem 1.2rem; background: var(--rose-light);
+  border: 1px solid var(--rose-mid); position: relative;
+}
+.quote-box::before {
+  content: "“"; position: absolute; top: -.2rem; left: .8rem;
+  font-family: 'IM Fell English', serif; font-size: 4.5rem; line-height: 1; color: var(--rose); opacity: .35;
+}
+.quote-box blockquote {
+  font-family: 'IM Fell English', Georgia, serif; font-style: italic;
+  font-size: 1.08rem; line-height: 1.7; color: var(--fg); padding-left: 1.2rem;
+}
+.quote-attr {
+  font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--rose);
+  margin-top: .8rem; padding-left: 1.2rem; letter-spacing: .02em;
+}
+
+/* ── Innovazioni tessili ── */
+.inv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+@media (max-width: 680px) { .inv-grid { grid-template-columns: 1fr; } }
+.inv-card {
+  background: var(--bg2); border: 1px solid var(--border); border-top: 3px solid var(--ember);
+  border-radius: 6px; padding: .9rem 1rem;
+}
+.inv-year { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; color: var(--ember); font-variant-numeric: tabular-nums; }
+.inv-name { font-family: 'IM Fell English', Georgia, serif; font-size: 1.2rem; margin: .1rem 0 .2rem; }
+.inv-who { font-size: .82rem; color: var(--fg2); }
+.chain {
+  display: flex; align-items: center; justify-content: center; gap: .5rem; flex-wrap: wrap;
+  margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: .72rem; color: var(--fg3);
+}
+.chain b { color: var(--ember); font-weight: 600; }
+
+/* ── Vapore: settori ── */
+.sector-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; margin-top: .9rem; }
+@media (max-width: 680px) { .sector-grid { grid-template-columns: repeat(2, 1fr); } }
+.sector {
+  text-align: center; padding: .8rem .4rem; border-radius: 6px;
+  background: var(--ember-light); border: 1px solid var(--ember-mid);
+}
+.sector-ico { font-size: 1.5rem; line-height: 1; }
+.sector-name { font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600; color: var(--ember); margin-top: .35rem; }
+
+/* Linea Newcomen → Watt */
+.steam-line { display: flex; align-items: stretch; gap: 0; margin-top: .4rem; }
+.steam-step { flex: 1; padding: .8rem 1rem; background: var(--bg2); border: 1px solid var(--border); }
+.steam-step:first-child { border-radius: 6px 0 0 6px; }
+.steam-step:last-child  { border-radius: 0 6px 6px 0; border-left: none; background: var(--ember-light); border-color: var(--ember-mid); }
+.steam-step .st-y { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; color: var(--fg3); }
+.steam-step:last-child .st-y { color: var(--ember); }
+.steam-step .st-n { font-weight: 700; font-size: .92rem; margin: .1rem 0; }
+.steam-step .st-d { font-size: .82rem; color: var(--fg2); }
+@media (max-width: 560px) {
+  .steam-line { flex-direction: column; }
+  .steam-step:first-child { border-radius: 6px 6px 0 0; }
+  .steam-step:last-child { border-radius: 0 0 6px 6px; border-left: 1px solid var(--ember-mid); border-top: none; }
+}
+
+/* ── Rotazione (interattivo) ── */
+.rot-controls { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.rot-btn {
+  font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600;
+  background: var(--bg3); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 6px; padding: .4rem .8rem; cursor: pointer;
+}
+.rot-btn:hover { border-color: var(--field); color: var(--field); }
+.rot-year { font-family: 'Inter', sans-serif; font-size: .82rem; color: var(--field); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 70px; }
+.rot-wrap { display: grid; grid-template-columns: 3fr 4fr; gap: 1.2rem; }
+@media (max-width: 680px) { .rot-wrap { grid-template-columns: 1fr; } }
+.rot-title { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg2); margin-bottom: .5rem; }
+.fields { display: grid; gap: 4px; border-radius: 6px; overflow: hidden; }
+.fields.f3 { grid-template-columns: repeat(3, 1fr); }
+.fields.f4 { grid-template-columns: repeat(4, 1fr); }
+.plot {
+  aspect-ratio: 3 / 4; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: .4rem; transition: background .45s ease;
+  font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; color: #111; position: relative;
+}
+.plot .p-ico { font-size: 1.5rem; line-height: 1.1; }
+.plot .p-n {
+  position: absolute; top: 4px; right: 5px; font-size: .58rem; font-weight: 700;
+  background: rgba(0,0,0,.55); color: var(--field); border-radius: 3px; padding: 0 4px;
+}
+.c-grano   { background: #E9C46A; }
+.c-patata  { background: #D4A373; }
+.c-maggese { background: #5B5248; color: #E8E0D6; }
+.c-medica  { background: #7BC67E; }
+.c-coltura { background: #C9B458; }
+.rot-note { font-size: .8rem; color: var(--fg2); margin-top: .5rem; }
+.legend-row { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; font-family: 'Inter', sans-serif; font-size: .72rem; color: var(--fg2); }
+.legend-row span { display: inline-flex; align-items: center; gap: .35rem; }
+.legend-row i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+/* ── Enclosures schema ── */
+.encl { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; }
+@media (max-width: 560px) { .encl { grid-template-columns: 1fr; } .encl-arrow { transform: rotate(90deg); justify-self: center; } }
+.encl-map { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; aspect-ratio: 4/3; max-width: 260px; margin: 0 auto; }
+.encl-map div { border-radius: 2px; }
+.encl-cap { font-family: 'Inter', sans-serif; font-size: .7rem; color: var(--fg3); text-align: center; margin-top: .4rem; }
+.encl-arrow { font-size: 1.6rem; color: var(--field); }
+
+/* ── Grafici ── */
+.stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-bottom: 1rem; }
+@media (max-width: 600px) { .stat-row { grid-template-columns: 1fr; } }
+.stat {
+  background: var(--steel-light); border: 1px solid var(--steel-mid); border-radius: 8px; padding: .9rem 1rem;
+}
+.stat-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg2); }
+.stat-v { font-family: 'IM Fell English', Georgia, serif; font-size: 2rem; color: var(--steel); line-height: 1.15; margin-top: .15rem; font-variant-numeric: tabular-nums; }
+.stat-s { font-size: .78rem; color: var(--fg2); }
+
+.malthus-ctrl { display: flex; align-items: center; gap: .8rem; margin: .4rem 0 .6rem; font-family: 'Inter', sans-serif; font-size: .78rem; color: var(--fg2); }
+.malthus-ctrl input[type=range] { flex: 1; accent-color: var(--steel); }
+.malthus-ctrl output { color: var(--steel); font-weight: 600; min-width: 1.5rem; font-variant-numeric: tabular-nums; }
+#malthusSvg { width: 100%; height: auto; display: block; }
+#malthusSvg text { font-family: 'Inter', sans-serif; }
+.m-readout { display: flex; gap: 1.2rem; flex-wrap: wrap; font-family: 'Inter', sans-serif; font-size: .78rem; margin-top: .5rem; }
+.m-readout b { font-variant-numeric: tabular-nums; }
+
+.brake-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: .8rem; }
+@media (max-width: 600px) { .brake-grid { grid-template-columns: 1fr; } }
+.brake { border-radius: 6px; padding: .8rem 1rem; background: var(--bg2); border: 1px solid var(--border); }
+.brake-t { font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem; }
+.brake p { font-size: .85rem; color: var(--fg2); }
+
+/* ── Ciminiere: paradosso ── */
+.paradox { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .5rem; align-items: center; margin-top: .9rem; }
+@media (max-width: 600px) { .paradox { grid-template-columns: 1fr; } .paradox .arr { transform: rotate(90deg); justify-self: center; } }
+.paradox .pbox { background: var(--brick-light); border: 1px solid var(--brick-mid); border-radius: 6px; padding: .7rem .8rem; font-size: .82rem; text-align: center; }
+.paradox .arr { color: var(--brick); font-size: 1.2rem; }
+
+/* ── Industria leggera / pesante ── */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); margin-top: .9rem; }
+.split > div { padding: .9rem 1rem; }
+.split .s-w { background: var(--rose-light); }
+.split .s-m { background: var(--bg3); }
+.split .s-t { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem; }
+.split p { font-size: .86rem; color: var(--fg2); }
+
+/* ── Responsive ── */
+@media (max-width: 640px) { h2 { font-size: 1.5rem; } .band-title { font-size: 1.3rem; } }
+
+/* ── Alta leggibilità ── */
+.legg-btn {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 6px; color: #fff; cursor: pointer;
+  font-size: .78rem; font-family: Inter, sans-serif; padding: .4rem .75rem; white-space: nowrap;
+}
+.legg-btn:hover { background: rgba(255,255,255,.22); }
+.legg-btn.active { background: rgba(252,211,77,.18); border-color: var(--gold); color: var(--gold); }
+:root.alta-legg body, :root.alta-legg .card-body, :root.alta-legg .cause-item,
+:root.alta-legg .phase-text, :root.alta-legg p, :root.alta-legg li,
+:root.alta-legg span, :root.alta-legg blockquote {
+  font-family: 'OpenDyslexic', Arial, sans-serif !important;
+  line-height: 1.9 !important; letter-spacing: .05em !important; word-spacing: .15em !important;
+  font-style: normal !important;
+}
+:root.alta-legg .card-body { font-size: 1.05rem !important; }
+
+/* ── Sintesi vocale ── */
+.tts-btn {
+  display: inline-flex; align-items: center; gap: .3rem;
+  background: none; border: 1px solid rgba(255,255,255,.15);
+  border-radius: 5px; color: rgba(255,255,255,.45);
+  font-family: Inter, sans-serif; font-size: .7rem; padding: .2rem .55rem;
+  cursor: pointer; margin: -.3rem 0 .8rem;
+}
+.tts-btn:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+.tts-btn.speaking { border-color: var(--gold); color: var(--gold); }
+.header-crumb{display:inline-block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:3px;transition:color .15s;}
+.header-crumb:hover{color:rgba(255,255,255,.85);}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div>
+      <a href="../" class="header-crumb">← Storia moderna</a>
+      <div class="header-title">La prima Rivoluzione industriale</div>
+      <div class="header-subtitle">Inghilterra · XVIII–XIX secolo · Dashboard didattica</div>
+    </div>
+    <button class="legg-btn" id="leggBtn" aria-pressed="false">&#9707; Alta leggibilità</button>
+  </div>
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn t-ov active" data-panel="panoramica" role="tab">Perché l'Inghilterra</button>
+    <button class="tab-btn t-ember" data-panel="innovazioni" role="tab">Innovazioni</button>
+    <button class="tab-btn t-field" data-panel="agricoltura" role="tab">Rivoluzione agricola</button>
+    <button class="tab-btn t-steel" data-panel="demografia" role="tab">Demografia</button>
+    <button class="tab-btn t-brick" data-panel="societa" role="tab">Impatto sociale</button>
+    <button class="tab-btn t-rose" data-panel="donne" role="tab">La condizione della donna</button>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════════════ PANORAMICA -->
+<section class="panel active" id="panoramica" role="tabpanel">
+  <div class="panel-inner">
+    <h2>Perché proprio in Inghilterra?</h2>
+    <p class="panel-lead">La Rivoluzione industriale ebbe inizio in Inghilterra per una serie di motivi e circostanze storiche che, nel Settecento, si trovarono riunite in un solo Paese.</p>
+
+    <!-- Timeline -->
+    <div class="timeline-box">
+      <div class="rot-title" style="color:var(--fg3);margin-bottom:.4rem">Linea del tempo · 1700–1820</div>
+      <div class="tl-track">
+        <!-- scala: 1700 = 0%, 1820 = 100% (1 anno = 0,833%) -->
+        <div class="tl-axis">
+          <div class="t-span" style="left:57.5%;width:13.3%;background:var(--ember);opacity:.45"></div>
+
+          <div class="t-mark" style="left:10%">
+            <div class="t-lbl">Macchina di Newcomen</div><div class="t-yr">1712</div>
+            <div class="t-dot" style="background:var(--ember)"></div>
+          </div>
+          <div class="t-mark bw" style="left:27.5%">
+            <div class="t-dot" style="background:var(--ember)"></div>
+            <div class="t-lbl">Spoletta volante</div><div class="t-yr">1733 · Kay</div>
+          </div>
+          <div class="t-mark" style="left:57.5%">
+            <div class="t-lbl">Water-frame</div><div class="t-yr">1769 · Arkwright</div>
+            <div class="t-dot" style="background:var(--ember)"></div>
+          </div>
+          <div class="t-mark bw" style="left:65.8%">
+            <div class="t-dot" style="background:var(--ember)"></div>
+            <div class="t-lbl">Mule</div><div class="t-yr">1779 · Crompton</div>
+          </div>
+          <div class="t-mark" style="left:65.4%;bottom:calc(100% + 44px)">
+            <div class="t-lbl" style="color:var(--ember)">Watt perfeziona la macchina a vapore</div><div class="t-yr">1769–1785</div>
+          </div>
+          <div class="t-mark bw" style="left:81.7%">
+            <div class="t-dot" style="background:var(--steel)"></div>
+            <div class="t-lbl">Malthus, <em>Saggio</em></div><div class="t-yr">1798</div>
+          </div>
+          <div class="t-mark" style="left:93.3%">
+            <div class="t-lbl">Pena di morte ai luddisti</div><div class="t-yr">1812</div>
+            <div class="t-dot" style="background:var(--brick)"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-gold">Le cinque condizioni</div>
+        <ul class="cause-list">
+          <li class="cause-item"><span class="cause-num">1</span><span><strong>Capitali.</strong> L'Inghilterra era lo Stato economicamente più vivace. Il suo impero e i suoi commerci avevano dato origine a una classe borghese molto ricca, che disponeva dei capitali da investire nelle fabbriche.</span></li>
+          <li class="cause-item"><span class="cause-num">2</span><span><strong>Vie di comunicazione.</strong> Proprio i commerci, e la necessità di condurli nella maniera ottimale, avevano fatto sì che l'Inghilterra si dotasse di una rete capillare di vie di comunicazione.</span></li>
+          <li class="cause-item"><span class="cause-num">3</span><span><strong>Manodopera.</strong> Il fenomeno delle <em>enclosures</em> aveva creato una massa di contadini disoccupati che, per sostentarsi, era disposta a spostarsi nelle città.</span></li>
+          <li class="cause-item"><span class="cause-num">4</span><span><strong>Carbone.</strong> La ricchezza dei giacimenti carboniferi: il carbone fu infatti la fonte di energia primaria della prima Rivoluzione industriale.</span></li>
+          <li class="cause-item"><span class="cause-num">5</span><span><strong>Scienza e tecnica.</strong> Il primato che l'Inghilterra aveva nella scienza e nella tecnica.</span></li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">Borghesia</span><span class="chip">Impero</span><span class="chip">Commerci</span>
+          <span class="chip">Enclosures</span><span class="chip">Carbone</span><span class="chip">Primato tecnico</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="filo-card" style="margin-top:1rem">
+      <div class="filo-title">Una trasformazione paragonabile solo al Neolitico</div>
+      <p>La Rivoluzione industriale fu un fenomeno dalla portata immensa. Si può paragonare soltanto al passaggio da uno stile di vita nomade a uno sedentario, quando l'umanità iniziò a praticare l'agricoltura e l'allevamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ INNOVAZIONI -->
+<section class="panel" id="innovazioni" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-ember">
+      <div class="band-kicker">Tessile · Vapore · Carbone</div>
+      <h2 class="band-title">Le innovazioni tecniche</h2>
+      <div class="band-aka">Una reazione a catena: una piccola innovazione apre la strada a un'altra</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-ember">Il settore tessile</div>
+        <p>Non sarebbe stata possibile una rivoluzione nei modi di produrre senza innovazioni di tipo tecnologico. Queste interessarono in primo luogo il settore tessile e avviarono una reazione a catena: una piccola innovazione aprì la strada a un'altra, e così via.</p>
+        <div class="inv-grid" style="margin-top:1rem">
+          <div class="inv-card">
+            <div class="inv-year">1733</div>
+            <div class="inv-name">Spoletta volante</div>
+            <div class="inv-who">dell'orologiaio John Kay</div>
+          </div>
+          <div class="inv-card">
+            <div class="inv-year">1769</div>
+            <div class="inv-name">Water-frame</div>
+            <div class="inv-who">filatoio meccanico inventato da Richard Arkwright</div>
+          </div>
+          <div class="inv-card">
+            <div class="inv-year">1779</div>
+            <div class="inv-name">Mule</div>
+            <div class="inv-who">filatoio meccanico inventato da Samuel Crompton</div>
+          </div>
+        </div>
+        <div class="chain"><b>Kay</b> → <b>Arkwright</b> → <b>Crompton</b> → … ogni invenzione rende necessaria la successiva</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-ember">La macchina a vapore</div>
+        <p>L'invenzione che ebbe il maggiore impatto fu certamente la macchina a vapore, una macchina che trasformava l'energia prodotta dalla combustione del carbone in lavoro meccanico. Non era un'invenzione nuovissima: risale al 1712, prima della Rivoluzione industriale.</p>
+        <div class="steam-line" style="margin-top:1rem">
+          <div class="steam-step">
+            <div class="st-y">1712</div>
+            <div class="st-n">Thomas Newcomen</div>
+            <div class="st-d">Inventa la macchina a vapore. Questa prima versione però non trova applicazioni pratiche.</div>
+          </div>
+          <div class="steam-step">
+            <div class="st-y">1769–1785</div>
+            <div class="st-n">James Watt</div>
+            <div class="st-d">I suoi miglioramenti permettono alla macchina di avere un ruolo nella produzione. La macchina di Watt del 1781 è conservata al Museo della Scienza di Londra.</div>
+          </div>
+        </div>
+        <p style="margin-top:1rem">La sua importanza risiedeva nella <strong>versatilità</strong>: poteva essere utilizzata in qualsiasi settore produttivo.</p>
+        <div class="sector-grid">
+          <div class="sector"><div class="sector-ico">⛏️</div><div class="sector-name">Estrazione del carbone</div></div>
+          <div class="sector"><div class="sector-ico">🏭</div><div class="sector-name">Industria</div></div>
+          <div class="sector"><div class="sector-ico">🌾</div><div class="sector-name">Agricoltura</div></div>
+          <div class="sector"><div class="sector-ico">🚂</div><div class="sector-name">Trasporti</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ AGRICOLTURA -->
+<section class="panel" id="agricoltura" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-field">
+      <div class="band-kicker">Seicento–Settecento</div>
+      <h2 class="band-title">La rivoluzione agricola</h2>
+      <div class="band-aka">Recinzioni e rotazione quadriennale</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-field">Il sistema delle recinzioni (enclosures)</div>
+        <p>Tra il Seicento e il Settecento la divisione dei terreni agricoli in Inghilterra era andata omogeneizzandosi. Le <em>enclosures</em> consistevano nell'accorpamento degli appezzamenti: se un territorio era diviso tra più proprietari, dal ricco latifondista al piccolo contadino, chi ne aveva la disponibilità poteva acquistare gli appezzamenti degli altri e concentrare tutti i propri possedimenti in un'unica area.</p>
+
+        <div class="encl" style="margin:1.1rem 0">
+          <div>
+            <div class="encl-map" id="enclPrima"></div>
+            <div class="encl-cap">Prima: terra divisa tra molti proprietari</div>
+          </div>
+          <div class="encl-arrow">→</div>
+          <div>
+            <div class="encl-map" id="enclDopo"></div>
+            <div class="encl-cap">Dopo: possedimenti accorpati dal grande proprietario</div>
+          </div>
+        </div>
+
+        <p>I vari <em>Enclosure Acts</em> favorirono ovviamente i proprietari terrieri più ricchi, che avevano la disponibilità finanziaria per comprare i terreni. I piccoli contadini furono invece economicamente espulsi dalle loro proprietà. Si creava così una consistente porzione di popolazione disponibile a nuovi lavori, per esempio in fabbrica, e che doveva pertanto spostarsi nelle città.</p>
+        <ul class="dot-list" style="--dot:var(--field);margin-top:.9rem">
+          <li>Concentrazione della terra nelle mani dei grandi proprietari</li>
+          <li>Espulsione economica dei piccoli contadini</li>
+          <li>Una massa di manodopera pronta per le fabbriche e per le città</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-field">Dalla rotazione triennale alla quadriennale</div>
+        <p>Un'altra innovazione che segnò il settore agricolo fu il passaggio da un sistema di rotazione triennale a uno quadriennale. Usa i pulsanti per far scorrere gli anni e osserva come ruotano le colture.</p>
+
+        <div class="rot-controls" style="margin-top:1rem">
+          <button class="rot-btn" id="rotPrev">◀ Anno prec.</button>
+          <span class="rot-year" id="rotYear">Anno 1</span>
+          <button class="rot-btn" id="rotNext">Anno succ. ▶</button>
+          <button class="rot-btn" id="rotPlay">▶ Avvia</button>
+        </div>
+
+        <div class="rot-wrap">
+          <div>
+            <div class="rot-title">Rotazione triennale</div>
+            <div class="fields f3" id="fields3"></div>
+            <div class="rot-note">Una parte a grano, una a patata o mais, la terza lasciata a <strong>maggese</strong>: libera, per il pascolo del bestiame.</div>
+          </div>
+          <div>
+            <div class="rot-title" style="color:var(--field)">Rotazione quadriennale · sistema di Norfolk</div>
+            <div class="fields f4" id="fields4"></div>
+            <div class="rot-note">Tre parti coltivate, la quarta a <strong>erba medica o trifoglio</strong>: foraggio per il bestiame e azoto per il terreno. Il segno <b style="color:var(--field)">+N</b> indica il campo arricchito d'azoto l'anno precedente.</div>
+          </div>
+        </div>
+        <div class="legend-row">
+          <span><i class="c-grano"></i>Grano</span>
+          <span><i class="c-patata"></i>Patata / mais</span>
+          <span><i class="c-coltura"></i>Coltura</span>
+          <span><i class="c-maggese"></i>Maggese</span>
+          <span><i class="c-medica"></i>Erba medica / trifoglio</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:1rem">
+      <div class="def-box d-field">
+        <div class="def-tag">Parola chiave</div>
+        <div class="def-term">Maggese</div>
+        <p>La parte del terreno lasciata a riposo, libera per il pascolo del bestiame, nella rotazione triennale.</p>
+      </div>
+      <div class="def-box d-field">
+        <div class="def-tag">Parola chiave</div>
+        <div class="def-term">Sistema di Norfolk</div>
+        <p>Altro nome della rotazione quadriennale, dalla contea orientale dell'Inghilterra in cui ebbe maggiore diffusione e successo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ DEMOGRAFIA -->
+<section class="panel" id="demografia" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-steel">
+      <div class="band-kicker">Europa · 1750–1800</div>
+      <h2 class="band-title">La crescita demografica</h2>
+      <div class="band-aka">Un prodigioso aumento della popolazione</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="stat-k">Metà Settecento</div><div class="stat-v">140–160</div><div class="stat-s">milioni di europei</div></div>
+      <div class="stat"><div class="stat-k">Inizio Ottocento</div><div class="stat-v">200</div><div class="stat-s">milioni di europei</div></div>
+      <div class="stat"><div class="stat-k">In circa</div><div class="stat-v">50 anni</div><div class="stat-s">la popolazione cresce di circa un terzo</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-steel">Le cause dell'aumento</div>
+        <ul class="cause-list">
+          <li class="cause-item"><span class="cause-num" style="background:var(--steel-light);color:var(--steel);border-color:var(--steel-mid)">1</span><span><strong>Più cibo.</strong> La maggiore produzione di alimenti dovuta alla rivoluzione agricola, insieme all'introduzione di colture, come la patata e il mais, coltivabili anche in climi sfavorevoli.</span></li>
+          <li class="cause-item"><span class="cause-num" style="background:var(--steel-light);color:var(--steel);border-color:var(--steel-mid)">2</span><span><strong>Igiene e medicina.</strong> Le epidemie, che avevano funestato tutti i secoli precedenti, compaiono sempre meno di frequente. La peste scompare, e la medicina compie diversi progressi: uno tra tutti, il primo vaccino, contro il vaiolo, del medico inglese Edward Jenner.</span></li>
+          <li class="cause-item"><span class="cause-num" style="background:var(--steel-light);color:var(--steel);border-color:var(--steel-mid)">3</span><span><strong>Natalità e mortalità infantile.</strong> Una crescita della natalità, accompagnata da un calo della mortalità infantile.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-steel">Approfondimento · Il modello malthusiano</div>
+        <p>L'economista inglese <strong>Thomas Robert Malthus</strong> (1766–1834) pubblicò nel 1798 il <em>Saggio sul principio della popolazione</em>. Vi sosteneva che popolazione e risorse crescono secondo due progressioni diverse: la popolazione in progressione <strong style="color:var(--brick)">geometrica</strong> (1, 2, 4, 8…), le risorse in progressione <strong style="color:var(--field)">aritmetica</strong> (1, 2, 3, 4…). Ben presto si aprirebbe quindi un divario tra il numero degli abitanti e la disponibilità di risorse, con conseguente povertà, carestia e inflazione.</p>
+
+        <div class="malthus-ctrl" style="margin-top:1rem">
+          <span>Generazioni</span>
+          <input type="range" id="mSlider" min="1" max="8" value="4" aria-label="Numero di generazioni">
+          <output id="mOut">4</output>
+        </div>
+        <svg id="malthusSvg" viewBox="0 0 600 280" role="img" aria-label="Confronto tra crescita geometrica della popolazione e crescita aritmetica delle risorse"></svg>
+        <div class="m-readout" id="mRead"></div>
+
+        <div class="brake-grid">
+          <div class="brake">
+            <div class="brake-t" style="color:var(--steel)">Freni preventivi</div>
+            <p>Il calo volontario della natalità, ottenibile rimandando il matrimonio e promuovendo la castità: una pianificazione demografica.</p>
+          </div>
+          <div class="brake">
+            <div class="brake-t" style="color:var(--brick)">Freni repressivi</div>
+            <p>In ogni caso guerre e carestie, causate dallo squilibrio tra risorse e popolazione, avrebbero ridotto quest'ultima fino a un punto di equilibrio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filo-card" style="margin-top:1rem">
+      <div class="filo-title">Il fallimento del modello malthusiano</div>
+      <p>L'enorme sviluppo demografico della Rivoluzione industriale sconfessa il modello di Malthus: la popolazione cresce, ma grazie alla rivoluzione agricola crescono anche le risorse. Eppure i rischi di una crescita eccessiva della popolazione sono ancora oggi al centro del dibattito <strong>politico, ambientale ed economico</strong>.</p>
+    </div>
+    <!-- SLOT: Video-lezione di sintesi 1 -->
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ SOCIETÀ -->
+<section class="panel" id="societa" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-brick">
+      <div class="band-kicker">Città · Fabbriche · Proteste</div>
+      <h2 class="band-title">L'impatto sociale</h2>
+      <div class="band-aka">Inurbamento, quartieri operai, luddismo</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-brick">L'inurbamento</div>
+        <p>Il cambiamento fu percepito anche da chi visse in prima persona quegli anni. Un primo effetto fu l'inurbamento: <strong>Londra raddoppiò la propria popolazione</strong>. Gli operai erano però ammassati nei nuovi quartieri industriali, dove occupavano cantine o soffitte malsane. Le condizioni igieniche erano precarie, e spesso questi quartieri sorgevano vicino a fogne a cielo aperto.</p>
+        <p>Il settore agricolo aveva perso importanza, sostituito dal sistema delle fabbriche che trovavano spazio nelle città. I contadini in cerca di lavoro si spostavano quindi nelle zone urbane. Lo stesso paesaggio cambiò in maniera sconvolgente: le campagne si spopolavano, le città erano invase da enormi ciminiere.</p>
+      </div>
+    </div>
+
+    <div class="def-box d-brick">
+      <div class="def-tag">Parola chiave</div>
+      <div class="def-term">Inurbamento o urbanesimo</div>
+      <p>Il fenomeno sociale per cui porzioni significative della popolazione abbandonano le campagne per trasferirsi stabilmente nelle città.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-brick">Il paradosso delle ciminiere</div>
+        <p>La questione ambientale non era ancora aperta, ma già all'epoca si comprese il danno provocato dai fumi. Si cercò di porvi rimedio, con un risultato contrario alle aspettative.</p>
+        <div class="paradox">
+          <div class="pbox">I fumi danneggiano la città</div>
+          <div class="arr">→</div>
+          <div class="pbox">Si costruiscono ciminiere più alte</div>
+          <div class="arr">→</div>
+          <div class="pbox"><strong>Le polveri si depositano su un'area più estesa</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-brick">Il luddismo</div>
+        <p>L'introduzione delle macchine nella produzione delle merci causò un aumento della disoccupazione. Nacquero le prime proteste contro le macchine, in particolare con la distruzione dei telai: questo fenomeno prese il nome di <strong>luddismo</strong>.</p>
+        <div class="phase-list" style="margin-top:.8rem">
+          <div class="phase-item">
+            <span class="py" style="background:var(--brick-light);color:var(--brick)">Esercito</span>
+            <div class="phase-text"><strong>Repressione</strong><span>I luddisti furono repressi duramente, per mezzo dell'esercito.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--brick-light);color:var(--brick)">1812</span>
+            <div class="phase-text"><strong>Pena di morte</strong><span>Una legge prevede la pena capitale per chi compie atti vandalici contro i mezzi di produzione.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--brick-light);color:var(--brick)">Australia</span>
+            <div class="phase-text"><strong>Deportazione</strong><span>Molti furono deportati in Australia, che il Regno Unito usava allora come colonia-prigione per gli indesiderati.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="def-box d-brick">
+      <div class="def-tag">Parola chiave</div>
+      <div class="def-term">Luddismo</div>
+      <p>Il termine deriva da un certo Ned Ludd, figura storicamente incerta. Indica gli atti vandalici compiuti contro i mezzi di produzione meccanici o automatici da parte dei lavoratori sostituiti dalle stesse macchine. Poiché il processo di automazione è ancora in corso, si parla oggi di <strong>neoluddismo</strong> per distinguere le forme di protesta attuali da quelle della prima Rivoluzione industriale.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ DONNE -->
+<section class="panel" id="donne" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-rose">
+      <div class="band-kicker">Lavoro · Famiglia · Sindacato</div>
+      <h2 class="band-title">La condizione della donna</h2>
+      <div class="band-aka">Una condizione lavorativa ed esistenziale peggiore di quella degli uomini</div>
+    </div>
+
+    <div class="quote-box">
+      <blockquote>Sono un'estrattrice di carbone e lavoro dalle 6 del mattino alle 6 di sera. […] Mi fermo circa un'ora per consumare il pranzo, che consiste in pane e burro, senza niente da bere. Ho due figli, ma sono troppo giovani per lavorare. Ho estratto carbone anche mentre ero incinta. Conosco una donna che (dopo il lavoro) andò a casa, si lavò, fu messa a letto, aiutata a partorire un bambino e poi tornò a lavorare in settimana […] Quando torno a casa la sera sono molto stanca; qualche volta mi addormento prima di lavarmi. […] non posso sopportare il mio lavoro così bene come facevo prima […]</blockquote>
+      <div class="quote-attr">— Testimonianza di Betty Harris, estrattrice di carbone</div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-rose">Perché peggiore di quella degli uomini</div>
+        <p>Data la cultura patriarcale dominante all'epoca, una donna lavoratrice non riceveva l'approvazione della società. Le donne che lavoravano in fabbrica erano quelle che avevano bisogno di un'entrata: per lo più non sposate o vedove, quasi sempre con figli a carico.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-rose">La segregazione sessuale nel lavoro</div>
+        <p>Si temeva inoltre che, se le donne avessero lavorato a fianco degli uomini, sarebbe stata favorita la promiscuità. Nacquero così i cosiddetti <strong>conventi della seta</strong>: fabbriche per lo più tessili, dove la manodopera era interamente femminile. Nella mentalità comune, se proprio una donna doveva lavorare, poteva farlo solo nell'industria leggera.</p>
+        <div class="split">
+          <div class="s-w">
+            <div class="s-t" style="color:var(--rose)">Donne · industria leggera</div>
+            <p>Fabbriche tessili, conventi della seta</p>
+          </div>
+          <div class="s-m">
+            <div class="s-t" style="color:var(--fg2)">Uomini · industria pesante</div>
+            <p>Industria pesante e cantieristica</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="def-box d-rose">
+      <div class="def-tag">Parola chiave</div>
+      <div class="def-term">Promiscuità (sessuale)</div>
+      <p>Il termine promiscuità indica la commistione di elementi eterogenei. Si parla di promiscuità sessuale quando questa commistione riguarda i sessi. L'espressione ha spesso una connotazione negativa, perché vi si associano comportamenti giudicati disdicevoli dalla morale comune.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-rose">L'estraneità alla vita sindacale</div>
+        <p>Le donne non beneficiarono nemmeno della prima, embrionale attività sindacale dell'Ottocento, per due ragioni:</p>
+        <ul class="cause-list" style="margin-top:.8rem">
+          <li class="cause-item"><span class="cause-num" style="background:var(--rose-light);color:var(--rose);border-color:var(--rose-mid)">1</span><span><strong>Il doppio lavoro.</strong> Oltre a lavorare in fabbrica, dovevano occuparsi dei figli, compito dal quale gli uomini erano dispensati.</span></li>
+          <li class="cause-item"><span class="cause-num" style="background:var(--rose-light);color:var(--rose);border-color:var(--rose-mid)">2</span><span><strong>La parola pubblica.</strong> La partecipazione sindacale comportava intervenire ed esprimersi nelle assemblee, ma la cultura dell'epoca vedeva male una donna che si esponeva in pubblico con le sue posizioni e le sue idee.</span></li>
+        </ul>
+      </div>
+    </div>
+    <!-- SLOT: Video-lezione di sintesi 2 -->
+  </div>
+</section>
+
+<script>
+/* ── Tab switching ── */
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.panel).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* ── Enclosures: schema prima/dopo ── */
+(function () {
+  const owners = ['#E9C46A','#D4A373','#A3B18A','#C9B458','#B08968','#8AA17A'];
+  const prima = [0,1,2,3, 4,5,0,2, 3,1,5,4];
+  const dopo  = [9,9,9,9, 9,9,9,9, 3,1,9,9]; // 9 = grande proprietario
+  const fill = (id, arr) => {
+    const el = document.getElementById(id);
+    arr.forEach(o => {
+      const d = document.createElement('div');
+      d.style.background = o === 9 ? '#4ADE80' : owners[o];
+      if (o === 9) d.style.boxShadow = 'inset 0 0 0 1px #166534';
+      el.appendChild(d);
+    });
+  };
+  fill('enclPrima', prima);
+  fill('enclDopo', dopo);
+})();
+
+/* ── Rotazione delle colture ── */
+(function () {
+  const C = {
+    grano:   { cls: 'c-grano',   ico: '🌾', lbl: 'Grano' },
+    patata:  { cls: 'c-patata',  ico: '🥔', lbl: 'Patata / mais' },
+    maggese: { cls: 'c-maggese', ico: '🐄', lbl: 'Maggese' },
+    coltura: { cls: 'c-coltura', ico: '🌱', lbl: 'Coltura' },
+    medica:  { cls: 'c-medica',  ico: '☘️', lbl: 'Trifoglio' }
+  };
+  const cycle3 = ['grano', 'patata', 'maggese'];
+  const cycle4 = ['coltura', 'coltura', 'coltura', 'medica'];
+  let year = 0, timer = null;
+  const f3 = document.getElementById('fields3'), f4 = document.getElementById('fields4');
+  const build = (el, n) => { for (let i = 0; i < n; i++) { const p = document.createElement('div'); p.className = 'plot'; el.appendChild(p); } };
+  build(f3, 3); build(f4, 4);
+  const crop = (cycle, i, y) => cycle[((i - y) % cycle.length + cycle.length) % cycle.length];
+  function render() {
+    document.getElementById('rotYear').textContent = 'Anno ' + (year + 1);
+    [...f3.children].forEach((p, i) => {
+      const c = C[crop(cycle3, i, year)];
+      p.className = 'plot ' + c.cls;
+      p.innerHTML = `<span class="p-ico">${c.ico}</span>${c.lbl}<br><small style="opacity:.7">Campo ${i + 1}</small>`;
+    });
+    [...f4.children].forEach((p, i) => {
+      const c = C[crop(cycle4, i, year)];
+      const prevMedica = year > 0 && crop(cycle4, i, year - 1) === 'medica';
+      p.className = 'plot ' + c.cls;
+      p.innerHTML = `${prevMedica ? '<span class="p-n">+N</span>' : ''}<span class="p-ico">${c.ico}</span>${c.lbl}<br><small style="opacity:.7">Campo ${i + 1}</small>`;
+    });
+  }
+  const step = d => { year = Math.max(0, year + d); render(); };
+  document.getElementById('rotNext').onclick = () => step(1);
+  document.getElementById('rotPrev').onclick = () => step(-1);
+  const playBtn = document.getElementById('rotPlay');
+  playBtn.onclick = () => {
+    if (timer) { clearInterval(timer); timer = null; playBtn.textContent = '▶ Avvia'; return; }
+    playBtn.textContent = '⏸ Pausa';
+    timer = setInterval(() => { year = (year + 1) % 12; render(); }, 1400);
+  };
+  render();
+})();
+
+/* ── Grafico malthusiano ── */
+(function () {
+  const svg = document.getElementById('malthusSvg');
+  const slider = document.getElementById('mSlider');
+  const out = document.getElementById('mOut');
+  const read = document.getElementById('mRead');
+  const W = 600, H = 280, L = 46, R = 20, T = 30, B = 46;
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (txt != null) e.textContent = txt; return e; };
+
+  function draw(n) {
+    svg.innerHTML = '';
+    const pop = [], res = [];
+    for (let i = 0; i < n; i++) { pop.push(2 ** i); res.push(i + 1); }
+    const maxY = Math.max(4, pop[n - 1]);
+    const x = i => L + (n === 1 ? (W - L - R) / 2 : i * (W - L - R) / (n - 1));
+    const y = v => T + (H - T - B) * (1 - v / maxY);
+
+    // griglia
+    const ticks = 4;
+    for (let t = 0; t <= ticks; t++) {
+      const v = Math.round(maxY * t / ticks);
+      svg.appendChild(mk('line', { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: '#2E2A26', 'stroke-width': 1 }));
+      svg.appendChild(mk('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: '#6E6862' }, v));
+    }
+    for (let i = 0; i < n; i++) {
+      svg.appendChild(mk('text', { x: x(i), y: H - 24, 'text-anchor': 'middle', 'font-size': 11, fill: '#6E6862' }, i + 1));
+    }
+    svg.appendChild(mk('text', { x: W - R, y: H - 4, 'text-anchor': 'end', 'font-size': 10, fill: '#6E6862' }, 'generazioni'));
+
+    // area del divario
+    if (n > 1) {
+      let d = 'M' + pop.map((v, i) => `${x(i)},${y(v)}`).join(' L');
+      d += ' L' + res.map((v, i) => `${x(i)},${y(v)}`).reverse().join(' L') + ' Z';
+      svg.appendChild(mk('path', { d, fill: '#F87171', opacity: .12 }));
+    }
+    const line = (arr, col) => {
+      if (n > 1) svg.appendChild(mk('polyline', { points: arr.map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }));
+      arr.forEach((v, i) => svg.appendChild(mk('circle', { cx: x(i), cy: y(v), r: 4, fill: col, stroke: '#1C1B1A', 'stroke-width': 2 })));
+    };
+    line(res, '#86EFAC');
+    line(pop, '#F87171');
+    // etichette dirette
+    const li = n - 1;
+    svg.appendChild(mk('text', { x: x(li) - 8, y: y(pop[li]) - 10, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600, fill: '#F87171' }, 'Popolazione'));
+    svg.appendChild(mk('text', { x: x(li) - 8, y: y(res[li]) - 10, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 600, fill: '#86EFAC' }, 'Risorse'));
+
+    read.innerHTML =
+      `<span style="color:var(--brick)">Popolazione: <b>${pop[li]}</b></span>` +
+      `<span style="color:var(--field)">Risorse: <b>${res[li]}</b></span>` +
+      `<span style="color:var(--fg2)">Risorse per abitante: <b>${(res[li] / pop[li]).toFixed(2).replace('.', ',')}</b></span>`;
+  }
+  slider.addEventListener('input', () => { out.textContent = slider.value; draw(+slider.value); });
+  draw(+slider.value);
+})();
+
+/* ── Alta leggibilità ── */
+const leggBtn = document.getElementById('leggBtn');
+leggBtn.addEventListener('click', () => {
+  const on = document.documentElement.classList.toggle('alta-legg');
+  leggBtn.classList.toggle('active', on);
+  leggBtn.setAttribute('aria-pressed', on);
+});
+
+/* ── Sintesi vocale ── */
+const synth = window.speechSynthesis;
+let currentUtter = null;
+function getItalianVoice() {
+  const voices = synth.getVoices().filter(v => v.lang.startsWith('it'));
+  return voices.find(v => v.name.toLowerCase().includes('google'))
+      || voices.find(v => v.name.toLowerCase().includes('neural'))
+      || voices.find(v => v.name.toLowerCase().includes('elsa'))
+      || voices.find(v => v.name.toLowerCase().includes('diego'))
+      || voices[0] || null;
+}
+function speakText(text, btn) {
+  if (btn.classList.contains('speaking')) {
+    synth.cancel(); btn.classList.remove('speaking'); btn.textContent = '▶ Ascolta';
+    currentUtter = null; return;
+  }
+  synth.cancel();
+  document.querySelectorAll('.tts-btn.speaking').forEach(b => { b.classList.remove('speaking'); b.textContent = '▶ Ascolta'; });
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'it-IT'; utter.rate = 0.92;
+  const voice = getItalianVoice();
+  if (voice) utter.voice = voice;
+  utter.onend = () => { btn.classList.remove('speaking'); btn.textContent = '▶ Ascolta'; currentUtter = null; };
+  currentUtter = utter;
+  btn.classList.add('speaking'); btn.textContent = '⏹ Stop';
+  synth.speak(utter);
+}
+function addTtsBtn(card) {
+  const label = card.querySelector('.sec-label');
+  if (!label || card.querySelector('.tts-btn')) return;
+  const btn = document.createElement('button');
+  btn.className = 'tts-btn';
+  btn.textContent = '▶ Ascolta';
+  btn.addEventListener('click', () => {
+    const clone = card.cloneNode(true);
+    clone.querySelectorAll('.tts-btn, .rot-controls, .fields, .legend-row, svg, .m-readout, .malthus-ctrl, .encl').forEach(e => e.remove());
+    speakText(clone.textContent.replace(/\s+/g, ' ').trim(), btn);
+  });
+  label.after(btn);
+}
+if (synth) {
+  const attach = () => document.querySelectorAll('.card').forEach(addTtsBtn);
+  if (synth.getVoices().length) attach();
+  else synth.addEventListener('voiceschanged', attach, { once: true });
+  setTimeout(attach, 1500);
+}
+</script>
+</body>
+</html>
