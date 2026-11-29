@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Rivoluzione francese</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/opendyslexic@0.0.3/dist/opendyslexic/opendyslexic.min.css">
+
+<style>
+/* ── Design tokens ──────────────────────────────────────── */
+:root {
+  --bg:   #12131A; --bg2: #1A1B24; --bg3: #24252F;
+  --fg:   #F2EFEA; --fg2: #A8A6A4; --fg3: #6D6D74;
+  /* Terzo Stato / nazione: blu */
+  --blu:   #8AAAE5; --blu-light: #141C30; --blu-mid: #2D4673;
+  /* rivoluzione: rosso */
+  --rosso: #EE8A82; --rosso-light: #2C1615; --rosso-mid: #7A2B25;
+  --verde: #9AD0A8; --verde-light: #10221A; --verde-mid: #2A5C3D;
+  --cielo: #A5C8F0; --cielo-light: #121C2B; --cielo-mid: #2B4566;
+  /* ancien régime: oro e pergamena */
+  --perg:  #E6D3A8; --perg-light: #221C10; --perg-mid: #5E4D2A;
+  --gold:  #FCD34D; --gold-pale: #1C1700;
+  --border: #33343F; --card: #1A1B24;
+  --shadow: rgba(0,0,0,.35); color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ── Header ── */
+header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 100;
+  background: #0D0C0B; color: #fff; border-bottom: 2px solid #2A1A0C;
+  margin-left: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  margin-right: calc(-1 * max(16px, env(safe-area-inset-right, 0px)));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px); z-index: 101; background: #0D0C0B;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.header-title { font-family: 'IM Fell English', Georgia, serif; font-size: 1.3rem; color: #fff; }
+.header-subtitle {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 500; letter-spacing: .1em;
+  text-transform: uppercase; color: rgba(255,255,255,.45); margin-top: 2px;
+}
+
+/* ── Tab nav ── */
+.tab-nav {
+  display: flex; overflow-x: auto; scrollbar-width: none;
+  border-top: 1px solid rgba(255,255,255,.08); background: #0D0C0B;
+  padding: 0 max(0px, env(safe-area-inset-left, 0px));
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex-shrink: 0; background: none; border: none; border-bottom: 3px solid transparent;
+  color: rgba(255,255,255,.50); cursor: pointer;
+  font-family: 'Inter', sans-serif; font-size: .76rem; font-weight: 500;
+  letter-spacing: .04em; padding: 10px 15px 9px; text-transform: uppercase;
+  transition: color .15s, border-color .15s; white-space: nowrap;
+}
+.tab-btn:hover { color: rgba(255,255,255,.85); }
+.tab-btn.active { font-weight: 600; }
+.tab-btn.t-ov.active    { border-bottom-color: var(--gold);  color: var(--gold); }
+.tab-btn.t-blu.active { border-bottom-color: var(--blu); color: var(--blu); }
+.tab-btn.t-verde.active { border-bottom-color: var(--verde); color: var(--verde); }
+.tab-btn.t-cielo.active { border-bottom-color: var(--cielo); color: var(--cielo); }
+.tab-btn.t-rosso.active { border-bottom-color: var(--rosso); color: var(--rosso); }
+.tab-btn.t-perg.active  { border-bottom-color: var(--perg);  color: var(--perg); }
+
+/* ── Panels ── */
+.panel { display: none; padding: 28px 0 56px; }
+.panel.active { display: block; }
+.panel-inner { max-width: 900px; margin: 0 auto; }
+
+/* ── Typography ── */
+h2 {
+  font-family: 'IM Fell English', Georgia, serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem); font-weight: 400; line-height: 1.2;
+  text-wrap: balance; margin-bottom: .5rem;
+}
+.panel-lead { font-size: .92rem; color: var(--fg2); margin-bottom: 2rem; max-width: 65ch; }
+p + p { margin-top: .7rem; }
+.card-body p { font-size: .9rem; }
+em { font-style: italic; }
+
+/* ── Card ── */
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 1px 4px var(--shadow); overflow: hidden;
+}
+.card-body { padding: 1.2rem 1.35rem; }
+.card + .card, .card + .grid2, .grid2 + .card, .def-box + .card, .card + .def-box,
+.quote-box + .card, .card + .quote-box, .filo-card + .card, .card + .filo-card { margin-top: 1rem; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.grid2 > .card + .card { margin-top: 0; }
+@media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
+
+/* ── Section label ── */
+.sec-label {
+  font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; margin: 0 0 .75rem;
+  display: flex; align-items: center; gap: .45rem;
+}
+.sec-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.sl-gold  { color: var(--gold); }
+.sl-blu { color: var(--blu); }
+.sl-verde { color: var(--verde); }
+.sl-cielo { color: var(--cielo); }
+.sl-rosso { color: var(--rosso); }
+.sl-perg  { color: var(--perg); }
+
+/* ── Band (intestazione sezione) ── */
+.band {
+  border-radius: 8px; padding: 1.1rem 1.35rem; margin-bottom: 1rem; color: #111;
+}
+.band-kicker {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: .2rem;
+}
+.band-title { font-family: 'IM Fell English', Georgia, serif; font-size: 1.6rem; font-weight: 400; margin: 0; }
+.band-aka { font-size: .84rem; font-style: italic; opacity: .78; margin-top: .2rem; }
+.b-gold  { background: var(--gold); }
+.b-blu { background: var(--blu); }
+.b-verde { background: var(--verde); }
+.b-cielo { background: var(--cielo); }
+.b-rosso { background: var(--rosso); }
+.b-perg  { background: var(--perg); }
+
+/* ── Cause list ── */
+.cause-list { list-style: none; display: flex; flex-direction: column; gap: .75rem; }
+.cause-item { display: flex; gap: .7rem; font-size: .9rem; }
+.cause-num {
+  width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: .66rem; font-weight: 700; font-family: 'Inter', sans-serif; margin-top: .1rem;
+  background: var(--gold-pale); color: var(--gold); border: 1px solid #3A2E08;
+}
+.cause-item strong { font-weight: 700; }
+
+/* ── Fasi / cronologia ── */
+.phase-list { display: flex; flex-direction: column; }
+.phase-item {
+  display: grid; grid-template-columns: 74px 1fr; gap: .65rem;
+  align-items: start; padding: .6rem 0; border-bottom: 1px solid var(--bg3); font-size: .88rem;
+}
+.phase-item:last-child { border-bottom: none; }
+.py {
+  font-family: 'Inter', sans-serif; font-size: .73rem; font-weight: 600;
+  font-variant-numeric: tabular-nums; padding: .18rem .4rem;
+  border-radius: 4px; text-align: center; margin-top: .12rem; line-height: 1.3;
+  background: var(--blu-light); color: var(--blu);
+}
+.phase-text strong { font-weight: 700; display: block; margin-bottom: .1rem; }
+.phase-text span { color: var(--fg2); font-size: .85rem; }
+
+/* ── Esiti / punti ── */
+.dot-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; }
+.dot-list li { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; }
+.dot-list li::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  margin-top: .5rem; background: var(--dot, var(--fg3));
+}
+
+/* ── Chip ── */
+.chip-row { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.chip {
+  font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 500;
+  padding: .22rem .6rem; border-radius: 12px;
+  border: 1px solid var(--border); color: var(--fg2); background: var(--bg2);
+}
+.band .chip { background: rgba(0,0,0,.12); border-color: rgba(0,0,0,.25); color: #111; }
+
+/* ── Timeline orizzontale ── */
+.timeline-box {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 1.25rem; box-shadow: 0 1px 4px var(--shadow); overflow-x: auto; margin-bottom: 1.25rem;
+}
+.tl-track { position: relative; min-width: 640px; padding: 0 30px; }
+.tl-axis { position: relative; height: 2px; background: var(--border); margin: 5.4rem 0 3.2rem; }
+.t-mark {
+  position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center;
+}
+.t-mark.bw { bottom: auto; top: calc(100% + 8px); }
+.t-dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--card);
+  position: absolute; bottom: -12px; left: 50%; transform: translateX(-50%);
+}
+.t-mark.bw .t-dot { bottom: auto; top: -12px; }
+.t-lbl { font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600; white-space: nowrap; color: var(--fg); }
+.t-yr  { font-family: 'Inter', sans-serif; font-size: .63rem; color: var(--fg3); font-variant-numeric: tabular-nums; }
+.t-span { position: absolute; height: 6px; border-radius: 3px; top: -2px; opacity: .75; }
+
+/* ── Filo conduttore ── */
+.filo-card {
+  background: var(--gold-pale); border: 1px solid var(--border);
+  border-left: 4px solid var(--gold); border-radius: 0 8px 8px 0; padding: 1.1rem 1.3rem;
+}
+.filo-card p { font-size: .9rem; color: var(--fg2); line-height: 1.7; }
+.filo-card em, .filo-card strong { color: var(--fg); }
+.filo-title {
+  font-family: 'Inter', sans-serif; font-size: .68rem; font-weight: 600;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .6rem;
+}
+
+/* ── Box definizione (glossario) ── */
+.def-box {
+  border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.2rem;
+  background: var(--bg2); position: relative;
+}
+.def-box .def-tag {
+  font-family: 'Inter', sans-serif; font-size: .62rem; font-weight: 600; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--fg3); margin-bottom: .25rem;
+}
+.def-box .def-term { font-family: 'IM Fell English', Georgia, serif; font-size: 1.25rem; margin-bottom: .35rem; }
+.def-box p { font-size: .88rem; color: var(--fg2); }
+.def-box.d-rosso { border-left: 4px solid var(--rosso); }
+.def-box.d-perg  { border-left: 4px solid var(--perg); }
+.def-box.d-verde { border-left: 4px solid var(--verde); }
+
+/* ── Testimonianza ── */
+.quote-box {
+  border-radius: 8px; padding: 1.4rem 1.5rem 1.2rem; background: var(--perg-light);
+  border: 1px solid var(--perg-mid); position: relative;
+}
+.quote-box::before {
+  content: "“"; position: absolute; top: -.2rem; left: .8rem;
+  font-family: 'IM Fell English', serif; font-size: 4.5rem; line-height: 1; color: var(--perg); opacity: .35;
+}
+.quote-box blockquote {
+  font-family: 'IM Fell English', Georgia, serif; font-style: italic;
+  font-size: 1.08rem; line-height: 1.7; color: var(--fg); padding-left: 1.2rem;
+}
+.quote-attr {
+  font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--perg);
+  margin-top: .8rem; padding-left: 1.2rem; letter-spacing: .02em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) { h2 { font-size: 1.5rem; } .band-title { font-size: 1.3rem; } }
+
+/* ── Alta leggibilità ── */
+.legg-btn {
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 6px; color: #fff; cursor: pointer;
+  font-size: .78rem; font-family: Inter, sans-serif; padding: .4rem .75rem; white-space: nowrap;
+}
+.legg-btn:hover { background: rgba(255,255,255,.22); }
+.legg-btn.active { background: rgba(252,211,77,.18); border-color: var(--gold); color: var(--gold); }
+:root.alta-legg body, :root.alta-legg .card-body, :root.alta-legg .cause-item,
+:root.alta-legg .phase-text, :root.alta-legg p, :root.alta-legg li,
+:root.alta-legg span, :root.alta-legg blockquote {
+  font-family: 'OpenDyslexic', Arial, sans-serif !important;
+  line-height: 1.9 !important; letter-spacing: .05em !important; word-spacing: .15em !important;
+  font-style: normal !important;
+}
+:root.alta-legg .card-body { font-size: 1.05rem !important; }
+
+/* ── Sintesi vocale ── */
+.tts-btn {
+  display: inline-flex; align-items: center; gap: .3rem;
+  background: none; border: 1px solid rgba(255,255,255,.15);
+  border-radius: 5px; color: rgba(255,255,255,.45);
+  font-family: Inter, sans-serif; font-size: .7rem; padding: .2rem .55rem;
+  cursor: pointer; margin: -.3rem 0 .8rem;
+}
+.tts-btn:hover { border-color: rgba(255,255,255,.4); color: #fff; }
+.tts-btn.speaking { border-color: var(--gold); color: var(--gold); }
+.header-crumb{display:inline-block;font-family:'Inter',sans-serif;font-size:.62rem;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;margin-bottom:3px;transition:color .15s;}
+.header-crumb:hover{color:rgba(255,255,255,.85);}
+
+.panel-inner > * + * { margin-top: 1rem; }
+[id] { scroll-margin-top: 120px; }
+.band { color: #12131A; }
+
+/* ── Immagini ── */
+.fig-img { margin: 1.2rem auto; max-width: 460px; }
+.fig-img.fig-wide { max-width: 760px; }
+.fig-img img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border); box-shadow: 0 2px 10px var(--shadow); }
+.fig-img figcaption { font-family: 'Inter', sans-serif; font-size: .74rem; color: var(--fg2); text-align: center; margin-top: .5rem; font-style: italic; }
+
+/* ── Collegamenti tra dashboard ── */
+.xlink {
+  display: inline-flex; align-items: center; gap: .4rem; margin-top: .9rem;
+  font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600; color: var(--gold); text-decoration: none; line-height: 1.35;
+  border: 1px solid #3A3008; background: var(--gold-pale); border-radius: 14px; padding: .3rem .75rem;
+}
+.xlink:hover { border-color: var(--gold); }
+.xlink small { font-weight: 500; color: var(--fg2); }
+
+/* ── Note ── */
+.fn-ref { font-family: 'Inter', sans-serif; font-size: .62em; line-height: 0; margin-left: .1em; }
+.fn-ref a { color: var(--gold); text-decoration: none; font-weight: 600; padding: 0 .1em; }
+.fn-list { margin: 1.1rem 0 0; padding: .8rem 0 0 1.3rem; border-top: 1px solid var(--border); font-size: .8rem; color: var(--fg3); line-height: 1.55; display: flex; flex-direction: column; gap: .35rem; }
+.fn-list li::marker { font-family: 'Inter', sans-serif; font-weight: 600; color: var(--gold); }
+.fn-list li:target { color: var(--fg); background: var(--gold-pale); border-radius: 4px; }
+
+/* ── Indice degli articoli ── */
+.art-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem; }
+@media (max-width: 640px) { .art-list { grid-template-columns: 1fr; } }
+.art { border: 1px solid var(--border); border-radius: 8px; padding: .85rem 1rem; background: var(--bg2); }
+.art a { color: inherit; text-decoration: none; display: block; }
+.art.on { border-color: var(--blu-mid); background: var(--blu-light); }
+.art.on:hover { border-color: var(--blu); }
+.art-n { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); }
+.art.on .art-n { color: var(--blu); }
+.art-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.15rem; margin-top: .1rem; }
+.art-s { font-size: .8rem; color: var(--fg3); }
+
+/* ── Statistiche ── */
+.big-stat { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-top: .8rem; }
+.big-stat b { font-family: 'IM Fell English', Georgia, serif; font-size: 2.6rem; font-weight: 400; color: var(--perg); line-height: 1; }
+.big-stat span { font-size: .86rem; color: var(--fg2); max-width: 40ch; }
+
+/* ── Tre Stati: popolazione e terre ── */
+.st-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; margin-top: 1rem; }
+@media (max-width: 680px) { .st-grid { grid-template-columns: 1fr; } }
+.st { border-radius: 8px; padding: .9rem 1rem; border: 1px solid var(--border); background: var(--bg2); }
+.st-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.st-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.3rem; margin: .05rem 0 .35rem; }
+.st p { font-size: .84rem !important; color: var(--fg2); }
+.bars { margin-top: 1.2rem; display: flex; flex-direction: column; gap: .8rem; }
+.bar-row { display: grid; grid-template-columns: 110px 1fr; gap: .7rem; align-items: center; }
+@media (max-width: 520px) { .bar-row { grid-template-columns: 1fr; gap: .3rem; } }
+.bar-lbl { font-family: 'Inter', sans-serif; font-size: .74rem; font-weight: 600; color: var(--fg2); }
+.bar { display: flex; height: 30px; border-radius: 5px; overflow: hidden; background: var(--bg3); }
+.bar span {
+  display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden;
+  font-family: 'Inter', sans-serif; font-size: .7rem; font-weight: 600; color: #12131A; min-width: 0;
+}
+.bar .s1 { background: #C9A96E; }
+.bar .s2 { background: #E6D3A8; }
+.bar .s3 { background: var(--blu); }
+.bar .sx { background: var(--bg3); color: var(--fg3); }
+.bar-leg { display: flex; flex-wrap: wrap; gap: .9rem; font-family: 'Inter', sans-serif; font-size: .72rem; color: var(--fg2); }
+.bar-leg i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; margin-right: .35rem; vertical-align: -1px; }
+.bar-note { font-size: .78rem !important; color: var(--fg3); }
+
+/* ── Cause ── */
+.cause-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; margin-top: 1rem; }
+@media (max-width: 680px) { .cause-grid { grid-template-columns: 1fr; } }
+.cz { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--rosso); border-radius: 6px; padding: .85rem 1rem; }
+.cz-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.2rem; margin-bottom: .3rem; }
+.cz p { font-size: .85rem !important; color: var(--fg2); }
+
+/* ── Citazione di Sieyès ── */
+.sieyes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .6rem; margin-top: 1rem; }
+@media (max-width: 600px) { .sieyes { grid-template-columns: 1fr; } }
+.sq { border-radius: 8px; padding: .9rem 1rem; background: var(--blu-light); border: 1px solid var(--blu-mid); }
+.sq-q { font-family: 'IM Fell English', Georgia, serif; font-style: italic; font-size: 1.05rem; color: var(--fg2); }
+.sq-a { font-family: 'IM Fell English', Georgia, serif; font-size: 1.9rem; color: var(--blu); line-height: 1.1; margin-top: .2rem; }
+.sq-src { font-family: 'Inter', sans-serif; font-size: .72rem; color: var(--fg3); margin-top: .6rem; }
+
+/* ── Voto per ordine / per testa ── */
+.vote-ctrl { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-top: 1rem; }
+.vote-ctrl button {
+  font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 600; padding: .55rem 1rem; min-height: 40px;
+  background: var(--bg2); color: var(--fg2); border: 0; cursor: pointer;
+}
+.vote-ctrl button + button { border-left: 1px solid var(--border); }
+.vote-ctrl button.on { background: var(--perg); color: #12131A; }
+.vote-ctrl button.on.testa { background: var(--blu); }
+.vote { margin-top: 1rem; display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; }
+@media (max-width: 600px) { .vote { grid-template-columns: 1fr; } }
+.seats { display: flex; flex-wrap: wrap; gap: 3px; }
+.seats i { width: 9px; height: 9px; border-radius: 50%; display: block; }
+.seats i.a { background: #C9A96E; }
+.seats i.b { background: var(--blu); }
+.vote-res { text-align: center; min-width: 190px; padding: .8rem 1rem; border-radius: 8px; background: var(--bg2); border: 1px solid var(--border); }
+.vote-res .vr-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); }
+.vote-res .vr-n { font-family: 'IM Fell English', Georgia, serif; font-size: 2.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.vote-res .vr-w { font-family: 'Inter', sans-serif; font-size: .78rem; font-weight: 600; margin-top: .2rem; }
+.vote-txt { font-size: .86rem !important; color: var(--fg2); margin-top: .8rem; }
+
+/* ── Fazioni ── */
+.fz-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .7rem; margin-top: 1rem; }
+@media (max-width: 680px) { .fz-grid { grid-template-columns: 1fr; } }
+.fz { border-radius: 8px; padding: .9rem 1rem; background: var(--bg2); border: 1px solid var(--border); border-top: 3px solid var(--c); }
+.fz-t { font-family: 'IM Fell English', Georgia, serif; font-size: 1.25rem; color: var(--c); }
+.fz-k { font-family: 'Inter', sans-serif; font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg3); margin-bottom: .35rem; }
+.fz p { font-size: .84rem !important; color: var(--fg2); }
+.fz-axis { display: flex; justify-content: space-between; font-family: 'Inter', sans-serif; font-size: .68rem; color: var(--fg3); margin-top: .5rem; padding: 0 .2rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <a href="../" class="header-crumb">← Storia moderna</a>
+      <div class="header-title">La Rivoluzione francese</div>
+      <div class="header-subtitle">Dalla crisi dell'ancien régime alla rivoluzione · Dashboard didattica</div>
+    </div>
+    <button class="legg-btn" id="leggBtn" aria-pressed="false">&#9707; Alta leggibilità</button>
+  </div>
+  <nav class="tab-nav" role="tablist">
+    <button class="tab-btn t-ov active" data-panel="panoramica" role="tab">Panoramica</button>
+    <button class="tab-btn t-blu" data-panel="verso-1789" role="tab">1789 · Verso la rivoluzione</button>
+  </nav>
+</header>
+
+<!-- ═══════════════════════════════════════════════════ PANORAMICA -->
+<section class="panel active" id="panoramica" role="tabpanel">
+  <div class="panel-inner">
+    <h2>La Rivoluzione francese</h2>
+    <p class="panel-lead">Una Francia ancora agricola, divisa in tre Stati e stremata dai debiti: nel 1789 la convocazione degli Stati Generali apre la crisi che porterà alla demolizione dell'assolutismo.</p>
+
+    <div class="timeline-box">
+      <div class="rot-title" style="color:var(--blu);margin-bottom:.2rem">Verso la rivoluzione · 1776–1789</div>
+      <div class="tl-track">
+        <!-- 1775 = 0%, 1790 = 100% (1 anno = 6,667%) -->
+        <div class="tl-axis">
+          <div class="t-mark" style="left:6.67%">
+            <div class="t-lbl">Necker alle Finanze</div><div class="t-yr">1776</div>
+            <div class="t-dot" style="background:var(--perg)"></div>
+          </div>
+          <div class="t-mark bw" style="left:40%">
+            <div class="t-dot" style="background:var(--perg)"></div>
+            <div class="t-lbl">Rendiconto al Re</div><div class="t-yr">1781</div>
+          </div>
+          <div class="t-mark" style="left:83.3%">
+            <div class="t-lbl">Crisi finanziaria</div><div class="t-yr">1787–1788</div>
+            <div class="t-dot" style="background:var(--rosso)"></div>
+          </div>
+          <div class="t-span" style="left:80%;width:13.3%;background:var(--rosso);opacity:.4"></div>
+        </div>
+      </div>
+
+      <div class="rot-title" style="color:var(--rosso);margin:1.4rem 0 .2rem">Il 1789 · gennaio–luglio</div>
+      <div class="tl-track">
+        <!-- 1 gennaio = 0%, 31 luglio = 100% (212 giorni) -->
+        <div class="tl-axis">
+          <div class="t-mark" style="left:6%">
+            <div class="t-lbl">Sieyès, <em>Che cos'è il Terzo Stato?</em></div><div class="t-yr">gennaio</div>
+            <div class="t-dot" style="background:var(--blu)"></div>
+          </div>
+          <div class="t-mark bw" style="left:45.8%">
+            <div class="t-dot" style="background:var(--perg)"></div>
+            <div class="t-lbl">Apertura degli Stati Generali</div><div class="t-yr">5 maggio</div>
+          </div>
+          <div class="t-mark" style="left:80.2%">
+            <div class="t-lbl">Giuramento della Pallacorda</div><div class="t-yr">20 giugno</div>
+            <div class="t-dot" style="background:var(--rosso)"></div>
+          </div>
+          <div class="t-mark bw" style="left:89.6%">
+            <div class="t-dot" style="background:var(--rosso)"></div>
+            <div class="t-lbl">Assemblea nazionale costituente</div><div class="t-yr">9 luglio</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="sec-label sl-gold">Le tappe della rivoluzione</div>
+        <ul class="art-list">
+          <li class="art on"><a href="#verso-1789"><div class="art-n">Parte 1 · gennaio–luglio 1789</div><div class="art-t">Verso la rivoluzione</div><div class="art-s">Dai Tre Stati all'Assemblea nazionale costituente</div></a></li>
+          <li class="art"><div class="art-n">Parte 2</div><div class="art-t">In preparazione</div></li>
+          <li class="art"><div class="art-n">Parte 3</div><div class="art-t">In preparazione</div></li>
+          <li class="art"><div class="art-n">Parte 4</div><div class="art-t">In preparazione</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════ PARTE 1 -->
+<section class="panel" id="verso-1789" role="tabpanel">
+  <div class="panel-inner">
+    <div class="band b-blu">
+      <div class="band-kicker">Gennaio – 9 luglio 1789</div>
+      <h2 class="band-title">Verso la rivoluzione</h2>
+      <div class="band-aka">Dal pamphlet di Sieyès all'Assemblea nazionale costituente</div>
+    </div>
+    <!-- SLOT: immagine dell'apertura degli Stati Generali, 5 maggio 1789 -->
+
+    <div class="card" id="arretratezza">
+      <div class="card-body">
+        <div class="sec-label sl-perg">Una Francia arretrata</div>
+        <p>La Francia del Settecento, a differenza dell'Inghilterra protagonista della rivoluzione industriale, aveva un'economia ancora prettamente agricola.</p>
+        <div class="big-stat"><b>80%</b><span>della popolazione lavorava nelle campagne</span></div>
+        <a class="xlink" href="../la-prima-rivoluzione-industriale/#perche">↗ Perché proprio in Inghilterra? <small>· Prima Rivoluzione industriale</small></a>
+      </div>
+    </div>
+
+    <div class="card" id="tre-stati">
+      <div class="card-body">
+        <div class="sec-label sl-perg">I tre Stati</div>
+        <p>Dal punto di vista sociale la Francia del Settecento era divisa in tre Stati, o ordini.</p>
+        <div class="st-grid">
+          <div class="st"><div class="st-k" style="color:#E6D3A8">Primo Stato</div><div class="st-t">Il clero</div><p>Gli alti ranghi del clero: lo 0,5% della popolazione. Possedeva il 10% delle terre.</p></div>
+          <div class="st"><div class="st-k" style="color:#C9A96E">Secondo Stato</div><div class="st-t">La nobiltà</div><p>La grande aristocrazia terriera: l'1,5% della popolazione. Possedeva circa un terzo delle terre francesi.</p></div>
+          <div class="st"><div class="st-k" style="color:var(--blu)">Terzo Stato</div><div class="st-t">Tutti gli altri</div><p>Un insieme eterogeneo: contadini, parroci di campagna, artigiani, mercanti. Il 98% della popolazione.</p></div>
+        </div>
+        <div class="bars" aria-label="Confronto tra quota di popolazione e quota di terre per ciascuno Stato">
+          <div class="bar-row">
+            <div class="bar-lbl">Popolazione</div>
+            <div class="bar"><span class="s2" style="width:.5%" title="Clero 0,5%"></span><span class="s1" style="width:1.5%" title="Nobiltà 1,5%"></span><span class="s3" style="width:98%">Terzo Stato · 98%</span></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-lbl">Terre</div>
+            <div class="bar"><span class="s2" style="width:10%">10%</span><span class="s1" style="width:33.3%">Nobiltà · ⅓</span><span class="sx" style="width:56.7%">il resto</span></div>
+          </div>
+          <div class="bar-leg"><span><i style="background:#E6D3A8"></i>Clero</span><span><i style="background:#C9A96E"></i>Nobiltà</span><span><i style="background:var(--blu)"></i>Terzo Stato</span></div>
+          <p class="bar-note">Il 2% della popolazione, clero e nobiltà, possedeva più del 40% delle terre.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="privilegi">
+      <div class="card-body">
+        <div class="sec-label sl-perg">I privilegi dei primi due Stati</div>
+        <ul class="dot-list" style="--dot:var(--perg)">
+          <li>Erano esentati dal pagamento delle imposte.</li>
+          <li>Imponevano tasse e gabelle ai propri sottoposti: veri e propri oneri feudali.</li>
+          <li>Solo i loro esponenti potevano accedere alle cariche statali e militari di rango elevato, da cui il Terzo Stato era escluso.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" id="cause">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Le cause della rivoluzione</div>
+        <div class="cause-grid">
+          <div class="cz">
+            <div class="cz-t">La crisi finanziaria</div>
+            <p>Negli anni Ottanta del Settecento la Francia era stremata dalle guerre. Sconfitta nella Guerra dei Sette Anni, aveva cercato una rivalsa finanziando i coloni americani contro la madrepatria. Al deficit si aggiungevano un fisco che gravava solo sul Terzo Stato e le spese per la sfarzosa corte di Versailles.</p>
+            <a class="xlink" href="../la-rivoluzione-americana/#guerra">↗ L'aiuto francese agli indipendentisti <small>· Rivoluzione americana</small></a>
+          </div>
+          <div class="cz">
+            <div class="cz-t">Le rivendicazioni del Terzo Stato</div>
+            <p>Il Terzo Stato pagava le tasse ed era la parte più attiva e dinamica dell'economia. La borghesia, la sua parte più ricca, chiedeva tutele e diritti politici che il sistema feudale dell'<em>ancien régime</em> le negava.</p>
+          </div>
+          <div class="cz">
+            <div class="cz-t">La crisi agricola</div>
+            <p>Negli anni Ottanta una crisi agricola e manifatturiera fece crescere la disoccupazione e il costo della vita, impoverendo ancora di più le classi medio-basse.</p>
+          </div>
+          <div class="cz">
+            <div class="cz-t">L'impopolarità della corona</div>
+            <p>Luigi XVI e Maria Antonietta non godevano di particolare popolarità. Più volte, soprattutto la regina<!--nota-->, avevano mostrato poca sensibilità verso le richieste dei sudditi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="necker">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">Necker e il bilancio truccato</div>
+        <div class="phase-list">
+          <div class="phase-item">
+            <span class="py" style="background:var(--perg-light);color:var(--perg)">1776</span>
+            <div class="phase-text"><strong>Necker alle Finanze</strong><span>La direzione delle Finanze passa a Jacques Necker, banchiere ginevrino.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--perg-light);color:var(--perg)">1781</span>
+            <div class="phase-text"><strong>Il <em>Rendiconto al Re</em></strong><span>Necker pubblica un rapporto sui conti dello Stato, ma lo falsifica: riporta solo le spese ordinarie e tace quelle straordinarie, legate alle guerre e alla corte. Il bilancio sembra così in attivo.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">1787–88</span>
+            <div class="phase-text"><strong>Il bilancio crolla</strong><span>La situazione finanziaria non è più sostenibile. I successori di Necker capiscono che per sanare il bilancio bisogna tassare anche i primi due Stati.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="sieyes">
+      <div class="card-body">
+        <div class="sec-label sl-blu">Che cos'è il Terzo Stato?</div>
+        <p>Il malcontento del Terzo Stato trovò voce nel gennaio 1789 in un opuscolo dell'abate <strong>Emmanuel Joseph Sieyès</strong>, rimasto celebre per queste parole:</p>
+        <div class="sieyes">
+          <div class="sq"><div class="sq-q">Che cos'è il Terzo Stato?</div><div class="sq-a">Tutto.</div></div>
+          <div class="sq"><div class="sq-q">Che cosa è stato finora nell'ordinamento politico?</div><div class="sq-a">Niente.</div></div>
+          <div class="sq"><div class="sq-q">Che cosa chiede?</div><div class="sq-a">Di diventare qualcosa.</div></div>
+        </div>
+        <!-- SLOT: ritratto di Sieyès, Jacques-Louis David -->
+      </div>
+    </div>
+
+    <div class="card" id="stati-generali">
+      <div class="card-body">
+        <div class="sec-label sl-perg">La convocazione degli Stati Generali</div>
+        <p>In questo clima di fermento, dopo diverse pressioni, Luigi XVI acconsentì a convocare gli Stati Generali per il 1789. In primavera invitò i sudditi a redigere i <em>cahiers de doléances</em>, i «quaderni delle lamentele» con le richieste da discutere nell'assemblea. Tra queste:</p>
+        <ul class="cause-list" style="margin-top:.8rem">
+          <li class="cause-item"><span class="cause-num">1</span><span>l'abolizione dei diritti e dei privilegi feudali dei primi due Stati;</span></li>
+          <li class="cause-item"><span class="cause-num">2</span><span>norme che proteggessero la manifattura tessile francese dalla concorrenza inglese;</span></li>
+          <li class="cause-item"><span class="cause-num">3</span><span>una costituzione che limitasse il potere assoluto del sovrano.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card" id="voto">
+      <div class="card-body">
+        <div class="sec-label sl-perg">La questione del voto · 5 maggio 1789</div>
+        <p>Gli Stati Generali aprirono i lavori il 5 maggio 1789, in un clima già molto teso. Ad aggravarlo fu la discussione sul sistema di voto. Prova i due sistemi:</p>
+        <div class="vote-ctrl" role="group" aria-label="Sistema di voto">
+          <button id="vOrdine" class="on" aria-pressed="true">Voto per ordine</button>
+          <button id="vTesta" class="testa" aria-pressed="false">Voto per testa</button>
+        </div>
+        <div class="vote">
+          <div>
+            <div class="seats" id="seats" aria-hidden="true"></div>
+            <div class="bar-leg" style="margin-top:.6rem"><span><i style="background:#C9A96E"></i>Clero e nobiltà · 561 deputati</span><span><i style="background:var(--blu)"></i>Terzo Stato · 578 deputati</span></div>
+          </div>
+          <div class="vote-res" aria-live="polite">
+            <div class="vr-k" id="vrK"></div>
+            <div class="vr-n" id="vrN"></div>
+            <div class="vr-w" id="vrW"></div>
+          </div>
+        </div>
+        <p class="vote-txt" id="vTxt"></p>
+        <!-- SLOT: grafico della composizione degli Stati Generali -->
+      </div>
+    </div>
+
+    <div class="card" id="pallacorda">
+      <div class="card-body">
+        <div class="sec-label sl-rosso">L'Assemblea nazionale e il giuramento della Pallacorda</div>
+        <div class="phase-list">
+          <div class="phase-item">
+            <span class="py" style="background:var(--perg-light);color:var(--perg)">Maggio</span>
+            <div class="phase-text"><strong>Prevale il voto per ordine</strong><span>La decisione favorisce il voto per ordine e provoca le proteste dei deputati del Terzo Stato.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--blu-light);color:var(--blu)">Giugno</span>
+            <div class="phase-text"><strong>L'Assemblea nazionale</strong><span>Anche grazie a un discorso di Sieyès<!--nota-->, i deputati del Terzo Stato si proclamano la vera rappresentanza della nazione francese: l'Assemblea nazionale.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">20 giugno</span>
+            <div class="phase-text"><strong>Il giuramento della Pallacorda</strong><span>Il re fa chiudere dalle guardie la sala in cui si riuniscono. I deputati si ritrovano allora nella sala della Pallacorda<!--nota--> e giurano di non sciogliere l'Assemblea finché non avranno dato una costituzione alla Francia.</span></div>
+          </div>
+          <div class="phase-item">
+            <span class="py" style="background:var(--rosso-light);color:var(--rosso)">9 luglio</span>
+            <div class="phase-text"><strong>L'Assemblea nazionale costituente</strong><span>Davanti a questa resistenza, Luigi XVI non può che invitare i rappresentanti degli altri due Stati a unirsi all'assemblea, che prende il nome di Assemblea nazionale costituente.</span></div>
+          </div>
+        </div>
+        <!-- SLOT: dipinto di Jacques-Louis David, il giuramento della Pallacorda -->
+        <p style="margin-top:1rem">Questi eventi furono il primo passo verso la demolizione del regime assolutistico costruito fin dai tempi di Luigi XIV.</p>
+      </div>
+    </div>
+
+    <div class="card" id="fazioni">
+      <div class="card-body">
+        <div class="sec-label sl-blu">Le fazioni dell'Assemblea costituente</div>
+        <div class="fz-grid">
+          <div class="fz" style="--c:var(--rosso)"><div class="fz-t">Democratici</div><div class="fz-k">Borghesi e repubblicani</div><p>Volevano l'abolizione della monarchia.</p></div>
+          <div class="fz" style="--c:var(--blu)"><div class="fz-t">Costituzionali</div><div class="fz-k">La maggioranza</div><p>Non del tutto ostili alla monarchia, volevano un sistema parlamentare che ne limitasse i poteri. Ne facevano parte intellettuali, borghesi delle professioni e transfughi dei primi due Stati.</p></div>
+          <div class="fz" style="--c:var(--perg)"><div class="fz-t">Monarchici</div><div class="fz-k">Per lo più aristocratici</div><p>Volevano mantenere a ogni costo i privilegi dell'<em>ancien régime</em>.</p></div>
+        </div>
+        <div class="fz-axis"><span>← rottura con il passato</span><span>difesa dell'ancien régime →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+/* ── Tab switching + #hash ── */
+const tabs = [...document.querySelectorAll('.tab-btn')];
+function showPanel(id, scrollTop) {
+  const btn = tabs.find(b => b.dataset.panel === id);
+  if (!btn) return false;
+  tabs.forEach(b => b.classList.toggle('active', b === btn));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+  if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+  return true;
+}
+tabs.forEach(btn => btn.addEventListener('click', () => {
+  showPanel(btn.dataset.panel, true);
+  try { history.replaceState(null, '', '#' + btn.dataset.panel); } catch (e) {}
+}));
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const el = id && document.getElementById(id);
+  const panel = el && el.closest('.panel');
+  if (!panel) return;
+  showPanel(panel.id, false);
+  if (el !== panel) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+  else window.scrollTo({ top: 0 });
+}
+
+/* ── Voto per ordine / per testa ── */
+const seats = document.getElementById('seats');
+const PRIV = 561, TERZO = 578, PER = 10; // un pallino ogni 10 deputati
+seats.innerHTML = '<i class="a"></i>'.repeat(Math.round(PRIV / PER)) + '<i class="b"></i>'.repeat(Math.round(TERZO / PER));
+function setVoto(testa) {
+  document.getElementById('vOrdine').classList.toggle('on', !testa);
+  document.getElementById('vTesta').classList.toggle('on', testa);
+  document.getElementById('vOrdine').setAttribute('aria-pressed', !testa);
+  document.getElementById('vTesta').setAttribute('aria-pressed', testa);
+  const k = document.getElementById('vrK'), n = document.getElementById('vrN'), w = document.getElementById('vrW'), t = document.getElementById('vTxt');
+  if (testa) {
+    k.textContent = 'Un voto per deputato'; n.textContent = '578 – 561';
+    w.textContent = 'Vince il Terzo Stato'; w.style.color = 'var(--blu)';
+    t.textContent = 'Il Terzo Stato voleva il voto per testa: un voto per ogni membro dell’assemblea. Con 578 deputati contro i 561 dei primi due Stati messi insieme, avrebbe avuto sempre la maggioranza.';
+  } else {
+    k.textContent = 'Un voto per ordine'; n.textContent = '2 – 1';
+    w.textContent = 'Vincono clero e nobiltà'; w.style.color = 'var(--perg)';
+    t.textContent = 'Nobili e clero volevano il voto per ordine, cioè per Stato: così i primi due Stati avrebbero avuto sempre la maggioranza, due voti su tre, e ogni richiesta di abolire i privilegi sarebbe stata respinta.';
+  }
+}
+document.getElementById('vOrdine').addEventListener('click', () => setVoto(false));
+document.getElementById('vTesta').addEventListener('click', () => setVoto(true));
+setVoto(false);
+
+window.addEventListener('hashchange', openFromHash);
+openFromHash();
+
+/* ── Alta leggibilità ── */
+const leggBtn = document.getElementById('leggBtn');
+leggBtn.addEventListener('click', () => {
+  const on = document.documentElement.classList.toggle('alta-legg');
+  leggBtn.classList.toggle('active', on);
+  leggBtn.setAttribute('aria-pressed', on);
+});
+
+/* ── Sintesi vocale ── */
+const synth = window.speechSynthesis;
+function getItalianVoice() {
+  const voices = synth.getVoices().filter(v => v.lang.startsWith('it'));
+  return voices.find(v => v.name.toLowerCase().includes('google'))
+      || voices.find(v => v.name.toLowerCase().includes('neural'))
+      || voices.find(v => v.name.toLowerCase().includes('elsa'))
+      || voices.find(v => v.name.toLowerCase().includes('diego'))
+      || voices[0] || null;
+}
+function speakText(text, btn) {
+  if (btn.classList.contains('speaking')) { synth.cancel(); btn.classList.remove('speaking'); btn.textContent = '▶ Ascolta'; return; }
+  synth.cancel();
+  document.querySelectorAll('.tts-btn.speaking').forEach(b => { b.classList.remove('speaking'); b.textContent = '▶ Ascolta'; });
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'it-IT'; utter.rate = 0.92;
+  const voice = getItalianVoice();
+  if (voice) utter.voice = voice;
+  utter.onend = () => { btn.classList.remove('speaking'); btn.textContent = '▶ Ascolta'; };
+  btn.classList.add('speaking'); btn.textContent = '⏹ Stop';
+  synth.speak(utter);
+}
+function addTtsBtn(card) {
+  const label = card.querySelector('.sec-label');
+  if (!label || card.querySelector('.tts-btn')) return;
+  const btn = document.createElement('button');
+  btn.className = 'tts-btn'; btn.textContent = '▶ Ascolta';
+  btn.addEventListener('click', () => {
+    const clone = card.cloneNode(true);
+    clone.querySelectorAll('.tts-btn, .xlink, .bars, .vote, .vote-ctrl, .fn-ref, .fn-list, figure, .fz-axis').forEach(e => e.remove());
+    speakText(clone.textContent.replace(/\s+/g, ' ').trim(), btn);
+  });
+  label.after(btn);
+}
+if (synth) {
+  const attach = () => document.querySelectorAll('.card').forEach(addTtsBtn);
+  if (synth.getVoices().length) attach();
+  else synth.addEventListener('voiceschanged', attach, { once: true });
+  setTimeout(attach, 1500);
+}
+}
+</script>
+</body>
+</html>

@@ -22,6 +22,7 @@ Le dashboard hanno uno scopo didattico, rivolte agli studenti del liceo.
 | Le Rivoluzioni inglesi | [le-rivoluzioni-inglesi](https://vfbrugnola.github.io/storia_moderna/le-rivoluzioni-inglesi/) | ✅ Disponibile |
 | La prima Rivoluzione industriale | [la-prima-rivoluzione-industriale](https://vfbrugnola.github.io/storia_moderna/la-prima-rivoluzione-industriale/) | ✅ Disponibile |
 | La Rivoluzione americana | [la-rivoluzione-americana](https://vfbrugnola.github.io/storia_moderna/la-rivoluzione-americana/) | ✅ Disponibile |
+| La Rivoluzione francese | [la-rivoluzione-francese](https://vfbrugnola.github.io/storia_moderna/la-rivoluzione-francese/) | 🚧 In lavorazione (parte 1 di 4) |
 
 ---
 
@@ -35,6 +36,9 @@ storia_moderna/
 ├── le-rivoluzioni-inglesi/
 │   └── index.html
 ├── la-prima-rivoluzione-industriale/
+│   ├── index.html
+│   └── img/
+├── la-rivoluzione-francese/
 │   ├── index.html
 │   └── img/
 └── la-rivoluzione-americana/
