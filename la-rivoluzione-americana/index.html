@@ -977,6 +977,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .map-frame {
   position: relative; margin-top: .7rem; border-radius: 8px; overflow: hidden;
   border: 1px solid var(--border); height: clamp(380px, 62vh, 600px);
+  isolation: isolate; z-index: 0;   /* i livelli di Leaflet (z-index 400+) restano sotto l'header */
 }
 #mappaColonie { position: absolute; inset: 0; background: #d9e4e6; }
 #mappaColonie.leaflet-container { font-family: 'Inter', sans-serif; }
