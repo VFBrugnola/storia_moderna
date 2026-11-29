@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Rivoluzione francese</title>
+<meta name="description" content="Dalla crisi dell&#x27;ancien régime al 18 brumaio">
+<meta name="generator" content="Linee del tempo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea; --paper2:#fffdf8; --ink:#1f1d1a; --muted:#6f685d; --line:#e2dacb;
+  --accent:#b4532a; --border:#c4b89f;
+  --ui:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --serif:'Newsreader',Georgia,'Times New Roman',serif;
+}
+.tl{height:100%;display:flex;flex-direction:column;background:var(--paper2);color:var(--ink);font-family:var(--ui);min-height:0;overflow:hidden}
+.tl-stage{flex:1;min-height:0;overflow:auto;display:flex}
+.tl-slide{margin:auto;width:100%;max-width:1120px;padding:30px 44px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:42px;align-items:center;box-sizing:border-box;transition:opacity .2s}
+.tl-slide.nomedia{grid-template-columns:minmax(0,700px);justify-content:center}
+.tl-slide.nomedia .tl-m{display:none}
+.tl-slide.fade{opacity:0}
+.tl-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:8px}
+.tl h2{font-family:var(--serif);font-size:32px;line-height:1.15;margin:0 0 14px;font-weight:600}
+.tl-sub{font-family:var(--serif);font-size:20px;color:var(--muted);margin:0 0 18px;font-style:italic}
+.tl-prose{font-family:var(--serif);font-size:18.5px;line-height:1.6}
+.tl-prose p{margin:0 0 1em}
+.tl-prose h3{font-family:var(--serif);font-size:22px;margin:1.2em 0 .4em}
+.tl-prose blockquote{margin:0 0 1em;padding-left:14px;border-left:3px solid var(--accent);color:#3c3832;font-style:italic}
+.tl-prose a{color:var(--accent)}
+.tl-prose ul{padding-left:1.2em;margin:0 0 1em}
+.tl-media{margin:0}
+.tl-media img,.tl-media video{width:100%;display:block;border-radius:6px;max-height:54vh;object-fit:contain}
+.tl-media audio{width:100%;display:block}
+.tl-embed{position:relative;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#111}
+.tl-embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tl-media figcaption{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4;font-family:var(--ui)}
+.tl-media .tl-credit{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.04em;margin-top:2px}
+.tl-link{display:inline-block;margin:0 0 10px;font-size:14px;color:var(--accent)}
+.tl-start{margin-top:6px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:500 15px var(--ui);cursor:pointer}
+.tl-bar{display:flex;align-items:center;justify-content:center;gap:18px;padding:6px 0;border-top:1px solid var(--line);background:var(--paper2);flex:0 0 auto}
+.tl-navbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.tl-navbtn:disabled{opacity:.3;cursor:default}
+.tl-count{font-size:13px;color:var(--muted);min-width:70px;text-align:center}
+.tl-navwrap{position:relative;flex:0 0 auto;display:flex;flex-direction:column;min-height:0}
+.tl-nav{position:relative;flex:0 0 auto;background:var(--paper);border-top:1px solid var(--line);overflow:hidden;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.tl-nav.drag{cursor:grabbing}
+.tl-track{position:absolute;left:0;top:0}
+.tl-head{position:absolute;left:0;right:0;top:0;background:var(--paper);border-bottom:1px solid var(--border);z-index:3}
+.tl-gridl{position:absolute;bottom:0;border-left:1px solid var(--line);pointer-events:none}
+.tl-cur{position:absolute;top:0;bottom:0;width:0;border-left:2px solid var(--accent);z-index:4;pointer-events:none}
+.tl-cur-h{position:absolute;left:-34px;width:68px;height:20px;line-height:20px;text-align:center;background:var(--accent);color:#fff;font-size:11px;font-weight:600;border-radius:4px;pointer-events:auto;cursor:ew-resize;touch-action:none;white-space:nowrap}
+.tl-sync{position:absolute;right:8px;z-index:6;width:min(340px,calc(100% - 16px));max-height:calc(100% - 70px);overflow:auto;background:var(--paper2);border:1px solid var(--border);border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.14);padding:8px 10px 6px;font-size:12.5px;line-height:1.35}
+.tl-sync-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.tl-sync-h b{font-family:var(--serif);font-size:17px;color:var(--accent)}
+.tl-sync-h button{border:0;background:none;font-size:18px;line-height:1;color:var(--muted);cursor:pointer;padding:0 2px}
+.tl-sync-era{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.tl-sync-g{margin:0 0 6px}
+.tl-sync-g>span{display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tl-sync-g a{color:var(--ink);text-decoration:none;cursor:pointer}
+.tl-sync-g a:hover{color:var(--accent)}
+.tl-sync-none{color:var(--muted);font-style:italic}
+.tl.full .tl-stage,.tl.full .tl-bar{display:none}
+.tl.full .tl-navwrap{flex:1}
+.tl.full .tl-nav{flex:1;min-height:0}
+.tl-zoom button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tl-track.anim{transition:transform .45s ease}
+.tl-gband{position:absolute;left:0;right:0;border-top:1px dashed var(--line);pointer-events:none}
+.tl-glabel{position:absolute;left:8px;top:2px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--paper);padding:0 4px}
+.tl-ev{position:absolute;height:34px}
+.tl-card{position:absolute;left:0;top:0;height:34px;width:150px;padding:4px 8px 3px 9px;border-left:2px solid var(--ink);background:var(--paper2);box-shadow:0 1px 2px rgba(0,0,0,.14);font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;cursor:pointer;box-sizing:border-box;border-radius:0 4px 4px 0}
+.tl-card b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tl-card span{display:block;font-size:10.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis}
+.tl-ev.on{z-index:2}
+.tl-ev.on .tl-card{border-left-color:var(--accent);background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+.tl-ev.on .tl-card b{color:var(--accent)}
+.tl-range{position:absolute;left:0;top:34px;height:4px;background:var(--ink);opacity:.3;border-radius:2px}
+.tl-ev.on .tl-range{background:var(--accent);opacity:.75}
+.tl-tick{position:absolute;height:20px;border-left:1px solid var(--border);font-size:11px;color:var(--muted);padding:3px 0 0 4px;white-space:nowrap;box-sizing:border-box}
+.tl-era{position:absolute;top:4px;height:18px;font-size:11px;line-height:18px;padding:0 6px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px;box-sizing:border-box;opacity:.92}
+.tl-zoom{position:absolute;right:8px;top:6px;z-index:5;display:flex;gap:4px}
+.tl-zoom button{width:28px;height:28px;border:1px solid var(--border);background:#fff;border-radius:6px;font-size:16px;line-height:1;cursor:pointer;color:var(--ink);padding:0}
+.tl-empty{margin:auto;color:var(--muted);font-size:14px;padding:20px}
+@media (max-width:760px){
+  .tl-slide{grid-template-columns:1fr;gap:16px;padding:18px;margin:0 auto}
+  .tl-slide.nomedia{grid-template-columns:1fr}
+  .tl-media img,.tl-media video{max-height:32vh}
+  .tl h2{font-size:25px}
+  .tl-prose{font-size:17px}
+}
+
+html,body{margin:0;height:100%}
+#root{height:100%}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function(G){
+'use strict';
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function md(src){
+  const inline = t => esc(t)
+    .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+    .replace(/(^|[^*])\*(?!\s)(.+?)\*/g,'$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+  return String(src||'').replace(/\r/g,'').split(/\n{2,}/).map(b=>{
+    b=b.trim(); if(!b) return '';
+    if(/^##\s+/.test(b)) return '<h3>'+inline(b.replace(/^##\s+/,''))+'</h3>';
+    if(/^>\s?/.test(b)) return '<blockquote>'+b.split('\n').map(l=>inline(l.replace(/^>\s?/,''))).join('<br>')+'</blockquote>';
+    if(/^[-*]\s+/.test(b)) return '<ul>'+b.split('\n').map(l=>'<li>'+inline(l.replace(/^[-*]\s+/,''))+'</li>').join('')+'</ul>';
+    return '<p>'+b.split('\n').map(inline).join('<br>')+'</p>';
+  }).join('');
+}
+
+function wikiImg(u){
+  u=String(u||'');
+  let m=u.match(/#\/media\/(?:File|Image|Immagine|Datei|Fichier|Archivo):([^?#]+)/i);
+  if(m) return 'https://commons.wikimedia.org/wiki/Special:FilePath/'+m[1]+'?width=1600';
+  m=u.match(/^(https?:\/\/[a-z.]*wiki[mp]edia\.org)\/wiki\/(?:File|Image|Immagine|Datei|Fichier|Archivo):([^?#]+)/i);
+  if(m) return m[1].replace('.m.','.')+'/wiki/Special:FilePath/'+m[2]+'?width=1600';
+  return u;
+}
+function parseMediaURL(u){
+  u=String(u||'').trim(); if(!/^https?:\/\//i.test(u)) return null;
+  let m;
+  if((m=u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/))) return {type:'youtube',vid:m[1],src:u};
+  if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return {type:'vimeo',vid:m[1],src:u};
+  if(/\.(mp4|webm|ogv|mov|m4v)(\?|#|$)/i.test(u)) return {type:'video',src:u};
+  if(/\.(mp3|ogg|oga|wav|m4a|aac|flac)(\?|#|$)/i.test(u)) return {type:'audio',src:u};
+  return {type:'image',src:wikiImg(u)};
+}
+function mediaHTML(m, resolve){
+  if(!m) return '';
+  const src = esc(m.type==='image' ? wikiImg(resolve ? resolve(m.src) : m.src) : (resolve ? resolve(m.src) : m.src));
+  let el='';
+  if(m.type==='image') el='<img src="'+src+'" alt="'+esc(m.caption||'')+'" loading="lazy">';
+  else if(m.type==='video') el='<video src="'+src+'" controls playsinline preload="metadata"></video>';
+  else if(m.type==='audio') el='<audio src="'+src+'" controls preload="metadata"></audio>';
+  else if(m.type==='youtube') el='<div class="tl-embed"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(m.vid)+'?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>';
+  else if(m.type==='vimeo') el='<div class="tl-embed"><iframe src="https://player.vimeo.com/video/'+esc(m.vid)+'" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe></div>';
+  const cap=(m.caption||m.credit)?'<figcaption>'+esc(m.caption||'')+(m.credit?'<span class="tl-credit">'+esc(m.credit)+'</span>':'')+'</figcaption>':'';
+  return '<figure class="tl-media">'+el+cap+'</figure>';
+}
+
+/* ---------- dates ----------
+   Years are historical: negative = a.C. (there is no year 0).
+   For positioning they become astronomical (1 a.C. = 0). */
+const MESI=['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const hasY = d => d && d.y!==null && d.y!==undefined && d.y!=='' && !isNaN(+d.y) && +d.y!==0;
+const astro = y => (y<0 ? y+1 : y);
+function tOf(d){ if(!hasY(d)) return null; return astro(+d.y) + ((+d.m||1)-1)/12 + ((+d.d||1)-1)/365.25; }
+function fmtYear(y,bc){ y=+y; return y<0 ? (-y)+' a.C.' : (bc && y<1000 ? y+' d.C.' : String(y)); }
+function fmtDate(d,bc){ if(!hasY(d)) return ''; let s=fmtYear(d.y,bc); if(+d.m){ s=MESI[+d.m-1]+' '+s; if(+d.d) s=(+d.d)+' '+s; } return s; }
+function fmtRange(ev,bc){ const a=fmtDate(ev.date,bc), b=hasY(ev.end)?fmtDate(ev.end,bc):''; return b ? a+' – '+b : a; }
+function parseYear(v){
+  if(v===null||v===undefined) return null;
+  if(typeof v==='number') return v||null;
+  let s=String(v).trim().toLowerCase(); if(!s) return null;
+  const bc=/(a\.?\s*c\.?|\bbc\b|\bbce\b|av\.?\s*c)/.test(s) && !/d\.?\s*c/.test(s);
+  const n=parseInt(s.replace(/[^\d-]/g,''),10); if(isNaN(n)||n===0) return null;
+  return bc ? -Math.abs(n) : n;
+}
+function sortEvents(list){ return list.slice().sort((a,b)=>{ const x=tOf(a.date), y=tOf(b.date); return (x===null?1e12:x)-(y===null?1e12:y); }); }
+function storyHasBC(st){ return (st.slides||[]).some(s=>hasY(s.date)&&+s.date.y<0) || (st.eras||[]).some(e=>+e.from<0); }
+
+/* ---------- viewer ---------- */
+const CARD=150, LANE=42, ERA_H=22, AXIS_H=24;
+function mount(root, story, opts){
+  opts=opts||{};
+  const R=opts.resolve;
+  const evs=sortEvents(story.slides||[]);
+  const n=evs.length;
+  const bc=storyHasBC(story);
+  root.innerHTML='<div class="tl"><div class="tl-stage"><div class="tl-slide"></div></div>'+
+    '<div class="tl-bar"><button class="tl-navbtn" data-p aria-label="Precedente">&#8249;</button><span class="tl-count"></span><button class="tl-navbtn" data-n aria-label="Successivo">&#8250;</button></div>'+
+    '<div class="tl-navwrap"><div class="tl-nav"><div class="tl-groups"></div><div class="tl-track"></div></div>'+
+    '<div class="tl-zoom"><button data-cur title="Sincronismi: cosa succede in un anno" aria-label="Sincronismi">&#8597;</button><button data-full title="Vista sinottica a tutto schermo" aria-label="Vista sinottica">&#10530;</button><button data-zi aria-label="Ingrandisci">+</button><button data-zo aria-label="Riduci">&minus;</button></div>'+
+    '<div class="tl-sync" hidden></div></div></div>';
+  const q=s=>root.querySelector(s);
+  const tl=q('.tl'), nav=q('.tl-nav'), track=q('.tl-track'), groupsEl=q('.tl-groups'), syncEl=q('.tl-sync');
+  const items=evs.map((s,k)=>({i:k+1,s,t:tOf(s.date),t2:tOf(s.end)})).filter(x=>x.t!==null);
+  const eras=(story.eras||[]).filter(e=>parseYear(e.from)!==null&&parseYear(e.to)!==null).map(e=>({title:e.title||'',color:e.color||'#8a7a5c',t:astro(parseYear(e.from)),t2:astro(parseYear(e.to))+1}));
+  let lo=Infinity, hi=-Infinity;
+  items.forEach(x=>{ lo=Math.min(lo,x.t); hi=Math.max(hi,x.t2!==null?x.t2:x.t); });
+  eras.forEach(e=>{ lo=Math.min(lo,e.t); hi=Math.max(hi,e.t2); });
+  if(!isFinite(lo)){ lo=0; hi=10; }
+  if(hi-lo<2){ lo-=1; hi+=1; }
+  const span=hi-lo; lo-=span*0.03; hi+=span*0.03;
+  /* ordine delle righe: quello salvato nella linea (es. dal CSV), poi le righe nuove per data */
+  const used=new Set(items.map(x=>(x.s.group||'').trim()));
+  const groups=(story.groups||[]).filter(g=>used.has(g));
+  items.forEach(x=>{ const g=(x.s.group||'').trim(); if(!groups.includes(g)) groups.push(g); });
+  if(!groups.length) groups.push('');
+  let ppy=0, off=0, cur=-1, W=0, fitP=0, trackW=0;
+  let full=false, curOn=false, curT=null, HEAD=24;
+  const X=t=>(t-lo)*ppy;
+  /* anno storico (a.C. negativo, senza anno 0) dal tempo astronomico */
+  const yearOf=t=>{ const a=Math.floor(t); return a<=0 ? a-1 : a; };
+  function fit(){ W=nav.clientWidth||600; fitP=(W-CARD-30)/(hi-lo); if(fitP<=0) fitP=1; if(!ppy) ppy=fitP; ppy=Math.max(ppy,fitP); }
+  function tickStep(){ const steps=[1,2,5,10,20,25,50,100,200,250,500,1000,2000,5000,10000]; for(const s of steps) if(s*ppy>=70) return s; return 20000; }
+  function layout(){
+    const showLabels=groups.length>1||groups[0]!=='';
+    /* in alto, fermi: fasce dei grandi periodi e anni; sotto, le righe delle civiltà */
+    HEAD=(eras.length?ERA_H+4:0)+AXIS_H;
+    let y=HEAD+8, html='', ghtml='';
+    groups.forEach(g=>{
+      const top=y; if(showLabels) y+=14;
+      const lanes=[];
+      items.filter(x=>((x.s.group||'').trim())===g).forEach(x=>{
+        const x0=X(x.t), x1=Math.max(x0+CARD+6, x.t2!==null?X(x.t2):0);
+        let li=lanes.findIndex(end=>end<=x0); if(li<0){ li=lanes.length; lanes.push(0); } lanes[li]=x1;
+        const w=x.t2!==null?Math.max(4,X(x.t2)-x0):0;
+        html+='<div class="tl-ev'+(x.i===cur?' on':'')+'" data-i="'+x.i+'" style="left:'+x0.toFixed(1)+'px;top:'+(y+li*LANE)+'px">'+
+          '<div class="tl-card"><b>'+esc(x.s.title||'Senza titolo')+'</b><span>'+esc(x.s.kicker||fmtRange(x.s,bc))+'</span></div>'+
+          (w?'<div class="tl-range" style="width:'+w.toFixed(1)+'px"></div>':'')+'</div>';
+      });
+      y+=Math.max(1,lanes.length)*LANE;
+      if(showLabels) ghtml+='<div class="tl-gband" style="top:'+top+'px">'+(g?'<span class="tl-glabel">'+esc(g)+'</span>':'')+'</div>';
+    });
+    const h=y+6;
+    if(full){ nav.style.height=''; nav.style.overflowY='auto'; }
+    else {
+      const cap=Math.max(150,Math.min(380,Math.round((root.clientHeight||window.innerHeight)*0.45)));
+      nav.style.height=Math.min(Math.max(h,110),cap)+'px'; nav.style.overflowY=h>cap?'auto':'hidden';
+    }
+    let head='', grid='';
+    eras.forEach(e=>{ head+='<div class="tl-era" style="left:'+X(e.t).toFixed(1)+'px;width:'+Math.max(6,X(e.t2)-X(e.t)).toFixed(1)+'px;background:'+esc(e.color)+'" title="'+esc(e.title)+'">'+esc(e.title)+'</div>'; });
+    const st=tickStep(), tickTop=eras.length?ERA_H+6:2;
+    const hLo=Math.floor(lo<0?lo-1:lo), hHi=Math.ceil(hi);
+    let start=Math.ceil((hLo<=0?hLo-1:hLo)/st)*st;
+    for(let h=start; h<=hHi+st; h+=st){
+      const hh=h===0?1:h; const a=astro(hh); if(a<lo||a>hi) continue;
+      head+='<div class="tl-tick" style="left:'+X(a).toFixed(1)+'px;top:'+tickTop+'px">'+esc(fmtYear(hh,bc))+'</div>';
+      grid+='<div class="tl-gridl" style="left:'+X(a).toFixed(1)+'px;top:'+HEAD+'px"></div>';
+    }
+    trackW=X(hi)+CARD;
+    track.style.width=trackW+'px';
+    track.style.height=Math.max(h,nav.clientHeight)+'px';
+    track.innerHTML=grid+html+'<div class="tl-head" style="height:'+HEAD+'px">'+head+'</div>'+
+      (curOn?'<div class="tl-cur" style="left:'+X(curT).toFixed(1)+'px"><div class="tl-cur-h"></div></div>':'');
+    groupsEl.innerHTML=ghtml;
+    syncHead(); updSync();
+    apply();
+  }
+  /* la testata (ere + anni) e la maniglia del cursore restano in vista quando le righe scorrono */
+  function syncHead(){
+    const s=nav.scrollTop, hd=track.querySelector('.tl-head'), ch=track.querySelector('.tl-cur-h');
+    if(hd) hd.style.transform='translateY('+s+'px)';
+    if(ch) ch.style.top=(s+HEAD-21)+'px';
+    syncEl.style.top=(HEAD+8)+'px';
+  }
+  /* sincronismi: cosa c'è, riga per riga, nell'anno del cursore */
+  function updSync(){
+    if(!curOn){ syncEl.hidden=true; return; }
+    const t=curT, y=yearOf(t), tol=Math.max(0.5,10/ppy);
+    const ch=track.querySelector('.tl-cur-h'); if(ch) ch.textContent=fmtYear(y,bc);
+    const er=eras.filter(e=>e.t<=t&&t<e.t2-1).map(e=>esc(e.title));
+    let body='';
+    groups.forEach(g=>{
+      const hit=items.filter(x=>((x.s.group||'').trim())===g && (x.t2!==null ? (x.t<=t&&t<=x.t2) : Math.abs(x.t-t)<=tol));
+      if(!hit.length) return;
+      body+='<div class="tl-sync-g">'+(g?'<span>'+esc(g)+'</span>':'')+hit.map(x=>'<a data-go="'+x.i+'">'+esc(x.s.title||'Senza titolo')+'</a>').join(' · ')+'</div>';
+    });
+    syncEl.innerHTML='<div class="tl-sync-h"><b>'+esc(fmtYear(y,bc))+'</b><button data-cx aria-label="Chiudi sincronismi">&times;</button></div>'+
+      (er.length?'<div class="tl-sync-era">'+er.join(' · ')+'</div>':'')+(body||'<div class="tl-sync-none">Nessun periodo in questo anno.</div>');
+    syncEl.hidden=false;
+  }
+  function placeCursor(clientX){
+    const r=nav.getBoundingClientRect();
+    curT=Math.max(lo,Math.min(hi,(clientX-r.left-off)/ppy+lo));
+    const c=track.querySelector('.tl-cur'); if(c) c.style.left=X(curT).toFixed(1)+'px';
+    updSync();
+  }
+  function setCursor(on){
+    curOn=on; q('[data-cur]').classList.toggle('on',on);
+    if(on&&curT===null) curT=Math.max(lo,Math.min(hi,(W/2-off)/ppy+lo));
+    layout();
+  }
+  function setFull(on){
+    full=on; tl.classList.toggle('full',on); q('[data-full]').classList.toggle('on',on);
+    const c=cur; ppy=0; fit(); layout(); if(c>0) centerOn(c);
+  }
+  function clamp(){ const minOff=Math.min(10, W-trackW-10), maxOff=10; off=Math.max(minOff,Math.min(maxOff,off)); }
+  function apply(anim){ clamp(); track.classList.toggle('anim',!!anim); track.style.transform='translateX('+off.toFixed(1)+'px)'; }
+  function centerOn(i,anim){ const it=items.find(x=>x.i===i); if(!it) return; off=W/2-X(it.t)-CARD/2; apply(anim); }
+  function zoom(f,cx){ if(cx==null) cx=W/2; const tAt=(cx-off)/ppy+lo; ppy=Math.min(Math.max(ppy*f,fitP),40000); off=cx-(tAt-lo)*ppy; layout(); }
+
+  function slide(i){
+    const sl=q('.tl-slide');
+    if(!n && i===0 && !story.title){ sl.className='tl-slide nomedia'; sl.innerHTML='<div class="tl-t"><p class="tl-empty">Nessun evento.</p></div>'; return; }
+    if(i===0){
+      const m=mediaHTML(story.cover,R);
+      const range=items.length?fmtYear(items[0].s.date.y,bc)+(items.length>1?' – '+fmtYear(items[items.length-1].s.date.y,bc):''):'';
+      sl.className='tl-slide'+(m?'':' nomedia');
+      sl.innerHTML='<div class="tl-m">'+m+'</div><div class="tl-t"><div class="tl-kicker">'+esc(range||'Linea del tempo')+'</div><h2>'+esc(story.title||'')+'</h2>'+
+        (story.subtitle?'<p class="tl-sub">'+esc(story.subtitle)+'</p>':'')+'<div class="tl-prose">'+md(story.intro)+'</div>'+(n?'<button class="tl-start">Inizia &rarr;</button>':'')+'</div>';
+      const b=sl.querySelector('.tl-start'); if(b) b.onclick=()=>show(1);
+    } else {
+      const s=evs[i-1]; const m=mediaHTML(s.media,R);
+      sl.className='tl-slide'+(m?'':' nomedia');
+      sl.innerHTML='<div class="tl-m">'+m+'</div><div class="tl-t"><div class="tl-kicker">'+esc(s.kicker||fmtRange(s,bc))+'</div><h2>'+esc(s.title||'')+'</h2>'+
+        '<div class="tl-prose">'+md(s.text)+'</div>'+(s.link&&/^https?:\/\//.test(s.link)?'<a class="tl-link" href="'+esc(s.link)+'" target="_blank" rel="noopener">'+esc(s.linkLabel||'Approfondisci')+' &#8599;</a>':'')+'</div>';
+    }
+  }
+  let ft=null;
+  function show(i,instant){
+    i=Math.max(0,Math.min(n,i)); if(i===cur) return; cur=i;
+    const sl=q('.tl-slide'); clearTimeout(ft);
+    if(instant) slide(i); else { sl.classList.add('fade'); ft=setTimeout(()=>{ slide(i); q('.tl-stage').scrollTop=0; }, 160); }
+    q('.tl-count').textContent=i===0?'Copertina':i+' / '+n;
+    q('[data-p]').disabled=i===0; q('[data-n]').disabled=i===n;
+    track.querySelectorAll('.tl-ev').forEach(el=>el.classList.toggle('on',+el.dataset.i===i));
+    if(i>0) centerOn(i,!instant); else { off=10; apply(!instant); }
+    if(opts.hash){ const h=i?'evento-'+i:''; try{ history.replaceState(null,'',h?'#'+h:location.pathname+location.search); }catch(e){} }
+    if(opts.onShow) opts.onShow(i, i?evs[i-1]:null);
+  }
+  /* interaction */
+  q('[data-p]').onclick=()=>show(cur-1);
+  q('[data-n]').onclick=()=>show(cur+1);
+  q('[data-zi]').onclick=e=>{ e.stopPropagation(); zoom(1.6); };
+  q('[data-zo]').onclick=e=>{ e.stopPropagation(); zoom(1/1.6); };
+  q('[data-cur]').onclick=e=>{ e.stopPropagation(); setCursor(!curOn); };
+  q('[data-full]').onclick=e=>{ e.stopPropagation(); setFull(!full); };
+  /* dalla vista sinottica o dai sincronismi si apre la scheda */
+  const open=i=>{ if(full) setFull(false); show(i); };
+  syncEl.addEventListener('click',e=>{ if(e.target.closest('[data-cx]')){ setCursor(false); return; } const a=e.target.closest('[data-go]'); if(a) open(+a.dataset.go); });
+  nav.addEventListener('scroll',syncHead);
+  let drag=null, moved=false, curDrag=false;
+  nav.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.tl-cur-h')){ curDrag=true; moved=true; e.preventDefault(); return; }
+    drag={x:e.clientX,off}; moved=false; nav.classList.add('drag'); });
+  const mv=e=>{ if(curDrag){ placeCursor(e.clientX); return; } if(!drag) return; const dx=e.clientX-drag.x; if(Math.abs(dx)>4) moved=true; off=drag.off+dx; apply(); };
+  const up=()=>{ curDrag=false; if(!drag) return; drag=null; nav.classList.remove('drag'); };
+  window.addEventListener('pointermove',mv); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
+  nav.addEventListener('click',e=>{ if(moved){ moved=false; return; } const ev=e.target.closest('.tl-ev'); if(ev){ open(+ev.dataset.i); return; } if(curOn) placeCursor(e.clientX); });
+  nav.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey){ e.preventDefault(); const r=nav.getBoundingClientRect(); zoom(e.deltaY<0?1.25:0.8,e.clientX-r.left); return; }
+    const horiz=e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY);
+    if(!horiz && nav.scrollHeight>nav.clientHeight+1) return; /* le righe scorrono in verticale */
+    e.preventDefault(); off-=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY); apply(); },{passive:false});
+  const key=e=>{ if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')) return; if(e.key==='Escape'&&full){ setFull(false); return; } if(e.key==='ArrowRight'||e.key==='PageDown') show(cur+1); if(e.key==='ArrowLeft'||e.key==='PageUp') show(cur-1); };
+  document.addEventListener('keydown',key);
+  let rt; const rs=()=>{ clearTimeout(rt); rt=setTimeout(()=>{ const c=cur; fit(); layout(); if(c>0) centerOn(c); },120); };
+  window.addEventListener('resize',rs);
+  fit(); layout();
+  let startI=opts.start||0;
+  if(opts.hash){ const m=location.hash.match(/^#evento-(\d+)$/); if(m) startI=+m[1]; }
+  show(startI,true);
+  return { show, current:()=>cur, destroy(){ document.removeEventListener('keydown',key); window.removeEventListener('pointermove',mv); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); window.removeEventListener('resize',rs); clearTimeout(ft); root.innerHTML=''; } };
+}
+
+G.TLV={esc,md,parseMediaURL,mediaHTML,MESI,hasY,tOf,fmtYear,fmtDate,fmtRange,parseYear,sortEvents,storyHasBC,mount};
+})(window);
+
+</script>
+<script id="timeline-data" type="application/json">{"id": "rivfrancese1789", "title": "La Rivoluzione francese", "subtitle": "Dalla crisi dell'ancien régime al 18 brumaio", "intro": "Dieci anni che cambiano la Francia e l'Europa: dalla monarchia assoluta alla monarchia costituzionale, poi alla repubblica, al Terrore, al Direttorio e infine a Napoleone.\n\nUsa le frecce o i tasti ← → per scorrere gli eventi. Con ↕ vedi i **sincronismi** di un anno, con ⤢ la vista d'insieme.", "cover": null, "eras": [{"title": "Crisi dell'ancien régime", "from": 1776, "to": 1788, "color": "#9a7b2c"}, {"title": "Monarchia costituzionale", "from": 1789, "to": 1791, "color": "#4a6a8a"}, {"title": "Repubblica giacobina e Terrore", "from": 1792, "to": 1794, "color": "#a0522d"}, {"title": "Direttorio", "from": 1795, "to": 1799, "color": "#5c7a5a"}], "groups": ["Politica e istituzioni", "Guerra e politica estera", "Società, economia e religione"], "slides": [{"title": "Necker alle Finanze", "kicker": "", "text": "La direzione delle Finanze passa a **Jacques Necker**, banchiere ginevrino.", "date": {"y": 1776, "m": null, "d": null}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "Il Rendiconto al Re", "kicker": "", "text": "Necker pubblica un rapporto sui conti dello Stato, ma lo falsifica: riporta solo le spese ordinarie e tace quelle straordinarie, legate alle guerre e alla corte. Il bilancio sembra in attivo.", "date": {"y": 1781, "m": null, "d": null}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "Il bilancio crolla", "kicker": "1787–1788", "text": "La situazione finanziaria non è più sostenibile. I successori di Necker capiscono che per sanare il bilancio bisogna tassare anche i primi due Stati.", "date": {"y": 1787, "m": null, "d": null}, "end": {"y": 1788, "m": null, "d": null}, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "Che cos'è il Terzo Stato?", "kicker": "gennaio 1789", "text": "L'abate **Emmanuel Joseph Sieyès** pubblica l'opuscolo che dà voce al malcontento del Terzo Stato.\n\n> Che cos'è il Terzo Stato? Tutto. Che cosa è stato finora nell'ordinamento politico? Niente. Che cosa chiede? Di diventare qualcosa.", "date": {"y": 1789, "m": 1, "d": null}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Apertura degli Stati Generali", "kicker": "", "text": "Gli Stati Generali si aprono in un clima già teso. Si discute sul voto: per ordine (due voti a uno per clero e nobiltà) o per testa (578 deputati del Terzo Stato contro 561).", "date": {"y": 1789, "m": 5, "d": 5}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Il giuramento della Pallacorda", "kicker": "", "text": "Il re fa chiudere la sala in cui si riunisce l'Assemblea nazionale. I deputati si ritrovano nella sala della Pallacorda e giurano di non sciogliersi finché non avranno dato una costituzione alla Francia.", "date": {"y": 1789, "m": 6, "d": 20}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "L'Assemblea nazionale costituente", "kicker": "", "text": "Luigi XVI invita i rappresentanti degli altri due Stati a unirsi all'assemblea, che prende il nome di **Assemblea nazionale costituente**. È il primo passo verso la fine dell'assolutismo.", "date": {"y": 1789, "m": 7, "d": 9}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "La presa della Bastiglia", "kicker": "", "text": "Una folla di parigini assalta la vecchia fortezza-prigione per prenderne le armi. Il comandante viene decapitato in pubblica piazza: è il popolo, non più il sovrano, a «fare giustizia». L'evento simbolo della Rivoluzione.", "date": {"y": 1789, "m": 7, "d": 14}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "L'abolizione dei privilegi feudali", "kicker": "", "text": "Per fermare le rivolte contadine l'Assemblea abolisce le *corvées* e altri obblighi feudali. Ma molti si possono cancellare solo pagando un riscatto.", "date": {"y": 1789, "m": 8, "d": 4}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "La Dichiarazione dei diritti dell'uomo e del cittadino", "kicker": "", "text": "Approvata su proposta di La Fayette, in 17 articoli. La sovranità appartiene alla **nazione**; la legge è espressione della «volontà generale».", "date": {"y": 1789, "m": 8, "d": 26}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Le giornate di ottobre", "kicker": "5–10 ottobre 1789", "text": "Un corteo guidato da donne marcia su Versailles. Il re deve trasferirsi alle Tuileries, a Parigi, e il 10 ottobre diventa **re dei Francesi**, non più re di Francia.", "date": {"y": 1789, "m": 10, "d": 5}, "end": {"y": 1789, "m": 10, "d": 10}, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "I beni del clero allo Stato", "kicker": "", "text": "Per risanare il bilancio l'Assemblea requisisce i beni del clero. Su di essi si emettono gli **assegnati**, che però si svalutano e alimentano l'inflazione.", "date": {"y": 1789, "m": 11, "d": 2}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "Gli 83 dipartimenti", "kicker": "dicembre 1789", "text": "Il territorio nazionale viene diviso in 83 dipartimenti, le nuove circoscrizioni amministrative.", "date": {"y": 1789, "m": 12, "d": null}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "La Costituzione civile del clero", "kicker": "", "text": "I membri del clero diventano dipendenti pubblici e devono giurare fedeltà alla Costituzione. Il clero si divide tra **costituzionale** e **refrattario**; Pio VI condanna il provvedimento.", "date": {"y": 1790, "m": 7, "d": 12}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "La fuga a Varennes", "kicker": "20–21 giugno 1791", "text": "Il re fugge da Parigi travestito da servitore, ma viene fermato a **Varennes**, nel nord-est della Francia, e riportato indietro. Da allora appare nemico della Rivoluzione.", "date": {"y": 1791, "m": 6, "d": 20}, "end": {"y": 1791, "m": 6, "d": 21}, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "La Costituzione del 1791", "kicker": "", "text": "Monarchia costituzionale e voto **censitario**: cittadini passivi, attivi ed eleggibili. Nasce l'Assemblea legislativa.", "date": {"y": 1791, "m": 9, "d": 3}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Guerra all'Austria", "kicker": "", "text": "La Francia dichiara guerra all'Austria, a cui si unisce la Prussia. La vogliono i girondini, La Fayette e il re; i giacobini sono contrari.", "date": {"y": 1792, "m": 4, "d": 20}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "La Marsigliese", "kicker": "luglio 1792", "text": "I volontari arrivati da Marsiglia sfilano per Parigi cantando quello che diventerà l'inno nazionale francese.", "date": {"y": 1792, "m": 7, "d": null}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "Il re prigioniero", "kicker": "", "text": "Il popolo assalta le Tuileries; il re viene sospeso e imprigionato.", "date": {"y": 1792, "m": 8, "d": 10}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Valmy", "kicker": "", "text": "L'esercito rivoluzionario sconfigge i prussiani. La vittoria dà slancio alla Rivoluzione e ai sentimenti antimonarchici.", "date": {"y": 1792, "m": 9, "d": 20}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "La repubblica", "kicker": "", "text": "Come primo atto, la **Convenzione** abolisce la monarchia e proclama la repubblica. Da qui parte il calendario rivoluzionario: è il primo giorno dell'anno I.", "date": {"y": 1792, "m": 9, "d": 22}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "La Prima Coalizione", "kicker": "1793–1797", "text": "Inghilterra, Prussia, Austria, Russia, Spagna, Regno di Sardegna, Regno di Napoli e Stato della Chiesa contro la Francia rivoluzionaria.", "date": {"y": 1793, "m": null, "d": null}, "end": {"y": 1797, "m": null, "d": null}, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "L'esecuzione di Luigi XVI", "kicker": "", "text": "Dichiarato colpevole quasi all'unanimità, il re è condannato a morte con una maggioranza stretta e ghigliottinato.", "date": {"y": 1793, "m": 1, "d": 21}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Le rivolte della Vandea", "kicker": "1793", "text": "Rivolte contadine controrivoluzionarie nella Francia occidentale, a cui si uniscono nobili e preti refrattari.", "date": {"y": 1793, "m": 3, "d": null}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "La Costituzione del 1793", "kicker": "giugno 1793", "text": "La più radicale del decennio: repubblica e suffragio universale maschile. Non entrerà mai in vigore.", "date": {"y": 1793, "m": 6, "d": null}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "I girondini arrestati", "kicker": "", "text": "I sanculotti circondano la Convenzione e si fanno consegnare una trentina di deputati girondini. I giacobini restano soli al potere.", "date": {"y": 1793, "m": 6, "d": 2}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "L'assassinio di Marat", "kicker": "", "text": "Marat viene ucciso da Charlotte Corday, una giovane di famiglia nobile vicina ai girondini.", "date": {"y": 1793, "m": 7, "d": 13}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Il Terrore", "kicker": "1793–1794", "text": "La stagione delle persecuzioni giacobine, guidata dal Comitato di salute pubblica.", "date": {"y": 1793, "m": 9, "d": null}, "end": {"y": 1794, "m": 7, "d": 28}, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "La legge dei sospetti", "kicker": "", "text": "Si può arrestare e processare chiunque sia sospettato di sabotare la Rivoluzione. Si apre il **Terrore**: circa 2.600 vittime nella sola Parigi, tra cui Maria Antonietta e Lavoisier.", "date": {"y": 1793, "m": 9, "d": 17}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Hébert ghigliottinato", "kicker": "", "text": "Gli «esagerati» di Hébert, che giudicavano il Terrore troppo moderato, vengono eliminati.", "date": {"y": 1794, "m": 3, "d": 24}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Danton ghigliottinato", "kicker": "", "text": "Anche gli «indulgenti» di Danton, che giudicavano il Terrore eccessivo, vengono eliminati: è il **Grande Terrore**.", "date": {"y": 1794, "m": 4, "d": 5}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Fleurus", "kicker": "", "text": "Una vittoria importante dell'esercito francese: sul fronte esterno la Francia è al sicuro, e la dittatura giacobina perde la sua giustificazione.", "date": {"y": 1794, "m": 6, "d": 26}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "9 termidoro: cade Robespierre", "kicker": "27–28 luglio 1794", "text": "Robespierre viene accusato di tirannia nella Convenzione, arrestato e il giorno dopo ghigliottinato.", "date": {"y": 1794, "m": 7, "d": 27}, "end": {"y": 1794, "m": 7, "d": 28}, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Chiuso il club dei giacobini", "kicker": "", "text": "È il **Terrore bianco**: ora sono i giacobini a essere perseguitati, anche dalla *jeunesse dorée*.", "date": {"y": 1794, "m": 11, "d": 12}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "La Costituzione dell'anno III", "kicker": "agosto 1795", "text": "Torna il voto censitario; il parlamento ha due camere; il governo è affidato al **Direttorio**, cinque membri.", "date": {"y": 1795, "m": 8, "d": null}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "La campagna d'Italia", "kicker": "1796–1797", "text": "Il giovane generale **Napoleone Bonaparte** avanza in Italia e crea le repubbliche «sorelle», di fatto protettorati francesi.", "date": {"y": 1796, "m": 4, "d": null}, "end": {"y": 1797, "m": 10, "d": 17}, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "La Congiura degli Eguali", "kicker": "maggio 1796", "text": "Babeuf vuole rovesciare il Direttorio in nome dell'uguaglianza sostanziale: «Tutti gli stomaci sono uguali». La congiura viene scoperta e sventata.", "date": {"y": 1796, "m": 5, "d": null}, "end": null, "group": "Società, economia e religione", "media": null, "link": "", "linkLabel": ""}, {"title": "Il tricolore a Reggio Emilia", "kicker": "", "text": "La Repubblica Cispadana adotta per la prima volta il tricolore verde, bianco e rosso.", "date": {"y": 1797, "m": 1, "d": 7}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "Il colpo di Stato del 18 fruttidoro", "kicker": "", "text": "Barras, La Révellière-Lépeaux e Reubell prendono in mano il Direttorio e governano in modo dittatoriale.", "date": {"y": 1797, "m": 9, "d": 4}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}, {"title": "Campoformio", "kicker": "", "text": "Pace con l'Austria, che riconosce la Repubblica Cisalpina e ottiene Venezia: finisce la Repubblica di San Marco.", "date": {"y": 1797, "m": 10, "d": 17}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "La Repubblica Romana", "kicker": "1798", "text": "Nasce dall'invasione francese dello Stato della Chiesa.", "date": {"y": 1798, "m": 2, "d": null}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "Abukir", "kicker": "", "text": "Sbarcato in Egitto, Napoleone vede la sua flotta distrutta dagli inglesi di Nelson. La spedizione è un fallimento militare, ma un successo culturale.", "date": {"y": 1798, "m": 8, "d": 1}, "end": null, "group": "Guerra e politica estera", "media": {"type": "image", "src": "img/stele-di-rosetta.jpg", "caption": "La Stele di Rosetta permise agli studiosi di decifrare i geroglifici egiziani.", "credit": ""}, "link": "", "linkLabel": ""}, {"title": "La Repubblica Partenopea", "kicker": "1799", "text": "I francesi invadono il Regno di Napoli. Pochi mesi dopo la reazione borbonica del cardinale Ruffo riconsegna Napoli alla famiglia reale.", "date": {"y": 1799, "m": 1, "d": null}, "end": null, "group": "Guerra e politica estera", "media": null, "link": "", "linkLabel": ""}, {"title": "Il 18 brumaio", "kicker": "", "text": "Colpo di Stato: il Direttorio viene sciolto e il governo passa a tre consoli, Napoleone, Sieyès e Roger Ducos. Finisce la Rivoluzione, comincia l'età napoleonica.", "date": {"y": 1799, "m": 11, "d": 9}, "end": null, "group": "Politica e istituzioni", "media": null, "link": "", "linkLabel": ""}], "createdAt": 1795951009374, "updatedAt": 1795951009374}</script>
+<script>TLV.mount(document.getElementById("root"),JSON.parse(document.getElementById("timeline-data").textContent),{hash:true});</script>
+</body>
+</html>

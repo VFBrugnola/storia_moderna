@@ -40,6 +40,8 @@ storia_moderna/
 │   └── img/
 ├── la-rivoluzione-francese/
 │   ├── index.html
+│   ├── linea-del-tempo.html          # Linea del tempo (app «Linee del tempo»), incorporata nella Panoramica
+│   ├── la-rivoluzione-francese.linea.json   # Backup modificabile: si apre nell'app con «Apri copia»
 │   └── img/
 └── la-rivoluzione-americana/
     ├── index.html

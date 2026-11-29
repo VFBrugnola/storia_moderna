@@ -1,0 +1,743 @@
+{
+ "format": "linee-del-tempo",
+ "version": 1,
+ "exportedAt": "2026-11-29T12:16:49",
+ "stories": [
+  {
+   "id": "rivfrancese1789",
+   "title": "La Rivoluzione francese",
+   "subtitle": "Dalla crisi dell'ancien régime al 18 brumaio",
+   "intro": "Dieci anni che cambiano la Francia e l'Europa: dalla monarchia assoluta alla monarchia costituzionale, poi alla repubblica, al Terrore, al Direttorio e infine a Napoleone.\n\nUsa le frecce o i tasti ← → per scorrere gli eventi. Con ↕ vedi i **sincronismi** di un anno, con ⤢ la vista d'insieme.",
+   "cover": null,
+   "eras": [
+    {
+     "title": "Crisi dell'ancien régime",
+     "from": 1776,
+     "to": 1788,
+     "color": "#9a7b2c"
+    },
+    {
+     "title": "Monarchia costituzionale",
+     "from": 1789,
+     "to": 1791,
+     "color": "#4a6a8a"
+    },
+    {
+     "title": "Repubblica giacobina e Terrore",
+     "from": 1792,
+     "to": 1794,
+     "color": "#a0522d"
+    },
+    {
+     "title": "Direttorio",
+     "from": 1795,
+     "to": 1799,
+     "color": "#5c7a5a"
+    }
+   ],
+   "groups": [
+    "Politica e istituzioni",
+    "Guerra e politica estera",
+    "Società, economia e religione"
+   ],
+   "slides": [
+    {
+     "title": "Necker alle Finanze",
+     "kicker": "",
+     "text": "La direzione delle Finanze passa a **Jacques Necker**, banchiere ginevrino.",
+     "date": {
+      "y": 1776,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il Rendiconto al Re",
+     "kicker": "",
+     "text": "Necker pubblica un rapporto sui conti dello Stato, ma lo falsifica: riporta solo le spese ordinarie e tace quelle straordinarie, legate alle guerre e alla corte. Il bilancio sembra in attivo.",
+     "date": {
+      "y": 1781,
+      "m": null,
+      "d": null
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il bilancio crolla",
+     "kicker": "1787–1788",
+     "text": "La situazione finanziaria non è più sostenibile. I successori di Necker capiscono che per sanare il bilancio bisogna tassare anche i primi due Stati.",
+     "date": {
+      "y": 1787,
+      "m": null,
+      "d": null
+     },
+     "end": {
+      "y": 1788,
+      "m": null,
+      "d": null
+     },
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Che cos'è il Terzo Stato?",
+     "kicker": "gennaio 1789",
+     "text": "L'abate **Emmanuel Joseph Sieyès** pubblica l'opuscolo che dà voce al malcontento del Terzo Stato.\n\n> Che cos'è il Terzo Stato? Tutto. Che cosa è stato finora nell'ordinamento politico? Niente. Che cosa chiede? Di diventare qualcosa.",
+     "date": {
+      "y": 1789,
+      "m": 1,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Apertura degli Stati Generali",
+     "kicker": "",
+     "text": "Gli Stati Generali si aprono in un clima già teso. Si discute sul voto: per ordine (due voti a uno per clero e nobiltà) o per testa (578 deputati del Terzo Stato contro 561).",
+     "date": {
+      "y": 1789,
+      "m": 5,
+      "d": 5
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il giuramento della Pallacorda",
+     "kicker": "",
+     "text": "Il re fa chiudere la sala in cui si riunisce l'Assemblea nazionale. I deputati si ritrovano nella sala della Pallacorda e giurano di non sciogliersi finché non avranno dato una costituzione alla Francia.",
+     "date": {
+      "y": 1789,
+      "m": 6,
+      "d": 20
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "L'Assemblea nazionale costituente",
+     "kicker": "",
+     "text": "Luigi XVI invita i rappresentanti degli altri due Stati a unirsi all'assemblea, che prende il nome di **Assemblea nazionale costituente**. È il primo passo verso la fine dell'assolutismo.",
+     "date": {
+      "y": 1789,
+      "m": 7,
+      "d": 9
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La presa della Bastiglia",
+     "kicker": "",
+     "text": "Una folla di parigini assalta la vecchia fortezza-prigione per prenderne le armi. Il comandante viene decapitato in pubblica piazza: è il popolo, non più il sovrano, a «fare giustizia». L'evento simbolo della Rivoluzione.",
+     "date": {
+      "y": 1789,
+      "m": 7,
+      "d": 14
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "L'abolizione dei privilegi feudali",
+     "kicker": "",
+     "text": "Per fermare le rivolte contadine l'Assemblea abolisce le *corvées* e altri obblighi feudali. Ma molti si possono cancellare solo pagando un riscatto.",
+     "date": {
+      "y": 1789,
+      "m": 8,
+      "d": 4
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Dichiarazione dei diritti dell'uomo e del cittadino",
+     "kicker": "",
+     "text": "Approvata su proposta di La Fayette, in 17 articoli. La sovranità appartiene alla **nazione**; la legge è espressione della «volontà generale».",
+     "date": {
+      "y": 1789,
+      "m": 8,
+      "d": 26
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Le giornate di ottobre",
+     "kicker": "5–10 ottobre 1789",
+     "text": "Un corteo guidato da donne marcia su Versailles. Il re deve trasferirsi alle Tuileries, a Parigi, e il 10 ottobre diventa **re dei Francesi**, non più re di Francia.",
+     "date": {
+      "y": 1789,
+      "m": 10,
+      "d": 5
+     },
+     "end": {
+      "y": 1789,
+      "m": 10,
+      "d": 10
+     },
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "I beni del clero allo Stato",
+     "kicker": "",
+     "text": "Per risanare il bilancio l'Assemblea requisisce i beni del clero. Su di essi si emettono gli **assegnati**, che però si svalutano e alimentano l'inflazione.",
+     "date": {
+      "y": 1789,
+      "m": 11,
+      "d": 2
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Gli 83 dipartimenti",
+     "kicker": "dicembre 1789",
+     "text": "Il territorio nazionale viene diviso in 83 dipartimenti, le nuove circoscrizioni amministrative.",
+     "date": {
+      "y": 1789,
+      "m": 12,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Costituzione civile del clero",
+     "kicker": "",
+     "text": "I membri del clero diventano dipendenti pubblici e devono giurare fedeltà alla Costituzione. Il clero si divide tra **costituzionale** e **refrattario**; Pio VI condanna il provvedimento.",
+     "date": {
+      "y": 1790,
+      "m": 7,
+      "d": 12
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La fuga a Varennes",
+     "kicker": "20–21 giugno 1791",
+     "text": "Il re fugge da Parigi travestito da servitore, ma viene fermato a **Varennes**, nel nord-est della Francia, e riportato indietro. Da allora appare nemico della Rivoluzione.",
+     "date": {
+      "y": 1791,
+      "m": 6,
+      "d": 20
+     },
+     "end": {
+      "y": 1791,
+      "m": 6,
+      "d": 21
+     },
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Costituzione del 1791",
+     "kicker": "",
+     "text": "Monarchia costituzionale e voto **censitario**: cittadini passivi, attivi ed eleggibili. Nasce l'Assemblea legislativa.",
+     "date": {
+      "y": 1791,
+      "m": 9,
+      "d": 3
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Guerra all'Austria",
+     "kicker": "",
+     "text": "La Francia dichiara guerra all'Austria, a cui si unisce la Prussia. La vogliono i girondini, La Fayette e il re; i giacobini sono contrari.",
+     "date": {
+      "y": 1792,
+      "m": 4,
+      "d": 20
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Marsigliese",
+     "kicker": "luglio 1792",
+     "text": "I volontari arrivati da Marsiglia sfilano per Parigi cantando quello che diventerà l'inno nazionale francese.",
+     "date": {
+      "y": 1792,
+      "m": 7,
+      "d": null
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il re prigioniero",
+     "kicker": "",
+     "text": "Il popolo assalta le Tuileries; il re viene sospeso e imprigionato.",
+     "date": {
+      "y": 1792,
+      "m": 8,
+      "d": 10
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Valmy",
+     "kicker": "",
+     "text": "L'esercito rivoluzionario sconfigge i prussiani. La vittoria dà slancio alla Rivoluzione e ai sentimenti antimonarchici.",
+     "date": {
+      "y": 1792,
+      "m": 9,
+      "d": 20
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La repubblica",
+     "kicker": "",
+     "text": "Come primo atto, la **Convenzione** abolisce la monarchia e proclama la repubblica. Da qui parte il calendario rivoluzionario: è il primo giorno dell'anno I.",
+     "date": {
+      "y": 1792,
+      "m": 9,
+      "d": 22
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Prima Coalizione",
+     "kicker": "1793–1797",
+     "text": "Inghilterra, Prussia, Austria, Russia, Spagna, Regno di Sardegna, Regno di Napoli e Stato della Chiesa contro la Francia rivoluzionaria.",
+     "date": {
+      "y": 1793,
+      "m": null,
+      "d": null
+     },
+     "end": {
+      "y": 1797,
+      "m": null,
+      "d": null
+     },
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "L'esecuzione di Luigi XVI",
+     "kicker": "",
+     "text": "Dichiarato colpevole quasi all'unanimità, il re è condannato a morte con una maggioranza stretta e ghigliottinato.",
+     "date": {
+      "y": 1793,
+      "m": 1,
+      "d": 21
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Le rivolte della Vandea",
+     "kicker": "1793",
+     "text": "Rivolte contadine controrivoluzionarie nella Francia occidentale, a cui si uniscono nobili e preti refrattari.",
+     "date": {
+      "y": 1793,
+      "m": 3,
+      "d": null
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Costituzione del 1793",
+     "kicker": "giugno 1793",
+     "text": "La più radicale del decennio: repubblica e suffragio universale maschile. Non entrerà mai in vigore.",
+     "date": {
+      "y": 1793,
+      "m": 6,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "I girondini arrestati",
+     "kicker": "",
+     "text": "I sanculotti circondano la Convenzione e si fanno consegnare una trentina di deputati girondini. I giacobini restano soli al potere.",
+     "date": {
+      "y": 1793,
+      "m": 6,
+      "d": 2
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "L'assassinio di Marat",
+     "kicker": "",
+     "text": "Marat viene ucciso da Charlotte Corday, una giovane di famiglia nobile vicina ai girondini.",
+     "date": {
+      "y": 1793,
+      "m": 7,
+      "d": 13
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il Terrore",
+     "kicker": "1793–1794",
+     "text": "La stagione delle persecuzioni giacobine, guidata dal Comitato di salute pubblica.",
+     "date": {
+      "y": 1793,
+      "m": 9,
+      "d": null
+     },
+     "end": {
+      "y": 1794,
+      "m": 7,
+      "d": 28
+     },
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La legge dei sospetti",
+     "kicker": "",
+     "text": "Si può arrestare e processare chiunque sia sospettato di sabotare la Rivoluzione. Si apre il **Terrore**: circa 2.600 vittime nella sola Parigi, tra cui Maria Antonietta e Lavoisier.",
+     "date": {
+      "y": 1793,
+      "m": 9,
+      "d": 17
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Hébert ghigliottinato",
+     "kicker": "",
+     "text": "Gli «esagerati» di Hébert, che giudicavano il Terrore troppo moderato, vengono eliminati.",
+     "date": {
+      "y": 1794,
+      "m": 3,
+      "d": 24
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Danton ghigliottinato",
+     "kicker": "",
+     "text": "Anche gli «indulgenti» di Danton, che giudicavano il Terrore eccessivo, vengono eliminati: è il **Grande Terrore**.",
+     "date": {
+      "y": 1794,
+      "m": 4,
+      "d": 5
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Fleurus",
+     "kicker": "",
+     "text": "Una vittoria importante dell'esercito francese: sul fronte esterno la Francia è al sicuro, e la dittatura giacobina perde la sua giustificazione.",
+     "date": {
+      "y": 1794,
+      "m": 6,
+      "d": 26
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "9 termidoro: cade Robespierre",
+     "kicker": "27–28 luglio 1794",
+     "text": "Robespierre viene accusato di tirannia nella Convenzione, arrestato e il giorno dopo ghigliottinato.",
+     "date": {
+      "y": 1794,
+      "m": 7,
+      "d": 27
+     },
+     "end": {
+      "y": 1794,
+      "m": 7,
+      "d": 28
+     },
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Chiuso il club dei giacobini",
+     "kicker": "",
+     "text": "È il **Terrore bianco**: ora sono i giacobini a essere perseguitati, anche dalla *jeunesse dorée*.",
+     "date": {
+      "y": 1794,
+      "m": 11,
+      "d": 12
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Costituzione dell'anno III",
+     "kicker": "agosto 1795",
+     "text": "Torna il voto censitario; il parlamento ha due camere; il governo è affidato al **Direttorio**, cinque membri.",
+     "date": {
+      "y": 1795,
+      "m": 8,
+      "d": null
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La campagna d'Italia",
+     "kicker": "1796–1797",
+     "text": "Il giovane generale **Napoleone Bonaparte** avanza in Italia e crea le repubbliche «sorelle», di fatto protettorati francesi.",
+     "date": {
+      "y": 1796,
+      "m": 4,
+      "d": null
+     },
+     "end": {
+      "y": 1797,
+      "m": 10,
+      "d": 17
+     },
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Congiura degli Eguali",
+     "kicker": "maggio 1796",
+     "text": "Babeuf vuole rovesciare il Direttorio in nome dell'uguaglianza sostanziale: «Tutti gli stomaci sono uguali». La congiura viene scoperta e sventata.",
+     "date": {
+      "y": 1796,
+      "m": 5,
+      "d": null
+     },
+     "end": null,
+     "group": "Società, economia e religione",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il tricolore a Reggio Emilia",
+     "kicker": "",
+     "text": "La Repubblica Cispadana adotta per la prima volta il tricolore verde, bianco e rosso.",
+     "date": {
+      "y": 1797,
+      "m": 1,
+      "d": 7
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il colpo di Stato del 18 fruttidoro",
+     "kicker": "",
+     "text": "Barras, La Révellière-Lépeaux e Reubell prendono in mano il Direttorio e governano in modo dittatoriale.",
+     "date": {
+      "y": 1797,
+      "m": 9,
+      "d": 4
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Campoformio",
+     "kicker": "",
+     "text": "Pace con l'Austria, che riconosce la Repubblica Cisalpina e ottiene Venezia: finisce la Repubblica di San Marco.",
+     "date": {
+      "y": 1797,
+      "m": 10,
+      "d": 17
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Repubblica Romana",
+     "kicker": "1798",
+     "text": "Nasce dall'invasione francese dello Stato della Chiesa.",
+     "date": {
+      "y": 1798,
+      "m": 2,
+      "d": null
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Abukir",
+     "kicker": "",
+     "text": "Sbarcato in Egitto, Napoleone vede la sua flotta distrutta dagli inglesi di Nelson. La spedizione è un fallimento militare, ma un successo culturale.",
+     "date": {
+      "y": 1798,
+      "m": 8,
+      "d": 1
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": {
+      "type": "image",
+      "src": "img/stele-di-rosetta.jpg",
+      "caption": "La Stele di Rosetta permise agli studiosi di decifrare i geroglifici egiziani.",
+      "credit": ""
+     },
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "La Repubblica Partenopea",
+     "kicker": "1799",
+     "text": "I francesi invadono il Regno di Napoli. Pochi mesi dopo la reazione borbonica del cardinale Ruffo riconsegna Napoli alla famiglia reale.",
+     "date": {
+      "y": 1799,
+      "m": 1,
+      "d": null
+     },
+     "end": null,
+     "group": "Guerra e politica estera",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    },
+    {
+     "title": "Il 18 brumaio",
+     "kicker": "",
+     "text": "Colpo di Stato: il Direttorio viene sciolto e il governo passa a tre consoli, Napoleone, Sieyès e Roger Ducos. Finisce la Rivoluzione, comincia l'età napoleonica.",
+     "date": {
+      "y": 1799,
+      "m": 11,
+      "d": 9
+     },
+     "end": null,
+     "group": "Politica e istituzioni",
+     "media": null,
+     "link": "",
+     "linkLabel": ""
+    }
+   ],
+   "createdAt": 1795951009374,
+   "updatedAt": 1795951009374
+  }
+ ],
+ "media": []
+}
