@@ -40,7 +40,7 @@ storia_moderna/
 └── la-rivoluzione-americana/
     ├── index.html
     ├── img/
-    ├── data/mappa-dati.js            # Confini per la mappa delle tredici colonie
+    ├── data/mappa-dati.js            # Sfondo, tredici colonie ed eventi (dal KML dell'autore)
     └── lib/leaflet.js                # Leaflet 1.9.4, incluso per funzionare anche offline
 ```
 
@@ -67,7 +67,7 @@ Ogni tab e alcune card hanno un indirizzo diretto tramite `#`: ad esempio `le-ri
 ## Materiali di terzi
 
 - **Leaflet 1.9.4** — © Vladimir Agafonkin, licenza BSD-2-Clause (nota di copyright conservata in `lib/leaflet.js`).
-- **Confini geografici** — Natural Earth (pubblico dominio) tramite `world-atlas`; confini degli Stati USA dal Census Bureau (pubblico dominio) tramite `us-atlas`. Le tredici colonie sono ricalcate sui confini degli Stati attuali: è una semplificazione didattica.
+- **Confini geografici** — sfondo Natural Earth (pubblico dominio) tramite `world-atlas`. Tredici colonie ed eventi della guerra d'indipendenza dalla mappa Google My Maps dell'autore (esportazione KML); i confini delle colonie ricalcano quelli degli Stati attuali, come semplificazione didattica.
 
 ## Licenza
 

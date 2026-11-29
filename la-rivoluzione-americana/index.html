@@ -1001,6 +1001,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
 .col-lbl.small { font-size: 10px; }
 .leaflet-popup-content-wrapper { border-radius: 8px; }
 .leaflet-popup-content { margin: 12px 14px; font-family: 'Libre Baskerville', Georgia, serif; font-size: 13px; line-height: 1.5; color: #1F2430; }
+.ev-dot { display: block; width: 16px; height: 16px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); cursor: pointer; }
+.pp-img { display: block; width: 100%; max-height: 160px; object-fit: cover; border-radius: 4px; margin-bottom: 8px; }
 .pp-k { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6B6F7A; }
 .pp-t { font-family: 'IM Fell English', Georgia, serif; font-size: 18px; margin: 1px 0 4px; color: #11141A; }
 .leaflet-container .leaflet-control-attribution { font-size: 10px; }
@@ -1274,16 +1276,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="card" id="mappa">
       <div class="card-body">
         <div class="sec-label sl-verde">Mappa delle tredici colonie</div>
-        <p>Le colonie si dividevano in tre gruppi: la Nuova Inghilterra a nord, le colonie centrali e quelle del sud. Clicca su una colonia o su un luogo per leggerne la scheda.</p>
+        <p>Le colonie si dividevano in tre gruppi: la Nuova Inghilterra a nord, le colonie centrali e quelle del sud. Sulla mappa trovi anche i principali eventi della guerra d'indipendenza: clicca su una colonia o su un evento per leggerne la scheda.</p>
         <div class="map-toggles" id="mapToggles">
-          <button class="mt on" data-layer="nord"><i style="background:#4F7CB8"></i>Nuova Inghilterra</button>
-          <button class="mt on" data-layer="centro"><i style="background:#6E9A5A"></i>Colonie centrali</button>
-          <button class="mt on" data-layer="sud"><i style="background:#C08A3E"></i>Colonie del sud</button>
-          <button class="mt on" data-layer="luoghi"><i class="dot" style="background:#1F2430"></i>Luoghi</button>
-          <button class="mt on" data-layer="battaglie"><i class="dot" style="background:#B23A30"></i>Battaglie</button>
+          <button class="mt on" data-layer="nord"><i style="background:#097138"></i>Nuova Inghilterra</button>
+          <button class="mt on" data-layer="centro"><i style="background:#F57C00"></i>Colonie centrali</button>
+          <button class="mt on" data-layer="sud"><i style="background:#673AB7"></i>Colonie del sud</button>
+          <button class="mt on" data-layer="eventi"><i class="dot" style="background:#DB4436"></i>Eventi della guerra d'indipendenza</button>
         </div>
         <div class="map-frame"><div id="mappaColonie" role="region" aria-label="Mappa interattiva delle tredici colonie"></div></div>
-        <p class="map-note">Confini semplificati, ricalcati sugli Stati attuali. Il Maine faceva parte del Massachusetts e l'odierna West Virginia della Virginia; il Vermont era conteso tra New Hampshire e New York.</p>
+        <p class="map-note">Confini semplificati, ricalcati sugli Stati attuali. Il Maine faceva parte del Massachusetts e l'odierna West Virginia della Virginia; il Vermont era conteso tra New Hampshire e New York. Dati della mappa: prof. V. F. Brugnola.</p>
       </div>
     </div>
 
@@ -1508,33 +1509,21 @@ function openFromHash() {
   if (el !== panel) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 
-/* ── Mappa delle tredici colonie ── */
+/* ── Mappa delle tredici colonie (dati: mappa My Maps del prof. Brugnola) ── */
 let mappa = null;
-const GRUPPI = {
-  nord:   { nome: 'Nuova Inghilterra', colore: '#4F7CB8' },
-  centro: { nome: 'Colonie centrali',  colore: '#6E9A5A' },
-  sud:    { nome: 'Colonie del sud',   colore: '#C08A3E' }
-};
+const GRUPPI = { nord: 'Nuova Inghilterra', centro: 'Colonie centrali', sud: 'Colonie del sud' };
 const SCHEDE = {
-  va: 'La prima colonia, chiamata così in onore di Elisabetta I, la «regina vergine». Nel 1607 vi viene fondata Jamestown, la prima città.',
-  ma: 'Qui sbarcano nel 1620 i Padri Pellegrini della <em>Mayflower</em>, fondando New Plymouth.',
-  ny: 'Era Nuova Amsterdam, colonia olandese: gli inglesi la conquistano nel 1664 e la ribattezzano New York.',
-  ga: 'L\u2019ultima delle tredici colonie, fondata dagli inglesi nel 1732.'
+  'Virginia': 'La prima colonia, chiamata così in onore di Elisabetta I, la «regina vergine». Nel 1607 vi viene fondata Jamestown, la prima città.',
+  'Massachusetts': 'Qui sbarcano nel 1620 i Padri Pellegrini della <em>Mayflower</em>, fondando New Plymouth. Comprendeva anche l\u2019attuale Maine.',
+  'New York': 'Era Nuova Amsterdam, colonia olandese: gli inglesi la conquistano nel 1664 e la ribattezzano New York.',
+  'Georgia': 'L\u2019ultima delle tredici colonie, fondata dagli inglesi nel 1732.'
 };
 const ETICHETTE = [
-  ['nh','New Hampshire',43.75,-71.55], ['ma','Massachusetts',42.5,-72.75], ['ri','Rhode Island',41.15,-70.85,1],
-  ['ct','Connecticut',41.62,-72.85,1], ['ny','New York',42.95,-75.4], ['nj','New Jersey',40.15,-74.55,1],
-  ['pa','Pennsylvania',40.9,-77.6], ['de','Delaware',38.95,-75.45,1], ['md','Maryland',39.45,-76.95,1],
-  ['va','Virginia',37.55,-78.7], ['nc','Carolina del Nord',35.55,-79.6], ['sc','Carolina del Sud',33.85,-80.9],
-  ['ga','Georgia',32.6,-83.4]
-];
-const LUOGHI = [
-  { t: 'luoghi', n: 'Jamestown', y: '1607', lat: 37.21, lng: -76.78, d: 'La prima città fondata dagli inglesi in America settentrionale.' },
-  { t: 'luoghi', n: 'New Plymouth', y: '1620', lat: 41.96, lng: -70.67, d: 'Fondata dai Padri Pellegrini, arrivati a bordo della <em>Mayflower</em>.' },
-  { t: 'luoghi', n: 'New York', y: '1664', lat: 40.71, lng: -74.01, d: 'Già Nuova Amsterdam, sottratta dagli inglesi agli olandesi.' },
-  { t: 'luoghi', n: 'Boston', y: '1770 · 1773', lat: 42.36, lng: -71.06, d: 'Il massacro di Boston (1770, cinque morti) e il Boston Tea Party (1773). Dopo il Tea Party la Gran Bretagna impone l\u2019embargo al porto.' },
-  { t: 'battaglie', n: 'Saratoga', y: '1777', lat: 43.0, lng: -73.64, d: 'La prima vittoria degli indipendentisti.' },
-  { t: 'battaglie', n: 'Yorktown', y: '1781', lat: 37.24, lng: -76.51, d: 'La battaglia che segna la fine del conflitto e la vittoria degli indipendentisti.' }
+  ['New Hampshire',43.75,-71.55], ['Massachusetts',42.5,-72.75], ['Rhode Island',41.15,-70.85,1],
+  ['Connecticut',41.62,-72.85,1], ['New York',42.95,-75.4], ['New Jersey',40.3,-74.25,1],
+  ['Pennsylvania',40.9,-77.6], ['Delaware',38.95,-75.45,1], ['Maryland',39.45,-76.95,1],
+  ['Virginia',37.55,-78.7], ['Carolina del Nord',35.55,-79.6], ['Carolina del Sud',33.85,-80.9],
+  ['Georgia',32.6,-83.4]
 ];
 function initMappa() {
   const el = document.getElementById('mappaColonie');
@@ -1542,36 +1531,41 @@ function initMappa() {
   if (!window.L || !window.MAPPA_BASE || !el.offsetWidth) return;
   mappa = L.map(el, { zoomSnap: .25, minZoom: 3, maxZoom: 9, scrollWheelZoom: false });
   L.geoJSON(MAPPA_BASE, { interactive: false, style: { color: '#b9ad94', weight: .6, fillColor: '#efe8d8', fillOpacity: 1 } }).addTo(mappa);
-  const livelli = { nord: L.layerGroup(), centro: L.layerGroup(), sud: L.layerGroup(), luoghi: L.layerGroup(), battaglie: L.layerGroup() };
+  const livelli = { nord: L.layerGroup(), centro: L.layerGroup(), sud: L.layerGroup(), eventi: L.layerGroup() };
+  const gruppoDi = {};
   L.geoJSON(MAPPA_COLONIE, {
-    style: f => ({ color: '#ffffff', weight: 1.2, fillColor: GRUPPI[f.properties.gruppo].colore, fillOpacity: .62 }),
+    style: f => ({ color: f.properties.colore, weight: 1.2, fillColor: f.properties.colore, fillOpacity: .38 }),
     onEachFeature: (f, layer) => {
-      const p = f.properties, g = GRUPPI[p.gruppo];
-      layer.bindPopup(`<div class="pp-k">${g.nome}</div><div class="pp-t">${p.nome}</div>${SCHEDE[p.id] || ''}`);
-      layer.on('mouseover', () => layer.setStyle({ fillOpacity: .85 }));
-      layer.on('mouseout', () => layer.setStyle({ fillOpacity: .62 }));
+      const p = f.properties;
+      gruppoDi[p.nome] = p.gruppo;
+      layer.bindPopup(`<div class="pp-k">${GRUPPI[p.gruppo]}</div><div class="pp-t">${p.nome}</div>${SCHEDE[p.nome] || ''}`);
+      layer.on('mouseover', () => layer.setStyle({ fillOpacity: .6 }));
+      layer.on('mouseout', () => layer.setStyle({ fillOpacity: .38 }));
       livelli[p.gruppo].addLayer(layer);
     }
   });
-  const gruppoDi = {};
-  MAPPA_COLONIE.features.forEach(f => { gruppoDi[f.properties.id] = f.properties.gruppo; });
-  ETICHETTE.forEach(([id, nome, lat, lng, small]) => {
+  ETICHETTE.forEach(([nome, lat, lng, small]) => {
     L.tooltip({ permanent: true, direction: 'center', className: 'col-lbl' + (small ? ' small' : ''), interactive: false })
-      .setLatLng([lat, lng]).setContent(nome).addTo(livelli[gruppoDi[id]]);
+      .setLatLng([lat, lng]).setContent(nome).addTo(livelli[gruppoDi[nome]]);
   });
-  LUOGHI.forEach(l => {
-    const bat = l.t === 'battaglie';
-    L.circleMarker([l.lat, l.lng], { radius: bat ? 7 : 6, color: '#ffffff', weight: 2, fillColor: bat ? '#B23A30' : '#1F2430', fillOpacity: 1 })
-      .bindPopup(`<div class="pp-k">${bat ? 'Battaglia' : 'Luogo'} · ${l.y}</div><div class="pp-t">${l.n}</div>${l.d}`)
-      .bindTooltip(l.n, { direction: 'right', offset: [8, 0] })
-      .addTo(livelli[l.t]);
+  // eventi molto vicini (es. Boston) vengono affiancati di qualche pixel per restare cliccabili
+  const vicini = (a, b) => Math.abs(a.lat - b.lat) < .05 && Math.abs(a.lng - b.lng) < .05;
+  MAPPA_EVENTI.forEach((e, i) => {
+    const gruppo = MAPPA_EVENTI.filter(o => vicini(o, e));
+    const k = gruppo.indexOf(e), dx = gruppo.length > 1 ? (k - (gruppo.length - 1) / 2) * 16 : 0;
+    const img = e.img ? `<img class="pp-img" src="${e.img}" alt="" loading="lazy" onerror="this.remove()">` : '';
+    const icon = L.divIcon({ className: '', html: `<span class="ev-dot" style="background:${e.colore}"></span>`, iconSize: [16, 16], iconAnchor: [8 - dx, 8] });
+    L.marker([e.lat, e.lng], { icon, keyboard: true, title: e.nome })
+      .bindPopup(`${img}<div class="pp-k">${e.data}</div><div class="pp-t">${e.nome}</div>${e.testo}`, { maxWidth: 280, offset: [dx, -4] })
+      .bindTooltip(e.nome, { direction: 'right', offset: [10 + dx, 0] })
+      .addTo(livelli.eventi);
   });
   Object.values(livelli).forEach(g => g.addTo(mappa));
   const INQ = [[31.0, -84.8], [45.3, -67.5]];
   mappa.fitBounds(INQ);
   setTimeout(() => { mappa.invalidateSize(); mappa.fitBounds(INQ); }, 400);
   mappa.attributionControl.setPrefix(false);
-  mappa.attributionControl.addAttribution('Natural Earth · US Census');
+  mappa.attributionControl.addAttribution('Natural Earth · Mappa: V. F. Brugnola');
   mappa.on('click', () => mappa.scrollWheelZoom.enable());
   document.querySelectorAll('#mapToggles .mt').forEach(b => b.addEventListener('click', () => {
     const g = livelli[b.dataset.layer], on = !b.classList.contains('on');
